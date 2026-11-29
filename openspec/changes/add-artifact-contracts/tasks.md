@@ -1,6 +1,7 @@
 # Tasks: add-artifact-contracts
 
-Tracked as `genesis-d01` in beads.
+Tracked as `genesis-d01` in beads; the docs task (`3.3`) is `genesis-9ez`,
+split out so the implementation ticket stays inside one session.
 Meter: `just ci` (fmt, clippy, test, docs, build-release, aix-check) and
 `ah check`.
 
