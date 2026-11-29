@@ -57,11 +57,31 @@ artifact.
 - **THEN** `doctor` SHALL report `dangling-consumer` naming the tool and
   the artifact
 
-### Requirement: derivation edges are acyclic
+### Requirement: a contract records the version that wrote it
 
-Declared `derived_from` edges SHALL form a directed acyclic graph; a
-cycle SHALL be reported with its members, while an acyclic chain is not
-an error.
+A declared contract entry SHALL record the tool version that wrote it,
+and a declared version that does not match the installed tool SHALL be
+reported as `stale-contract`, naming the tool, the declared version, and
+the installed version.
+
+#### Scenario: a declaration older than its tool is reported
+
+- **WHEN** a manifest entry records version `0.4.0` while the installed
+  tool is `0.6.1`
+- **THEN** the check SHALL report `stale-contract` naming both versions
+- **AND** SHALL NOT silently use the stale declaration as current
+
+#### Scenario: a matching version is silent
+
+- **WHEN** the recorded version equals the installed version
+- **THEN** no `stale-contract` finding SHALL be emitted
+
+### Requirement: derivation edges are acyclic over declared names
+
+Declared `derived_from` edges SHALL form a directed acyclic graph over
+the declared names; a cycle SHALL be reported with its members, while an
+acyclic chain is not an error. Equivalence between a declared symbol and
+a resolved path is not decided here.
 
 #### Scenario: a derivation cycle is reported
 

@@ -32,6 +32,13 @@ contract.
   `.genesis/tools.toml` MAY declare its contract there; the manifest
   parses and exposes it through the same `ConfigFile` path every other
   declaration uses.
+- **The contract entry records which tool version wrote it, and staleness
+  is a finding.** The manifest is written during each tool's `init`, so
+  a declaration can outlive the code it describes and every check would
+  then run against a fiction. A contract entry therefore carries the
+  tool version that wrote it, and a declared version that does not match
+  the installed tool is reported as `stale-contract` — the declaration is
+  itself a derived artifact, and it is treated as one.
 - **The suite linter grows two checks.** A registered tool with no
   contract is `no-contract` (advisory). A manifest where two tools
   produce the same artifact is `duplicate-producer` (a finding, not a
@@ -39,6 +46,13 @@ contract.
 - **`doctor` can report reachability.** Given the manifest, `doctor`
   reports consumers with no producer — a `dangling-consumer` check that
   needs no filesystem probing to decide.
+
+## Kill criteria
+
+If after two release cycles fewer than three tools declare a contract
+(measurable from the manifests themselves), the trait is reverted to a
+documented non-goal: an unadopted declaration surface is a taxonomy
+with no users, and the `no-contract` advisory would be permanent noise.
 
 ## Out of scope
 
