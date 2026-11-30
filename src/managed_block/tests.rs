@@ -10,6 +10,7 @@ use super::*;
 use crate::testutil::TestUnwrap;
 use tempfile::TempDir;
 
+mod idempotence;
 mod inspect;
 mod provenance;
 mod splice;

@@ -12,6 +12,7 @@
 - [Building a CLI with Guide](how-to/guide.md)
 - [Adding a DoctorCheck](how-to/doctor.md)
 - [Writing Tests with Fixture](how-to/fixture.md)
+- [Declaring an Artifact Contract](how-to/artifact-contract.md)
 - [Creating Agent Evals](how-to/evals.md)
 - [Running the Eval Tier Ladder in CI](how-to/evals-ci.md)
 

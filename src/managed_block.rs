@@ -135,7 +135,9 @@ pub enum InjectResult {
 mod provenance;
 mod splice;
 
-pub use provenance::{content_sha8, parse_footer_sha, provenance_footer, split_provenance_footer};
+pub use provenance::{
+    bytes_sha8, content_sha8, parse_footer_sha, provenance_footer, split_provenance_footer,
+};
 
 use splice::{block_span, prepend_block, splice_block, unknown_block_error};
 
@@ -183,6 +185,16 @@ impl BlockInjector {
     /// If the file exists and already has the block, it is updated in-place.
     /// If the file exists but has no block, the block is prepended.
     /// If the file doesn't exist, it is created with the block.
+    ///
+    /// # Idempotence guarantee
+    ///
+    /// Injecting the same block content twice over the same range leaves
+    /// the file byte-identical after the first injection — the block is
+    /// spliced in place, never appended or duplicated. Injecting *changed*
+    /// content twice yields the second content once (one block body),
+    /// not a concatenation of both. This is a per-injection guarantee, not
+    /// a process-level one; callers can prove it for their own generator
+    /// with `Fixture::assert_regeneration_idempotent`.
     pub fn inject(
         &self,
         path: &Path,

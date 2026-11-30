@@ -111,6 +111,79 @@ assert!(fixture.path("data.txt").exists());
 > **Note:** The fixture directory is automatically cleaned up when the `Fixture`
 > value is dropped (it uses `tempfile::TempDir` internally).
 
+## Asserting idempotence
+
+If your generator writes into the fixture, assert that re-running it converges:
+
+```rust
+use genesis::fixture::Fixture;
+
+#[test]
+fn test_generator_is_idempotent() {
+    let fixture = Fixture::new()
+        .with_marker(".my-tool")
+        .build()
+        .expect("build fixture");
+
+    fixture.assert_regeneration_idempotent(|fixture| {
+        // Run your generator here, e.g. fixture.run("my-tool", &["sync"])
+        // or direct calls into the library API.
+    });
+}
+```
+
+The assertion runs the generator, snapshots the tree, runs it again, and
+snapshots again. The tree snapshot compares content hashes, not mtimes, so a
+generator that legitimately touches files does not trip it; `.git` directories
+are ignored, so a generator that commits does not either.
+
+Some generators converge only after their first pass — a one-time migration
+that adds a missing block, for example. Declare the warm-up rather than
+weakening the property:
+
+```rust
+fixture.assert_regeneration_idempotent_with_warmup(|fixture| {
+    // ... generator ...
+}, 1);
+```
+
+With a warm-up of 1, the generator runs once before the two compared runs, so
+"converges after one warm-up" is expressible and anything after that must be
+byte-stable.
+
+When the assertion fails, the panic names the first differing path in path
+order, shows the content hash before and after, and a bounded excerpt of both
+contents (at most 3 lines / 160 bytes), so the rewritten byte is usually
+visible without re-running anything.
+
+The snapshot primitive itself is `genesis::fixture::TreeSnapshot`: a
+path-ordered map of relative path → content hash. Entries are ordered by
+relative path, so diff output is deterministic regardless of directory-walk
+order. Hashing reuses the same pinned hasher as the provenance footer — there
+is no second hash implementation in the crate.
+
+### BlockInjector's per-injection guarantee
+
+`BlockInjector::inject` is idempotent per injection, not per process:
+
+- Injecting identical block content twice leaves the file byte-identical
+  after the first injection — the block is spliced in place, never appended
+  or duplicated.
+- Injecting changed content twice yields the second content once (one block
+  body), not a concatenation of both.
+
+This is weaker than process-level idempotence and is the guarantee the module
+can honestly make. You can prove it for your own generator with the assertion
+above.
+
+### What this proves, and what it does not
+
+The assertion proves **convergence**: running the generator again changes
+nothing. It does not prove the converged content is *correct*. A generator
+that writes the wrong config the same way every time converges and passes.
+Correctness of the generated content stays with your regular assertions on
+file contents.
+
 ## Troubleshooting: Common Fail-States
 
 | Symptom | Cause | Fix |

@@ -13,10 +13,17 @@
 /// inject. Truncated to 8 hex chars — collision-resistant enough for drift
 /// detection.
 pub fn content_sha8(content: &str) -> String {
+    bytes_sha8(content.as_bytes())
+}
+
+/// Byte-level twin of [`content_sha8`] for non-string content (e.g. the
+/// fixture tree snapshotter). Same pinned FNV-1a 64-bit algorithm — this is
+/// the same single hash implementation, not a second one.
+pub fn bytes_sha8(bytes: &[u8]) -> String {
     const FNV_OFFSET_BASIS: u64 = 0xcbf2_9ce4_8422_2325;
     const FNV_PRIME: u64 = 0x0000_0100_0000_01b3;
     let mut hash = FNV_OFFSET_BASIS;
-    for byte in content.as_bytes() {
+    for byte in bytes {
         hash ^= u64::from(*byte);
         hash = hash.wrapping_mul(FNV_PRIME);
     }

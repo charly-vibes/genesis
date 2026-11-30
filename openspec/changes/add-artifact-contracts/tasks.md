@@ -7,50 +7,50 @@ Meter: `just ci` (fmt, clippy, test, docs, build-release, aix-check) and
 
 ## 1. The trait
 
-- [ ] 1.1 RED: `tests/artifact_contract.rs` — a type implementing the
+- [x] 1.1 RED: `tests/artifact_contract.rs` — a type implementing the
       trait with defaulted methods reports empty declarations; a type
       overriding all three reports them verbatim; the trait object is
       usable from `doctor` and `suite_linter` without generics.
-- [ ] 1.2 GREEN: `src/artifact_contract.rs` with `ArtifactContract` and
+- [x] 1.2 GREEN: `src/artifact_contract.rs` with `ArtifactContract` and
       a `DeclaredArtifact` enum (`Path`, `Symbol`) that refuses a
       mixed comparison at the type level.
-- [ ] 1.3 Refactor: re-export through `lib.rs` the way `config` and
+- [x] 1.3 Refactor: re-export through `lib.rs` the way `config` and
       `status` are.
 
 ## 2. Manifest integration
 
-- [ ] 2.1 RED: `.genesis/tools.toml` fixtures — a tool entry with a
+- [x] 2.1 RED: `.genesis/tools.toml` fixtures — a tool entry with a
       contract parses; an entry with a malformed artifact is a labeled
       error naming the tool and the entry; an entry without a contract
       is `no-contract`.
-- [ ] 2.2 GREEN: extend `discovery::Manifest` (still a `ConfigFile`);
+- [x] 2.2 GREEN: extend `discovery::Manifest` (still a `ConfigFile`);
       absent sections stay backward compatible with existing manifests.
-- [ ] 2.3 Refactor: one accessor returning `(tool, contract)` pairs so
+- [x] 2.3 Refactor: one accessor returning `(tool, contract)` pairs so
       consumers never re-walk the manifest.
-- [ ] 2.4 RED/GREEN: cycle detection over DECLARED NAMES only (no
+- [x] 2.4 RED/GREEN: cycle detection over DECLARED NAMES only (no
       resolution) — a name-level cycle is reported; a symbol that would
       resolve to a path elsewhere is not coerced.
 
 ## 2b. Version stamp and staleness
 
-- [ ] 2b.1 RED: a manifest entry recording an older tool version yields
+- [x] 2b.1 RED: a manifest entry recording an older tool version yields
       `stale-contract` naming declared and installed versions; a matching
       version yields nothing; an entry with no recorded version yields
       `stale-contract` with "unrecorded" (absence is not a pass).
-- [ ] 2b.2 GREEN: `register` writes the writing tool's version into the
+- [x] 2b.2 GREEN: `register` writes the writing tool's version into the
       entry; the check compares against the installed version discovered
       through the existing manifest/discovery path.
-- [ ] 2b.3 Docs: state plainly that the declaration is a derived artifact
+- [x] 2b.3 Docs: state plainly that the declaration is a derived artifact
       and why that makes its staleness reportable.
 
 ## 3. The two checks
 
-- [ ] 3.1 RED: two tools producing the same artifact yields
+- [x] 3.1 RED: two tools producing the same artifact yields
       `duplicate-producer`; a consumer with no producer yields
       `dangling-consumer`; a consistent manifest yields neither.
-- [ ] 3.2 GREEN: wire into `doctor` and `suite_linter` with existing
+- [x] 3.2 GREEN: wire into `doctor` and `suite_linter` with existing
       severities; envelope output for both.
-- [ ] 3.3 Docs: `docs/src/how-to/artifact-contract.md` with the
+- [x] 3.3 Docs: `docs/src/how-to/artifact-contract.md` with the
       boundary rule (declaration here, enforcement in the orchestrator)
       and a worked example for a tool that writes a config and a
       managed block.

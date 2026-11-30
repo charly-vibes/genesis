@@ -23,10 +23,13 @@ mod command;
 mod entries;
 mod error;
 mod git_init;
+mod idempotence;
+mod snapshot;
 mod temp_root;
 
 pub use command::CommandOutput;
 pub use error::FixtureError;
+pub use snapshot::TreeSnapshot;
 
 use std::path::{Path, PathBuf};
 

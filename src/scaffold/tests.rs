@@ -227,3 +227,45 @@ fn test_multiple_operations() {
     assert!(root.join(".claude/commands/my-tool.md").is_file());
     assert!(root.join(".gitignore").is_file());
 }
+
+// ── Regeneration idempotence (add-regeneration-idempotence-harness §3.3) ──
+
+/// Rebuilding the same scaffold spec over an already-scaffolded root
+/// produces the same bytes as building once — the tree snapshot is
+/// identical and nothing new is created.
+#[test]
+fn rebuild_with_same_spec_is_idempotent() {
+    use crate::fixture::TreeSnapshot;
+
+    let dir = tmp();
+    let root = project_root(&dir);
+    let spec = |root: &PathBuf| {
+        Scaffold::new(root)
+            .dir(".tool/state")
+            .dir(".tool/cache")
+            .default_config("tool.toml", "key = \"value\"\n")
+            .gitignore_entry(".tool/cache/")
+            .agent_command_file(".claude/commands/my-tool.md", "# My Tool\n\nUsage...")
+            .build()
+            .require("value")
+    };
+
+    let first = spec(&root);
+    let snapshot = TreeSnapshot::capture(&root).require("snapshot after first build");
+
+    let second = spec(&root);
+    assert!(
+        second.created.is_empty(),
+        "second build must create nothing: {:?}",
+        second.created
+    );
+    assert_eq!(
+        TreeSnapshot::capture(&root).require("snapshot after rebuild"),
+        snapshot,
+        "rebuilding the same spec must leave the tree byte-identical"
+    );
+    assert!(
+        first.created.len() >= 4,
+        "first build must have created the scaffold (sanity)"
+    );
+}

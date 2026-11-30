@@ -261,7 +261,7 @@ detector = { type = "directory", path = ".kaya" }
 fn rewrite_cycle(dir: &TempDir) -> Vec<u8> {
     let path = dir.path().join(MANIFEST_FILENAME);
     let manifest = read_manifest(dir.path()).require("read manifest");
-    write_manifest(&path, &manifest).require("rewrite manifest");
+    registry::write_manifest(&path, &manifest).require("rewrite manifest");
     std::fs::read(&path).require("read manifest back")
 }
 

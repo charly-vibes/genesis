@@ -3,6 +3,7 @@
 //! Modules, each extracted only when >=2 tools need it:
 //!
 //! - `aix`           — AIX artifact generation (port from wai)
+//! - `artifact_contract` — per-tool artifact contracts: consumes/produces/derived_from (new)
 //! - `cli`           — CLI helpers (completions, version-json pre-parse)
 //! - `config`        — shared config management
 //! - `discovery`     — tool discovery via `.genesis/tools.toml` manifest (new)
@@ -22,6 +23,7 @@
 //! - `update_check`  — crates.io update notifications (feature `update-check`, new)
 
 pub mod aix;
+pub mod artifact_contract;
 pub mod cli;
 pub mod config;
 pub mod discovery;
