@@ -5,6 +5,38 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.16.0] — 2026-11-30
+
+### Added
+
+- **`genesis::artifact_contract`** (genesis-d01,
+  openspec/changes/add-artifact-contracts): one declaration per tool of
+  which artifacts it reads, writes, and derives from. `ArtifactContract`
+  trait (`consumes`/`produces`/`derived_from`, all defaulted — an empty
+  implementation is valid and reported `no-contract`),
+  `DeclaredArtifact::Path`/`Symbol` (mixed comparison impossible at the
+  type level), `ContractDef` riding the existing `.genesis/tools.toml`
+  manifest (`discovery::parse_manifest`/`read_manifest_checked`, labeled
+  malformed-entry errors), `Manifest::contract_views`,
+  `discovery::register_with_contract` (stamps the writing tool's version),
+  and the checks wired as `ContractLint` (`no-contract` advisory,
+  `duplicate-producer`, `stale-contract`, `derivation-cycle`) and
+  `DanglingConsumer` (`dangling-consumer`). Boundary rule: declaration and
+  reporting live here; fleet-wide enforcement is the orchestrator's job.
+
+- **Regeneration idempotence harness** (genesis-1iu,
+  openspec/changes/add-regeneration-idempotence-harness):
+  `fixture::TreeSnapshot` (path-ordered content hashes, `.git` ignored,
+  sharing the provenance-footer hasher via `managed_block::bytes_sha8`),
+  `Fixture::assert_regeneration_idempotent[_with_warmup]` — proves a
+  generator's second run produces the same bytes as its first, naming the
+  first differing path, both hashes, and a bounded excerpt. The
+  generate-then-`git diff` pattern proves regen1 == committed, not
+  regen2 == regen1; this closes that gap. Proves convergence, not
+  correctness. `BlockInjector::inject` now documents its per-injection
+  guarantee (identical content twice → byte-identical file; changed
+  content → replaced, not appended), enforced by tests.
+
 ## [0.15.0] — 2026-11-27
 
 ### Added

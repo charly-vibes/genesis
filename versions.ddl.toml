@@ -30,5 +30,11 @@ podras = "0.1.0"
 # 0.15.0 (minor, genesis-mqt): new public module `genesis::fs` —
 # `atomic_write` (fsync + no-follow staging sibling + bounded Windows
 # sharing retry), `read_json`/`atomic_write_json`, typed `FsError`.
+# 0.16.0 (minor, genesis-12p): new public module `genesis::artifact_contract`
+# (trait, DeclaredArtifact Path/Symbol, ContractDef in the manifest,
+# register_with_contract, ContractLint/DanglingConsumer) and the
+# regeneration idempotence harness (fixture::TreeSnapshot,
+# Fixture::assert_regeneration_idempotent[_with_warmup],
+# managed_block::bytes_sha8). Additive only.
 [packages]
-genesis = "0.15.0"
+genesis = "0.16.0"
