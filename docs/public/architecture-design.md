@@ -15,6 +15,7 @@ Reader question: how is it structured and why
 - genesis-foundation/Artifact/designs-2026-10-09-brief-wai-projects-genesis-foundation-briefs-gen-2 — .wai/projects/genesis-foundation/designs/2026-10-09-brief-wai-projects-genesis-foundation-briefs-gen-2.md
 - genesis-foundation/Artifact/handoffs-2026-09-16-session-end — .wai/projects/genesis-foundation/handoffs/2026-09-16-session-end.md
 - genesis-foundation/Artifact/handoffs-2026-09-29-session-end — .wai/projects/genesis-foundation/handoffs/2026-09-29-session-end.md
+- genesis-foundation/Artifact/handoffs-2026-11-30-session-end — .wai/projects/genesis-foundation/handoffs/2026-11-30-session-end.md
 - genesis-foundation/Artifact/research-2026-09-01-comprehensive-evaluation-framework-for-autonom — .wai/projects/genesis-foundation/research/2026-09-01-comprehensive-evaluation-framework-for-autonom.md
 - genesis-foundation/Artifact/research-2026-09-01-deep-research-prompt-evals-for-agentic-cli-tool — .wai/projects/genesis-foundation/research/2026-09-01-deep-research-prompt-evals-for-agentic-cli-tool.md
 - genesis-foundation/Artifact/research-2026-09-15-aix-practices-from-the-aiewf-conference-corpus — .wai/projects/genesis-foundation/research/2026-09-15-aix-practices-from-the-aiewf-conference-corpus.md
@@ -66,11 +67,13 @@ Reader question: how is it structured and why
 - genesis/Artifact/33a6578 — 33a6578872cd317e1cb1e706e60b8cb4ef627485
 - genesis/Artifact/357309c — 357309cc0dcc4ed443e67cbd3599b84a31793d78
 - genesis/Artifact/362c07f — 362c07f5835a11da6d6f715c1a3fa412383d27c2
+- genesis/Artifact/3a680da — 3a680da7c4a6dd7fa783a9848d208b481a76145b
 - genesis/Artifact/3a7bf1e — 3a7bf1e497552627c4d6b0458af12a7f72bd738e
 - genesis/Artifact/3a9f6bc — 3a9f6bc2d1875b5b01243f23a7cddb076c91d774
 - genesis/Artifact/3b333c6 — 3b333c648fbd80cfb622cfc4a5d24035d57f8459
 - genesis/Artifact/3bffa47 — 3bffa47d82fb4412aa48dcefd260c8fb73e21818
 - genesis/Artifact/3c20941 — 3c2094114c3fadf9fdcf9731762a0d7dc54be5a5
+- genesis/Artifact/3d2e40d — 3d2e40d7d92c6428e950f00f76883616e075bd69
 - genesis/Artifact/407ce96 — 407ce9621961bf63e753b4b0831e4b3c0e57a17e
 - genesis/Artifact/40e55e6 — 40e55e662059541af9207ec293ca46b01660b2cc
 - genesis/Artifact/42927ad — 42927ad289ceb6f975669f92ba8b6a2337369501
@@ -88,6 +91,7 @@ Reader question: how is it structured and why
 - genesis/Artifact/58a2664 — 58a26648b5ecb916643825b85170f7d762e3db6f
 - genesis/Artifact/5ae7793 — 5ae7793e077e75cc29549bb8a57bcbfdd8083f9b
 - genesis/Artifact/5bf5b45 — 5bf5b45b048cc471cf37ee1b818aece06671babd
+- genesis/Artifact/5cb4f96 — 5cb4f9697782eabd016b8aa39c9107d13a68c423
 - genesis/Artifact/5ea6213 — 5ea6213d9479695e0e8a6f912ae658e39f26a582
 - genesis/Artifact/5f1f76a — 5f1f76a0bacbb9f940de30067ad60c6211f05de0
 - genesis/Artifact/6830d36 — 6830d36b76dd0bad1807614a250fef080a6a169b
@@ -95,6 +99,7 @@ Reader question: how is it structured and why
 - genesis/Artifact/6a6a1f1 — 6a6a1f1332b86f758b1d9be0b9fbb04be3a4f466
 - genesis/Artifact/6c82c3e — 6c82c3eeb7ec6792e976980f028f867f814ad2a1
 - genesis/Artifact/6d6a8ec — 6d6a8ecb3df681099fcdfe4bc29bc7e8be1735f1
+- genesis/Artifact/6dcbaa8 — 6dcbaa822f2048b222c3450dc024e11a9f449b04
 - genesis/Artifact/6e147ff — 6e147fff7cccabcac251e959e523c784155d79fa
 - genesis/Artifact/6fc9540 — 6fc95401ee92c7443f6625c86946834c4515286c
 - genesis/Artifact/73a1a55 — 73a1a55c6b5cf39d6fc2365f067d05052e67d32e
@@ -138,6 +143,7 @@ Reader question: how is it structured and why
 - genesis/Artifact/ac69ea1 — ac69ea1ac94caea8d87fba5ac8afb57116dd3056
 - genesis/Artifact/afa0ae2 — afa0ae2db3b985e93d554afe8fd8d6c68652b9c5
 - genesis/Artifact/b48684d — b48684d41d461f3129e193c0aa0cfb4ba88dd110
+- genesis/Artifact/b797d5e — b797d5eb3c69b33fbe3b4eafacf0ab4e5cdf6d30
 - genesis/Artifact/b7c228a — b7c228a7142c64776854bf018c733ee3af644f81
 - genesis/Artifact/baee4bd — baee4bd89fe8cc9a467cf3d5f4cbb2adbae2ab06
 - genesis/Artifact/baf29fa — baf29fae5b9439cb72f64d86ed78b3e3ec26526a
@@ -156,6 +162,7 @@ Reader question: how is it structured and why
 - genesis/Artifact/e3098da — e3098daf390392dc1af9425a3de5a9c8cd412c55
 - genesis/Artifact/e3dcc97 — e3dcc97bc396f003bd0c39d2a3568509c7cd2772
 - genesis/Artifact/e6e3322 — e6e33229d72b724c1b06f11740e527299c7cc8cd
+- genesis/Artifact/e861763 — e861763b1b5e67547b9a179929db7dcaf32a02eb
 - genesis/Artifact/e8e3cfe — e8e3cfeccbc03517ab01077a0ae0c9b44abb9f1b
 - genesis/Artifact/e9eff8e — e9eff8e8ca6a492a5477427336a32d7dd34f51e8
 - genesis/Artifact/ed75734 — ed75734d50d5f6dd70ff9b3dec57a8b12dd8ac81
@@ -175,6 +182,6 @@ Reader question: how is it structured and why
 - genesis/Source/openspec-changes-fix-envelope-hint-channel-proposal.md@9988875 — openspec/changes/fix-envelope-hint-channel/proposal.md@9988875
 - genesis/Source/wai-projects-genesis-foundation-research-tool-craft.md@9988875 — .wai/projects/genesis-foundation/research/tool-craft.md@9988875
 
-_165 nodes from 168 events._
+_172 nodes from 175 events._
 
 <!-- kaya:end generated:publication.product.architecture-design -->
