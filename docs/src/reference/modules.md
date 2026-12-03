@@ -9,12 +9,12 @@
 | `envelope` | stable | `Envelope<T>`, `EnvelopeKind`, `ErrorResult`, `ReceiptMeta`, `TerminalOutcome`, `set_author()` | `Envelope::success()`, `Envelope::error()`, `Envelope::with_receipt()` |
 | `guide` | stable | `Verbosity`, `Output`, `CliVerbosity`, `CliFormat`, `OutputFormat`, `ErrorSink`, `GuideBuilder`, `Guide` | `Output::success()`, `Output::emit()` |
 | `suggestions` | stable | `Suggestion`, `SuggestionEngine`, `CommandRegistry` | `SuggestionEngine::new()` |
-| `managed_block` | stable | `BlockDef`, `BlockInjector`, `BlockRegistry` | `BlockInjector::new()` |
-| `aix` | stable | `ProjectMeta`, `ModuleEntry`, `LlmSection`, `TokenCost` | `generate_llms_txt()`, `generate_llm_txt_bounded()`, `estimate_token_cost()` |
+| `managed_block` | stable | `BlockDef`, `BlockInjector`, `BlockRegistry`, `content_sha8`, `provenance_footer` | `BlockInjector::new()` |
+| `aix` | stable | `ProjectMeta`, `ModuleEntry`, `LlmSection`, `TokenCost` | `generate_llms_txt()`, `generate_llms_txt_timestamped()`, `generate_llm_txt_bounded()`, `estimate_token_cost()` |
 | `config` | stable | `ConfigFile` trait, `ConfigRegistry`, `ConfigStore` | `ConfigFile::read()` |
 | `fixture` | stable | `Fixture`, `FixtureError` | `Fixture::new()` |
 | `feedback` | stable | `handle_feedback()`, `FeedbackArgs` | `handle_feedback()` |
-| `suite_linter` | stable | `LintCheck` trait, `LinterRegistry`, `LintResult`, `Severity` | `LintCheck::check()` |
+| `suite_linter` | stable | `LintCheck` trait, `LinterRegistry`, `LintResult`, `Severity`, `ManagedBlockDrift`, `DriftTarget` | `LintCheck::check()` |
 | `doctor` | new | `DoctorCheck` trait, `DoctorRunner`, `DoctorReport`, `CheckStatus` | `DoctorRunner::new()` |
 | `cli` | new | `generate_completions()`, `maybe_print_version_json()` | `generate_completions()` |
 | `status` | new | `StatusContributor` trait, `StatusBuilder`, `StatusLevel`, `StatusSection` | `StatusBuilder::new()` |
@@ -206,6 +206,10 @@ module writes are explained in
 | `BlockInjector::inject(path, block_name, content)` | Inject or update content in a managed block |
 | `BlockInjector::has_block(path, block_name)` | Check if a block exists in a file |
 | `BlockInjector::read_block(path, block_name)` | Read the current content of a block |
+| `BlockInjector::with_provenance(generator, version)` | Opt-in provenance footer: inject appends `<!-- provenance: generator=… version=… source=… sha=… -->` after the content; footer-less output is byte-identical to pre-footer releases |
+| `content_sha8(content)` / `bytes_sha8(bytes)` | 8-hex content hash (pinned FNV-1a 64-bit, rustc-stable) covering only the content, never the footer |
+| `provenance_footer(generator, version, block_name, content)` | Build the footer line |
+| `split_provenance_footer(inner)` / `parse_footer_sha(line)` | Split the footer off block content / extract its `sha` value |
 
 ---
 
@@ -261,6 +265,8 @@ plus token-cost estimation and budget-bounded generation (add-aix-eval-loop §2)
 | `generate_llm_txt(title, description, sections)` | Generate `llm.txt` from sections |
 | `generate_llms_txt_bounded(meta, modules, budget)` | `llms.txt` under a token budget; deterministic degradation ladder |
 | `generate_llm_txt_bounded(title, description, sections, budget)` | `llm.txt` under a token budget; deterministic degradation ladder |
+| `generate_llms_txt_with_provenance(meta, modules)` / `generate_llm_txt_with_provenance(...)` | Deterministic variants appending a `# provenance: generator=genesis version=… sha=…` footer line (blank-line separated; the hash covers only the content, never the footer) |
+| `generate_llms_txt_timestamped(...)` / `generate_llm_txt_timestamped(...)` / `..._bounded_with_provenance(...)` | Timestamped variants: caller-supplied RFC 3339 generation time appended as `generated:<ts>`; bounded variant degrades deterministically with the footer hash reflecting degraded content |
 | `estimate_token_cost(s)` | chars/4 token estimate (ceiling division), labeled with the heuristic name |
 | `agents_block(name, body)` | Generate an agent block with body content |
 
@@ -327,6 +333,7 @@ LLM, no subprocess runner.
 | `agent_followed_hint(index, cmd)` | Check: agent ran the suggested fix |
 | `agent_executed_all()` | Check: no hallucinated steps |
 | `doc_drift_blindness(bait)` | Check: envelope trusted over stale docs |
+| `receipt_records_terminal_outcome(step)` | Check: final envelope carries a `ReceiptMeta` receipt whose `terminal_outcome` agrees with `ok` (missing receipt, schema drift, or a success/failure contradiction is a tool fault) |
 
 ### Distractors and doc-drift blindness
 
@@ -367,6 +374,10 @@ redactor (privacy), and gh (GitHub issue creation) into a single command.
 | Function | Description |
 | :--- | :--- |
 | `handle_feedback(args)` | Run the feedback workflow: collect context, redact, create issue |
+
+Valid `kind` values: `bug`, `feature`, `question`, `chore`, `aix-gap`
+(AIX-artifact failures: stale generated docs, drifted managed blocks).
+Unknown kinds yield a typo suggestion.
 
 ### Issue title derivation
 
@@ -436,6 +447,7 @@ Suite-wide config lint checks. Foundation for the `doctor` module.
 | :--- | :--- |
 | `LintResult::new(message, severity)` | Create a lint finding |
 | `LintResult::with_fix(message, severity, fix)` | Create a lint finding with auto-fix hint |
+| `ManagedBlockDrift::new(targets)` / `DriftTarget::new(block, path, expected, fix)` | Drift check: compare deployed managed blocks against regenerated content — provenance-footer hash fast path, full-text fallback for footer-less blocks; drift is a Warning carrying the caller's fix command |
 | `LinterRegistry::register(check)` | Register a lint check |
 | `LinterRegistry::run_all(repo_root)` | Run all registered checks |
 | `LinterRegistry::run_named(name, repo_root)` | Run a single check by name |
