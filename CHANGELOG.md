@@ -3,7 +3,7 @@
 All notable changes to `genesis-vibes` are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.17.0] — 2026-12-03
 
 ### Added
 
@@ -23,33 +23,6 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   checks. Test-time only — no tool's runtime behavior changes. Adopted
   optionally by each downstream tool as a single test alongside its local
   compatibility suite.
-- **AIX artifact provenance footers** (genesis-3xf,
-  openspec/changes/add-artifact-provenance): `*_with_provenance` and
-  `*_timestamped` variants of `generate_llms_txt` / `generate_llm_txt` (and
-  the bounded `llms.txt` variant) append a `# provenance:` footer line
-  carrying the generator version, an 8-hex content hash (pinned FNV-1a,
-  covering only the artifact content — never the footer), and in the
-  timestamped variants a caller-supplied RFC 3339 generation time. Default
-  variants stay byte-identical to pre-footer output. Managed-block
-  injection gains the opt-in `BlockInjector::with_provenance` footer
-  (`<!-- provenance: generator=… version=… source=… sha=… -->`) with
-  `content_sha8` / `provenance_footer` / `split_provenance_footer`
-  primitives.
-- **`ManagedBlockDrift` lint check** (same change, §3):
-  `suite_linter::ManagedBlockDrift` + `DriftTarget` compare deployed
-  managed blocks against regenerated content — provenance-hash fast path,
-  full-text fallback for footer-less blocks; drift is a Warning carrying
-  the owning tool's fix command, missing file/block is Advisory.
-- **`receipt_records_terminal_outcome` eval check** (genesis-1mm, §4):
-  the final envelope of a mutating step must carry a `ReceiptMeta` receipt
-  whose `terminal_outcome` agrees with the envelope's `ok` flag; a missing
-  receipt, schema drift, or a success/failure contradiction is a tool fault.
-- **`aix-gap` feedback kind** (genesis-d6x, §5): `--kind aix-gap` reports
-  AIX-artifact failures (stale generated docs, drifted managed blocks);
-  `aix_gap`/`aixgap` yield a typo suggestion.
-
-Placement of this entry pending EXCL-002 decision.
-
 - **`genesis::discovery` declared/installed split** (genesis-dyn,
   openspec/changes/populate-tool-registry): a registry entry now means
   "declared — this tool exists in the suite"; whether it is **installed**
@@ -95,6 +68,22 @@ Placement of this entry pending EXCL-002 decision.
   no dashboard item. Existing checks keep their behavior; the severity
   vocabulary is unchanged. Adoption by the 9 doctor-shipping tools is
   opt-in, one ticket per repo.
+
+### Fixed
+
+- **feedback fallback URLs carry the remote host** (genesis-zhi): the
+  degraded paths (`network_fallback` prefilled URL, `--dry-run` result)
+  built links with a hardcoded `https://github.com`, producing wrong-repo
+  links (usually 404s) for GitHub Enterprise remotes. `remote_host`
+  extraction (scp-style, https, ssh alias, ssh-with-port) now threads the
+  host through; plain github.com remotes behave exactly as before.
+- **redactor no longer eats prose after bare keywords** (genesis-b9g,
+  gh#17): the space-separated secret rule matched any `keyword <word>`
+  adjacency, mangling ordinary sentences ("token rotation", "bearer
+  semantics"). It is now gated on key/value context (`kw=value`,
+  `kw: value`, JSON `"kw": "value"`, `Authorization: Bearer <x>`) —
+  matching the JSON twin and env-var rules that already did this correctly.
+  Real secrets in those shapes still redact.
 
 ## [0.16.0] — 2026-11-30
 

@@ -17,14 +17,14 @@ Add genesis-vibes to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-genesis-vibes = "0.16"
+genesis-vibes = "0.17"
 ```
 
 If you want the bleeding-edge version from the repository instead of the crates.io release:
 
 ```toml
 [dependencies]
-genesis-vibes = { git = "git@cv:charly-vibes/genesis.git", tag = "v0.16.0" }
+genesis-vibes = { git = "git@cv:charly-vibes/genesis.git", tag = "v0.17.0" }
 ```
 
 ## Step 2: Emit structured output
