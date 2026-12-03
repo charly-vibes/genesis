@@ -1,0 +1,11 @@
+id = "a-command-detector-resolves-on-the-executable-path"
+description = "a command detector resolves and reports the executable path"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "command_detector_resolves_and_reports_the_path", timeout_seconds = 60 },
+]

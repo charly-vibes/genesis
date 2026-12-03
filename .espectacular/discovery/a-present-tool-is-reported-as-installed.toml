@@ -1,0 +1,11 @@
+id = "a-present-tool-is-reported-as-installed"
+description = "a present tool is reported as declared and installed"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "present_marker_is_declared_and_installed", timeout_seconds = 60 },
+]

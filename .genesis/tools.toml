@@ -1,3 +1,10 @@
+# Fleet reference registry (populate-tool-registry): every Rust CLI in the
+# suite, with a description and a detector. Per-tool repos declare their own
+# entries in their own `.genesis/tools.toml`; this copy is the fleet-wide
+# reference used by fleet-level tooling. `fotos` (GUI app) and genesis itself
+# are excluded. `testaruda` keeps its file-marker entry (confirmed present in
+# the testaruda repo re-scan).
+
 [tools.testaruda]
 description = "Language-agnostic test selection engine"
 
@@ -11,3 +18,122 @@ description = "Workflow manager for AI-assisted development"
 [tools.wai.detector]
 type = "directory"
 path = ".wai"
+
+[tools.espectacular]
+description = "Spec-test correspondence enforcer"
+
+[tools.espectacular.detector]
+type = "directory"
+path = ".espectacular"
+
+[tools.dont]
+description = "Epistemic discipline for autonomous LLM workflows — grounded-claim state machine"
+
+[tools.dont.detector]
+type = "directory"
+path = ".dont"
+
+[tools.dulce-de-leche]
+description = "Orchestrator for the charly-vibes tool ecosystem — one command to install, configure, and update every tool"
+
+[tools.dulce-de-leche.detector]
+type = "directory"
+path = ".ddl"
+
+[tools.testeruda]
+description = "Test-runner companion for testaruda suites"
+
+[tools.testeruda.detector]
+type = "file"
+path = "testaruda.toml"
+
+[tools.pretender]
+description = "Multi-language structural code-quality checks"
+
+[tools.pretender.detector]
+type = "file"
+path = "pretender.toml"
+
+[tools.specodelic]
+description = "Markdown specification format (Intent / Constraints / Model / Properties) and the spk CLI that lints, compiles, verifies, and refactors it"
+
+[tools.specodelic.detector]
+type = "command"
+path = "spk"
+
+[tools.whisper]
+description = "Deterministic knowledge workspace management for AI agents — the mechanical half of the whisper skill as a CLI"
+
+[tools.whisper.detector]
+type = "directory"
+path = ".whisper"
+
+[tools.vampiro]
+description = "A program analysis tool for verifying compliance with laws and policies"
+
+[tools.vampiro.detector]
+type = "directory"
+path = ".vampiro"
+
+[tools.podras]
+description = "Per-repository project status brief for humans and AI agents"
+
+[tools.podras.detector]
+type = "command"
+path = "podras"
+
+[tools.evallerina]
+description = "Eval battery for the dulce-de-leche tool family: do LLM agents actually use the suite's AIX output channels?"
+
+[tools.evallerina.detector]
+type = "command"
+path = "evallerina"
+
+[tools.bajan]
+description = "Spec-driven knowledge-graph pipeline CLI — ingest sources, extract claims, query the graph"
+
+[tools.bajan.detector]
+type = "command"
+path = "bajan"
+
+[tools.sad]
+description = "In-code prose gate — deterministically flags comments and doc strings doing work the code should do"
+
+[tools.sad.detector]
+type = "command"
+path = "sad"
+
+[tools.gently]
+description = "Rust port of Perl's Graph::Easy — deterministic graph layout and rendering (ASCII, HTML, DOT)"
+
+[tools.gently.detector]
+type = "command"
+path = "gently"
+
+[tools.kaya]
+description = "A living record of exploration — compiles a project's artifacts into continuously generated, human-owned documentation"
+
+[tools.kaya.detector]
+type = "directory"
+path = ".kaya"
+
+[tools.wild]
+description = "Scoped dependency-contract checker for Rust/Cargo updates"
+
+[tools.wild.detector]
+type = "command"
+path = "wild"
+
+[tools.sunshine]
+description = "Compiles claim anchor manifests into tagged, auditable documents (PDF/MD/org/HTML)"
+
+[tools.sunshine.detector]
+type = "command"
+path = "sunshine"
+
+[tools.funkalization]
+description = "Visual semantic design workspace — versioned design semantics with evidence tracking"
+
+[tools.funkalization.detector]
+type = "command"
+path = "funkalization"

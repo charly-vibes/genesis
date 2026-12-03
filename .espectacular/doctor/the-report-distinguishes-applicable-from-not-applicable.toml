@@ -1,0 +1,11 @@
+id = "the-report-distinguishes-applicable-from-not-applicable"
+description = "a report shows a distinct not-applicable state a reader can tell apart"
+archetype = "CE"
+status = "active"
+superseded_by = ""
+authored_with = "0.16.0"
+
+[tests]
+cargo = [
+    { flags = "doctor_na_report_renders_the_state_distinctly", timeout_seconds = 60 },
+]

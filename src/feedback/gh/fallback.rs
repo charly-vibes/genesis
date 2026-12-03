@@ -95,8 +95,9 @@ pub(super) fn build_prefilled_url(opts: &CreateIssueOptions) -> String {
     let title = urlencode(&opts.title);
     let body = urlencode(&opts.body);
     let labels = urlencode(&opts.labels.join(","));
+    let host = opts.host.as_deref().unwrap_or("github.com");
     format!(
-        "https://github.com/{}/issues/new?title={}&body={}&labels={}",
+        "https://{host}/{}/issues/new?title={}&body={}&labels={}",
         opts.repo, title, body, labels
     )
 }

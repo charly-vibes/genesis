@@ -1,0 +1,11 @@
+id = "the-managed-block-check-detects-drift"
+description = "a drifted managed block is reported as a failure naming the block"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.16.0"
+
+[tests]
+cargo = [
+    { flags = "doctor_blocks_drifted_block_fails_naming_the_block", timeout_seconds = 60 },
+]

@@ -1,0 +1,12 @@
+id = "a-failure-exit-code-matches-the-envelope"
+description = "an ok-false envelope with a non-zero exit passes the exit-code check, whatever the code"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "failure_envelope_with_nonzero_exit_passes", timeout_seconds = 60 },
+    { flags = "failure_envelope_with_exit_two_passes", timeout_seconds = 60 },
+]

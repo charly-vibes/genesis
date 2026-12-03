@@ -20,9 +20,11 @@ use super::{CONNECT_TIMEOUT, DEFAULT_TTL_SECS, TOTAL_TIMEOUT, debug_emit};
 /// GET `url` and return the body as a string; on HTTP-status or transport
 /// errors, record the appropriate backoff entry in `backoff_cache_file` and
 /// return `None` (terminal).
+/// `backoff_cache_file` is `None` for sources without a cache policy
+/// (GitHub, npm): their failures stay fail-silent without backoff writes.
 pub(super) fn http_get_body(
     url: &str,
-    backoff_cache_file: &std::path::Path,
+    backoff_cache_file: Option<&std::path::Path>,
     user_agent: Option<&str>,
 ) -> Option<String> {
     let response = send_request(url, backoff_cache_file, user_agent)?;
@@ -39,14 +41,18 @@ pub(super) fn http_get_body(
 /// backoff entries and a terminal `None`.
 fn send_request(
     url: &str,
-    backoff_cache_file: &std::path::Path,
+    backoff_cache_file: Option<&std::path::Path>,
     user_agent: Option<&str>,
 ) -> Option<ureq::Response> {
     let agent = http_agent(user_agent);
     match agent.get(url).call() {
         Ok(response) => Some(response),
         Err(ureq::Error::Status(code, _)) => {
-            backoff_for_status(url, code, backoff_cache_file);
+            if let Some(file) = backoff_cache_file {
+                backoff_for_status(url, code, file);
+            } else {
+                debug_emit(&format!("HTTP {code} for {url}"));
+            }
             None
         }
         Err(err) => transport_error(backoff_cache_file, err),
@@ -55,14 +61,13 @@ fn send_request(
 
 /// Transport (non-status) error: note it and take the short backoff.
 fn transport_error(
-    backoff_cache_file: &std::path::Path,
+    backoff_cache_file: Option<&std::path::Path>,
     err: ureq::Error,
 ) -> Option<ureq::Response> {
     debug_emit(&format!("transport error: {err}"));
-    write_cache(
-        backoff_cache_file,
-        backoff_entry(backoff_cache_file, ERROR_BACKOFF_SECS),
-    );
+    if let Some(file) = backoff_cache_file {
+        write_cache(file, backoff_entry(file, ERROR_BACKOFF_SECS));
+    }
     None
 }
 

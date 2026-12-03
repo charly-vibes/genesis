@@ -33,9 +33,11 @@ use std::time::Duration;
 mod cache;
 mod fetch;
 mod http;
+mod sources;
 mod version;
 
 use fetch::{fetch_latest, fresh_cache_hit, persist_outcome};
+pub use sources::VersionSource;
 
 /// Default cache TTL: 7 days.
 pub const DEFAULT_TTL_SECS: u64 = 7 * 24 * 60 * 60;
@@ -159,7 +161,7 @@ pub fn check_with(
 
 /// A crate name is safe to interpolate into URLs and cache filenames:
 /// non-empty, ASCII alphanumeric plus `-` and `_` (genesis-4mq CORR-002).
-fn is_valid_crate_name(crate_name: &str) -> bool {
+pub(super) fn is_valid_crate_name(crate_name: &str) -> bool {
     !crate_name.is_empty()
         && crate_name
             .chars()
@@ -169,11 +171,48 @@ fn is_valid_crate_name(crate_name: &str) -> bool {
 /// One stderr line when `GENESIS_UPDATE_CHECK_DEBUG` is set to a non-empty
 /// value. De-risks silent 404s while wiring dependents (wai's crate is
 /// `wai-cli`, NOT `wai`). genesis-4mq EXCL-002.
-fn debug_emit(reason: &str) {
+pub(super) fn debug_emit(reason: &str) {
     if std::env::var("GENESIS_UPDATE_CHECK_DEBUG")
         .ok()
         .is_some_and(|v| !v.is_empty())
     {
         eprintln!("genesis-vibes update-check: {reason}");
     }
+}
+
+/// Resolve the latest published version of `id` from `source`.
+///
+/// Coordinates: a crate name for [`VersionSource::CratesIo`], an
+/// `owner/repo` path for [`VersionSource::GitHubRelease`], a package name
+/// for [`VersionSource::Npm`]. Fail-silent like [`check`]: unreachable
+/// publishers and malformed answers yield `None`, never a panic.
+///
+/// The crates.io source shares [`check`]'s cache pipeline (same TTL,
+/// backoff, latest-stable selection); the other sources are uncached.
+pub fn latest_version(source: VersionSource, id: &str) -> Option<String> {
+    sources::latest_version_with(source, id, None, None, None)
+}
+
+/// One comparison path for every publisher (add-version-source-abstraction):
+/// `true` when `installed` is behind `published`. An installed semver
+/// pre-release always counts as current; otherwise the [`check`]-style
+/// newer-than comparison decides (semver when both parse, calendar/numeric
+/// fallback otherwise).
+pub fn is_outdated(installed: &str, published: &str) -> bool {
+    version::is_outdated(installed, published)
+}
+
+/// Like [`latest_version`], but with explicit cache directory, API base
+/// URL, and npm binary override — the hermetic-test and advanced-wiring
+/// entry point. Performs no env-var or cache-location resolution beyond
+/// what the arguments provide.
+#[doc(hidden)]
+pub fn latest_version_with(
+    source: VersionSource,
+    id: &str,
+    cache_dir: Option<&std::path::Path>,
+    api_base: Option<&str>,
+    npm_bin: Option<&str>,
+) -> Option<String> {
+    sources::latest_version_with(source, id, cache_dir, api_base, npm_bin)
 }

@@ -33,6 +33,7 @@ pub mod scratch;
 use content::{IssueContent, apply_title_override, issue_title_and_body};
 mod content;
 
+use crate::git::remote_url;
 use crate::suggestions::{CommandRegistry, SuggestionEngine};
 use std::path::Path;
 
@@ -103,8 +104,18 @@ pub fn handle_feedback(
 
     let content = assembled_content(args, tool_name, tool_version, project_root)?;
     let redacted = redact_body(&content.body_parts, repo);
+    let host = resolve_remote_host(project_root);
 
-    file_issue(args, repo, content.title, redacted)
+    file_issue(args, repo, content.title, redacted, host)
+}
+
+/// Host of the origin remote (e.g. `ghe.corp.example`), or `None` when no
+/// remote exists or its URL has no host — callers fall back to `github.com`.
+fn resolve_remote_host(project_root: &Path) -> Option<String> {
+    remote_url(project_root, "origin")
+        .ok()
+        .flatten()
+        .and_then(|url| crate::git::remote_host(&url))
 }
 
 /// Assemble the issue content: title/body from the args' content source,
@@ -203,17 +214,30 @@ fn file_issue(
     repo: &str,
     title: String,
     body: String,
+    host: Option<String>,
 ) -> Result<gh::GhResult, String> {
     let labels = labels_for_kind(&args.kind);
     if args.dry_run {
-        return dry_run_result(repo, &title, &labels, &body);
+        return dry_run_result(repo, &title, &labels, &body, host.as_deref());
     }
+    create_issue(repo, title, body, labels, host)
+}
+
+/// Submit the issue via `gh` (the non-dry-run path).
+fn create_issue(
+    repo: &str,
+    title: String,
+    body: String,
+    labels: Vec<String>,
+    host: Option<String>,
+) -> Result<gh::GhResult, String> {
     let opts = gh::CreateIssueOptions {
         repo: repo.to_string(),
         title,
         body,
         labels,
         dry_run: false,
+        host,
     };
     gh::create_issue(&opts)
 }
@@ -224,6 +248,7 @@ fn dry_run_result(
     title: &str,
     labels: &[String],
     body: &str,
+    host: Option<&str>,
 ) -> Result<gh::GhResult, String> {
     eprintln!("{body}");
     eprintln!();
@@ -232,7 +257,8 @@ fn dry_run_result(
         labels.join(", ")
     );
     Ok(gh::GhResult::FallbackUrl(format!(
-        "https://github.com/{repo}/issues/new"
+        "https://{}/{repo}/issues/new",
+        host.unwrap_or("github.com")
     )))
 }
 

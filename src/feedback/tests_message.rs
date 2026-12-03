@@ -7,7 +7,7 @@ use super::*;
 #[test]
 fn from_last_error_body_renders_captured_message() {
     let _dir = tmp();
-    let tool = test_tool("msg-render");
+    let tool = unique_tool_name("msg-render");
     write_scratch(&tool, 1);
 
     let args = FeedbackArgs::new("bug", true, true);
@@ -23,7 +23,7 @@ fn from_last_error_body_renders_captured_message() {
 #[test]
 fn from_last_error_body_omits_message_when_absent() {
     let _dir = tmp();
-    let tool = test_tool("msg-absent");
+    let tool = unique_tool_name("msg-absent");
     let record = ErrorRecord::new(
         "2026-07-29T12:00:00Z",
         vec![tool.clone(), "check".into()],

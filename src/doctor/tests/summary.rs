@@ -21,7 +21,8 @@ fn test_summary_is_healthy() {
         DoctorSummary {
             pass: 1,
             warn: 0,
-            fail: 0
+            fail: 0,
+            ..Default::default()
         }
         .is_healthy()
     );
@@ -29,7 +30,8 @@ fn test_summary_is_healthy() {
         !DoctorSummary {
             pass: 0,
             warn: 1,
-            fail: 0
+            fail: 0,
+            ..Default::default()
         }
         .is_healthy()
     );
@@ -37,7 +39,8 @@ fn test_summary_is_healthy() {
         !DoctorSummary {
             pass: 0,
             warn: 0,
-            fail: 1
+            fail: 1,
+            ..Default::default()
         }
         .is_healthy()
     );
@@ -49,7 +52,8 @@ fn test_summary_has_failures() {
         !DoctorSummary {
             pass: 0,
             warn: 1,
-            fail: 0
+            fail: 0,
+            ..Default::default()
         }
         .has_failures()
     );
@@ -57,7 +61,8 @@ fn test_summary_has_failures() {
         DoctorSummary {
             pass: 0,
             warn: 0,
-            fail: 1
+            fail: 1,
+            ..Default::default()
         }
         .has_failures()
     );

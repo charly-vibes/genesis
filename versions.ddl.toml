@@ -36,5 +36,30 @@ podras = "0.1.0"
 # regeneration idempotence harness (fixture::TreeSnapshot,
 # Fixture::assert_regeneration_idempotent[_with_warmup],
 # managed_block::bytes_sha8). Additive only.
+# 0.16.1 (patch, genesis-cn6): behavior-preserving refactor of the crates.io
+# path onto the shared VersionSource comparison (`is_outdated`), plus new
+# `CratesIo`/`GitHubRelease`/`Npm` sources and `latest_version(source, id)`
+# behind the same opt-in `update-check` feature. Public signatures of
+# `check`/`check_with`/`notice` unchanged.
+# 0.17.0 (minor, genesis-dyn): discovery schema split — declared vs
+# installed as distinct states; new `command` detector kind (PATH lookup,
+# resolved path reported); a third detection outcome `Invalid` for entries
+# that cannot be detected (no detector path, unknown kind), reported rather
+# than collapsed into not-installed; `scan_report` surfaces malformed-manifest
+# diagnostics without failing; fleet reference registry populated
+# (18 CLIs, incl. the `.espectacular` detector, genesis-lu6).
+# 0.17.0 (minor, genesis-ffc): new public module `genesis::conformance` —
+# the one-call envelope output-contract kit (`conformance_report`,
+# `assert_conforms`) asserting shape, error channel, hint channel (resolved
+# through `evals::parse_envelope`), and exit-code mapping. Test-time only;
+# no tool's runtime behavior changes. Additive.
+# 0.18.0 (minor, genesis-ykp): new public module `genesis::doctor::standard` —
+# the parameterized four-check battery (`ConfigCheck`, `InGitRepoCheck`,
+# `ManagedBlocksCheck`, `CiWorkflowCheck`, `StandardBatteryConfig`,
+# `standard_battery`) and a new result state `CheckStatus::NotApplicable`
+# (serializes as `"not-applicable"`, counted in `DoctorSummary.not_applicable`)
+# for checks the tool did not configure; `DoctorCheck::not_applicable` is the
+# opt-in hook, report types gained `Deserialize`. Existing checks keep their
+# behavior and the severity vocabulary is unchanged. Additive.
 [packages]
-genesis = "0.16.0"
+genesis = "0.17.0"

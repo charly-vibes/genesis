@@ -1,0 +1,11 @@
+id = "a-doctor-report-contributes-to-the-status-dashboard"
+description = "a registered doctor runner contributes findings; n/a rows produce no failure item"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.16.0"
+
+[tests]
+cargo = [
+    { flags = "doctor_findings_reach_the_dashboard", timeout_seconds = 60 },
+]

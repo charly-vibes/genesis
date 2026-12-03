@@ -47,6 +47,31 @@ pub fn remote_key(url: &str) -> String {
     strip_git_suffix(&normalized)
 }
 
+/// Extract the host from a git remote URL, or `None` when no host is
+/// present (local paths, empty input). Pure function — no git spawn.
+///
+/// Examples:
+/// - `https://ghe.corp.example/owner/repo.git` → `ghe.corp.example`
+/// - `git@ghe.corp:owner/repo.git` → `ghe.corp`
+/// - `ssh://git@ghe.corp:2222/owner/repo.git` → `ghe.corp`
+/// - `git@cv:owner/repo.git` → `cv` (ssh alias kept verbatim)
+pub fn remote_host(url: &str) -> Option<String> {
+    // A '/'-separated first segment is only a host when the URL had a
+    // scheme (`https://host/...`); otherwise `owner/repo` or a local path
+    // would misreport `owner` as a host.
+    let has_scheme = url.contains("://");
+    let stripped = strip_query_string(strip_protocol_and_auth(url));
+    let sep = stripped.find(['/', ':']);
+    let end = sep.unwrap_or(stripped.len());
+    let host = &stripped[..end];
+    let host_like = !host.is_empty()
+        && match sep {
+            Some(pos) => stripped.as_bytes()[pos] == b':' || has_scheme,
+            None => false,
+        };
+    host_like.then(|| host.to_string())
+}
+
 /// Strip protocol prefix (https://, http://, ssh://, git://, ftp://) and
 /// user:pass@ credentials (including PAT tokens).
 fn strip_protocol_and_auth(url: &str) -> &str {
@@ -82,5 +107,61 @@ fn strip_git_suffix(s: &str) -> String {
     match s.strip_suffix(".git") {
         Some(stripped) => stripped.to_string(),
         None => s.to_string(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::remote_host;
+
+    #[test]
+    fn host_from_scp_style() {
+        assert_eq!(
+            remote_host("git@ghe.corp:owner/repo.git"),
+            Some("ghe.corp".to_string())
+        );
+    }
+
+    #[test]
+    fn host_from_https() {
+        assert_eq!(
+            remote_host("https://ghe.corp.example/owner/repo.git"),
+            Some("ghe.corp.example".to_string())
+        );
+    }
+
+    #[test]
+    fn host_from_ssh_alias() {
+        assert_eq!(
+            remote_host("git@cv:charly-vibes/genesis.git"),
+            Some("cv".to_string())
+        );
+    }
+
+    #[test]
+    fn host_from_plain_github() {
+        assert_eq!(
+            remote_host("https://github.com/owner/repo"),
+            Some("github.com".to_string())
+        );
+        assert_eq!(
+            remote_host("git@github.com:owner/repo.git"),
+            Some("github.com".to_string())
+        );
+    }
+
+    #[test]
+    fn host_missing_when_unparseable() {
+        assert_eq!(remote_host(""), None);
+        assert_eq!(remote_host("owner/repo"), None);
+        assert_eq!(remote_host("/local/path"), None);
+    }
+
+    #[test]
+    fn host_from_ssh_url_with_port() {
+        assert_eq!(
+            remote_host("ssh://git@ghe.corp:2222/owner/repo.git"),
+            Some("ghe.corp".to_string())
+        );
     }
 }

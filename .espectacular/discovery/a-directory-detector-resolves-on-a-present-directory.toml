@@ -1,0 +1,11 @@
+id = "a-directory-detector-resolves-on-a-present-directory"
+description = "a directory detector resolves on a present directory"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "directory_detector_resolves_on_present_directory", timeout_seconds = 60 },
+]

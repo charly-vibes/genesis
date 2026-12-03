@@ -1,12 +1,12 @@
 //! Doctor report types: entries, summary, and the serializable report.
 
 use crate::envelope::{Envelope, EnvelopeKind};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 // ── CheckStatus ───────────────────────────────────────────────────────
 
 /// Outcome status for a single doctor check.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum CheckStatus {
     /// Check passed — no issues found.
@@ -15,6 +15,10 @@ pub enum CheckStatus {
     Warn,
     /// Check found a blocking issue.
     Fail,
+    /// Check was not applicable — the tool did not configure it, so it was
+    /// not examined. Never counts as healthy or as a failure.
+    #[serde(rename = "not-applicable")]
+    NotApplicable,
 }
 
 impl CheckStatus {
@@ -32,12 +36,18 @@ impl CheckStatus {
     pub fn is_fail(&self) -> bool {
         matches!(self, CheckStatus::Fail)
     }
+
+    /// Returns `true` if this check was not applicable (not configured, not
+    /// examined). Distinct from both pass and failure.
+    pub fn is_not_applicable(&self) -> bool {
+        matches!(self, CheckStatus::NotApplicable)
+    }
 }
 
 // ── CheckEntry ────────────────────────────────────────────────────────
 
 /// A single check's result in the doctor report.
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CheckEntry {
     /// Unique check name (e.g., `"wai.directory-structure"`).
     pub name: String,
@@ -98,12 +108,28 @@ impl CheckEntry {
             fix,
         }
     }
+
+    /// Create a not-applicable check entry: the tool did not configure this
+    /// check, so it was not examined. Never a pass and never a failure.
+    pub fn not_applicable(
+        name: impl Into<String>,
+        description: impl Into<String>,
+        message: impl Into<String>,
+    ) -> Self {
+        Self {
+            name: name.into(),
+            description: description.into(),
+            status: CheckStatus::NotApplicable,
+            message: message.into(),
+            fix: None,
+        }
+    }
 }
 
 // ── DoctorSummary ─────────────────────────────────────────────────────
 
 /// Summary counts for a doctor run.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DoctorSummary {
     /// Number of passing checks.
     pub pass: usize,
@@ -111,6 +137,8 @@ pub struct DoctorSummary {
     pub warn: usize,
     /// Number of failing checks.
     pub fail: usize,
+    /// Number of not-applicable checks (not configured, not examined).
+    pub not_applicable: usize,
 }
 
 impl DoctorSummary {
@@ -122,6 +150,7 @@ impl DoctorSummary {
             pass: count(CheckStatus::Pass),
             warn: count(CheckStatus::Warn),
             fail: count(CheckStatus::Fail),
+            not_applicable: count(CheckStatus::NotApplicable),
         }
     }
 
@@ -144,7 +173,7 @@ impl DoctorSummary {
 // ── DoctorReport ──────────────────────────────────────────────────────
 
 /// Full diagnostic report from a doctor run.
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DoctorReport {
     /// Tool name that produced this report (e.g., `"wai"`).
     pub tool: String,

@@ -1,0 +1,11 @@
+id = "the-config-check-validates-the-configured-file"
+description = "a configured config path that exists and parses reports valid, no failure"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.16.0"
+
+[tests]
+cargo = [
+    { flags = "doctor_config_existing_valid_config_passes", timeout_seconds = 60 },
+]

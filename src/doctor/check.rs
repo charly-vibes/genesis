@@ -58,6 +58,20 @@ pub trait DoctorCheck: Send + Sync {
     /// Errors are caught by the runner and reported as a single error result.
     fn run(&self, repo_root: &Path) -> Result<Vec<LintResult>, Box<dyn std::error::Error>>;
 
+    /// Message explaining why this check is not applicable, or `None` when
+    /// the check applies and should run.
+    ///
+    /// A check the tool did not configure reports not-applicable instead of
+    /// running: the report then never claims health for something that was
+    /// not examined. When this returns `Some`, the runner skips both
+    /// [`run`](DoctorCheck::run) and [`fix`](DoctorCheck::fix) and records a
+    /// not-applicable entry.
+    ///
+    /// Default: `None` — the check always applies.
+    fn not_applicable(&self) -> Option<String> {
+        None
+    }
+
     /// Whether this check supports automatic fixing via [`fix`].
     ///
     /// Default: `false`.

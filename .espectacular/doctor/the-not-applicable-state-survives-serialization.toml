@@ -1,0 +1,11 @@
+id = "the-not-applicable-state-survives-serialization"
+description = "not-applicable survives a serialize/read-back round trip, not healthy, not a failure"
+archetype = "CE"
+status = "active"
+superseded_by = ""
+authored_with = "0.16.0"
+
+[tests]
+cargo = [
+    { flags = "doctor_na_not_applicable_survives_serialization", timeout_seconds = 60 },
+]

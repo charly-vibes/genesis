@@ -1,0 +1,11 @@
+id = "a-declared-but-absent-tool-is-reported-as-not-installed"
+description = "a declared but absent tool is reported as declared and not installed"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "declared_but_absent_is_not_installed_and_not_an_error", timeout_seconds = 60 },
+]

@@ -44,6 +44,7 @@ fn test_dry_run_returns_error() {
         body: "body".into(),
         labels: vec![],
         dry_run: true,
+        host: None,
     };
     let result = create_issue(&opts);
     assert!(result.is_err());
@@ -79,10 +80,41 @@ fn test_gh_command_format() {
         body: "body".into(),
         labels: vec!["bug".into(), "help wanted".into()],
         dry_run: false,
+        host: None,
     };
     let cmd = build_gh_command(&opts);
     assert!(cmd.contains("gh issue create"));
     assert!(cmd.contains("--repo owner/repo"));
     assert!(cmd.contains("--label"));
     assert!(cmd.contains("--body-file -"));
+}
+
+#[test]
+fn test_prefilled_url_carries_enterprise_host() {
+    let mut opts = CreateIssueOptions::new("owner/repo", "Bug", "body");
+    opts.host = Some("ghe.corp.example".into());
+    let url = build_prefilled_url(&opts);
+    assert!(
+        url.starts_with("https://ghe.corp.example/owner/repo/issues/new?"),
+        "got: {url}"
+    );
+}
+
+#[test]
+fn test_prefilled_url_without_host_falls_back_to_github() {
+    let opts = CreateIssueOptions::new("owner/repo", "Bug", "body");
+    assert!(opts.host.is_none());
+    let url = build_prefilled_url(&opts);
+    assert!(url.starts_with("https://github.com/owner/repo/issues/new?"));
+}
+
+#[test]
+fn test_prefilled_url_scp_alias_host() {
+    let mut opts = CreateIssueOptions::new("charly-vibes/genesis", "Bug", "body");
+    opts.host = Some("cv".into());
+    let url = build_prefilled_url(&opts);
+    assert!(
+        url.starts_with("https://cv/charly-vibes/genesis/issues/new?"),
+        "got: {url}"
+    );
 }

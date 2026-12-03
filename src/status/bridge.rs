@@ -51,12 +51,21 @@ impl StatusContributor for DoctorStatusBridge {
     }
 }
 
-/// One dashboard item per non-passing doctor check.
+/// One dashboard item per applicable non-passing doctor check.
+///
+/// Not-applicable checks were not examined; they produce no item, so an
+/// unconfigured check never shows up as a failure (or as health) in the
+/// dashboard.
 fn failing_items(report: &crate::doctor::DoctorReport) -> Vec<StatusItem> {
     report
         .checks
         .iter()
-        .filter(|check| check.status != crate::doctor::CheckStatus::Pass)
+        .filter(|check| {
+            !matches!(
+                check.status,
+                crate::doctor::CheckStatus::Pass | crate::doctor::CheckStatus::NotApplicable
+            )
+        })
         .map(|check| StatusItem {
             label: check.name.clone(),
             value: check.message.clone(),
@@ -66,12 +75,13 @@ fn failing_items(report: &crate::doctor::DoctorReport) -> Vec<StatusItem> {
 }
 
 /// Map a doctor check status to a dashboard status level (only called for
-/// non-passing checks).
+/// non-passing checks; not-applicable rows are filtered out upstream).
 fn bridge_level(status: crate::doctor::CheckStatus) -> StatusLevel {
     match status {
         crate::doctor::CheckStatus::Pass => StatusLevel::Healthy,
         crate::doctor::CheckStatus::Warn => StatusLevel::Warning,
         crate::doctor::CheckStatus::Fail => StatusLevel::Error,
+        crate::doctor::CheckStatus::NotApplicable => StatusLevel::Healthy,
     }
 }
 

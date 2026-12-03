@@ -52,6 +52,8 @@ pub struct CreateIssueOptions {
     pub labels: Vec<String>,
     /// If true, only print what would be done.
     pub dry_run: bool,
+    /// Remote host for fallback URLs (`None` → `github.com`).
+    pub host: Option<String>,
 }
 
 impl CreateIssueOptions {
@@ -62,6 +64,7 @@ impl CreateIssueOptions {
             body: body.to_string(),
             labels: Vec::new(),
             dry_run: false,
+            host: None,
         }
     }
 }

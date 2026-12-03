@@ -1,7 +1,11 @@
 # git-hooks Specification
 
 ## Purpose
-TBD - created by archiving change add-git-hooks. Update Purpose after archive.
+Tool-agnostic git-hook mechanics — repository root discovery, marker-based
+install/uninstall, hook owner and framework detection, and lefthook wiring
+through the managed-block injector — so consuming tools stop maintaining
+private hook plumbing. The module holds no tool-specific gate commands;
+callers pass their markers and block contents as parameters.
 
 ## Requirements
 

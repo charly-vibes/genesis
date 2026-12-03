@@ -37,10 +37,15 @@
 mod check;
 mod report;
 mod runner;
+mod standard;
 
 pub use check::{DoctorCheck, LintCheckAdapter, lint_to_doctor};
 pub use report::{CheckEntry, CheckStatus, DoctorReport, DoctorSummary};
 pub use runner::{DoctorRunner, runner};
+pub use standard::{
+    CiWorkflowCheck, ConfigCheck, InGitRepoCheck, ManagedBlockSpec, ManagedBlocksCheck,
+    StandardBatteryConfig, standard_battery,
+};
 
 #[cfg(test)]
 mod tests;

@@ -1,0 +1,12 @@
+id = "a-crates-io-coordinate-resolves-to-a-version"
+description = "a crates io coordinate resolves to a version"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.8.0"
+
+[tests]
+cargo = [
+    { flags = "crates_io_source_resolves_published_version", timeout_seconds = 120 },
+    { flags = "crates_io_source_yields_nothing_for_unknown_crate", timeout_seconds = 120 }
+]

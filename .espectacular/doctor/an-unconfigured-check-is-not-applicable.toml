@@ -1,0 +1,11 @@
+id = "an-unconfigured-check-is-not-applicable"
+description = "a check the tool did not configure reports not-applicable, never valid/healthy"
+archetype = "CE"
+status = "active"
+superseded_by = ""
+authored_with = "0.16.0"
+
+[tests]
+cargo = [
+    { flags = "doctor_config_unconfigured_config_is_not_applicable", timeout_seconds = 60 },
+]

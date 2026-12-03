@@ -1,0 +1,11 @@
+id = "an-installed-version-behind-the-published-version-is-outdated"
+description = "an installed version behind the published version is outdated"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.8.0"
+
+[tests]
+cargo = [
+    { flags = "installed_lower_reports_outdated", timeout_seconds = 120 }
+]

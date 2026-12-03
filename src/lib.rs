@@ -6,6 +6,7 @@
 //! - `artifact_contract` — per-tool artifact contracts: consumes/produces/derived_from (new)
 //! - `cli`           — CLI helpers (completions, version-json pre-parse)
 //! - `config`        — shared config management
+//! - `conformance`   — fleet-wide envelope output-contract kit (new)
 //! - `discovery`     — tool discovery via `.genesis/tools.toml` manifest (new)
 //! - `doctor`        — diagnostic framework with auto-fix support (new)
 //! - `envelope`      — structured CLI output envelope (port from dont)
@@ -26,6 +27,7 @@ pub mod aix;
 pub mod artifact_contract;
 pub mod cli;
 pub mod config;
+pub mod conformance;
 pub mod discovery;
 pub mod doctor;
 pub mod envelope;

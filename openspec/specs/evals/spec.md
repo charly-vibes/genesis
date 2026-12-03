@@ -1,7 +1,11 @@
 # evals Specification
 
 ## Purpose
-TBD - created by archiving change add-aix-eval-loop. Update Purpose after archive.
+Reusable machinery for consumer eval scenarios: fixture environments with
+distractors, and checks that score only process-boundary signals (doc-drift
+blindness, receipt outcomes, action-format violations, hint resolution) on
+reports that can carry model attribution. It exists so tools build batteries
+against real genesis-built envelopes instead of per-tool ad-hoc harnesses.
 ## Requirements
 ### Requirement: Distractor fixtures in scenarios
 

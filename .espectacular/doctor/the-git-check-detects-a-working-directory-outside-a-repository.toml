@@ -1,0 +1,11 @@
+id = "the-git-check-detects-a-working-directory-outside-a-repository"
+description = "outside a Git repository the git check reports a failure naming the condition"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.16.0"
+
+[tests]
+cargo = [
+    { flags = "doctor_repo_outside_a_repository_fails_naming_the_condition", timeout_seconds = 60 },
+]

@@ -1,7 +1,11 @@
 # aix Specification
 
 ## Purpose
-TBD - created by archiving change add-aix-eval-loop. Update Purpose after archive.
+Token-cost estimation and budget-bounded generation for generated artifacts
+such as `llms.txt` / `llm.txt`: a labeled heuristic estimate, deterministic
+bounded generators that degrade content granularity instead of overflowing a
+declared budget, and an opt-in provenance footer so consumers can tell what
+generated a file and whether it still matches its source.
 ## Requirements
 ### Requirement: Token-cost estimate on generated artifacts
 

@@ -54,9 +54,12 @@ fn reduce_git_remote(text: &str, remote: &str) -> String {
 /// Redact values that look like secrets.
 ///
 /// Matches common secret patterns:
-/// - `token=abc123` → `token=[redacted]`
-/// - `--token abc123` → `--token [redacted]`
+/// - `token: abc123` → `token: [redacted]`
 /// - `"secret": "abc123"` → `"secret": "[redacted]"`
+/// - `Authorization: Bearer abc123` → `Authorization: Bearer [redacted]`
+///
+/// Prose mentioning keywords without key/value context is left alone:
+/// `token rotation failed` stays `token rotation failed`.
 fn redact_secret_values(input: &str) -> String {
     const SECRET_KEYWORDS: [&str; 7] = [
         "token", "secret", "password", "apikey", "api_key", "pat", "bearer",
@@ -71,18 +74,25 @@ fn redact_secret_values(input: &str) -> String {
     result
 }
 
-/// Patterns matching a secret next to `keyword`:
-/// `keyword=<value>`, `keyword <value>`, and `"keyword": "<value>"`.
-fn secret_patterns(keyword: &str) -> [String; 3] {
+/// Patterns matching a secret next to `keyword`. Each requires
+/// assignment-shaped key/value context so prose mentioning the keyword
+/// survives: `keyword=<value>`, `keyword: <value>`, `"keyword": "<value>"`,
+/// and — for `bearer` — the `Authorization: Bearer <value>` header shape.
+fn secret_patterns(keyword: &str) -> Vec<String> {
     let kw = regex::escape(keyword);
-    [
+    let mut patterns = vec![
         // key=value (shell-like)
         format!(r"(?i)({})(=)(\S+)", kw),
-        // key value (space-separated)
-        format!(r"(?i)({})(\s+)(\S+)", kw),
+        // key: value (assignment-like)
+        format!(r"(?i)({})(:\s+)(\S+)", kw),
         // "key": "value" (JSON-like)
         format!(r#"(?i)("{}":\s*")([^"]+)(")"#, kw),
-    ]
+    ];
+    if keyword == "bearer" {
+        // Authorization: Bearer <token> (HTTP header)
+        patterns.push(r"(?i)(authorization:\s*bearer)(\s+)(\S+)".to_string());
+    }
+    patterns
 }
 
 /// Replace every match of `pattern` with its captured key prefix plus

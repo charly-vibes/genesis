@@ -1,7 +1,11 @@
 # feedback Specification
 
 ## Purpose
-TBD - created by archiving change add-aix-eval-loop. Update Purpose after archive.
+Turns captured feedback — a ContextBundle with the recorded command, error
+expectation, and optional caller fixtures — into replayable Scenario objects
+so agent-reported failures become regression tests instead of tickets that
+go stale. The `aix-gap` issue kind flows through the same validation,
+redaction, and capture pipeline so AIX observations convert the same way.
 ## Requirements
 ### Requirement: Feedback context converts to scenarios
 

@@ -1,7 +1,11 @@
 # suite-linter Specification
 
 ## Purpose
-TBD - created by archiving change add-artifact-provenance. Update Purpose after archive.
+Repository-wide lint checks for generated content, starting with the
+managed-block drift check: regenerate each registered block and compare it
+against disk — by footer content hash where a footer exists, full text
+otherwise — reporting drifted files and blocks with a caller-supplied fix
+command.
 ## Requirements
 ### Requirement: Managed-block drift check
 

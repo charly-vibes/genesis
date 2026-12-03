@@ -105,7 +105,7 @@ detector = {{ type = \"{dtype}\", path = \"{dpath}\" }}
         let tools = scan(dir.path());
         assert_eq!(tools.len(), 1, "case {i}");
         assert_eq!(tools[0].name, *name, "case {i}");
-        assert_eq!(tools[0].detected, *detected, "case {i}");
+        assert_eq!(tools[0].installed(), *detected, "case {i}");
     }
 }
 
@@ -237,10 +237,10 @@ detector = { type = "directory", path = ".absent" }
     assert_eq!(tools.len(), 2);
 
     let present = tools.iter().find(|t| t.name == "present").require("value");
-    assert!(present.detected);
+    assert!(present.installed());
 
     let absent = tools.iter().find(|t| t.name == "absent").require("value");
-    assert!(!absent.detected);
+    assert!(!absent.installed());
 }
 
 // ── byte-stability ────────────────────────────────────────────────

@@ -11,10 +11,11 @@ fn tmp() -> TempDir {
 }
 
 /// Unique tool name per call: label + pid + a per-process counter.
-/// The scratch store is keyed by tool name (genesis-kpv: two calls
-/// sharing a label raced on the same scratch dir when tests ran in
-/// parallel), so uniqueness must be per call, not per label.
-fn test_tool(label: &str) -> String {
+///
+/// The scratch store is keyed by tool name (genesis-kpv: two calls sharing
+/// a label raced on the same scratch dir when tests ran in parallel), so
+/// uniqueness must be per call, not per label.
+fn unique_tool_name(label: &str) -> String {
     use std::sync::atomic::{AtomicU64, Ordering};
     static SEQ: AtomicU64 = AtomicU64::new(0);
     format!(
@@ -36,16 +37,16 @@ fn write_scratch(tool: &str, exit_code: i32) {
     scratch::write_scratch_best_effort(tool, &record);
 }
 
-#[path = "tests_message.rs"]
+#[path = "../tests_message.rs"]
 mod tests_message;
 
-#[path = "tests_title_body.rs"]
+#[path = "../tests_title_body.rs"]
 mod tests_title_body;
 
 #[test]
 fn test_handle_feedback_dry_run() {
     let dir = tmp();
-    let tool = test_tool("dry-run");
+    let tool = unique_tool_name("dry-run");
     write_scratch(&tool, 1);
 
     let args = FeedbackArgs::new("bug", true, true);
@@ -56,7 +57,7 @@ fn test_handle_feedback_dry_run() {
 #[test]
 fn test_handle_feedback_from_last_error_no_scratch() {
     let dir = tmp();
-    let tool = test_tool("no-scratch");
+    let tool = unique_tool_name("no-scratch");
     let args = FeedbackArgs::new("bug", true, true);
     let result = handle_feedback(&args, &tool, "0.1.0", "owner/repo", dir.path());
     assert!(result.is_err(), "should fail when no scratch exists");
@@ -69,7 +70,7 @@ fn test_handle_feedback_from_last_error_no_scratch() {
 #[test]
 fn test_handle_feedback_no_from_last_error() {
     let dir = tmp();
-    let tool = test_tool("no-from-last");
+    let tool = unique_tool_name("no-from-last");
     let args = FeedbackArgs::new("bug", true, false);
     let result = handle_feedback(&args, &tool, "0.1.0", "owner/repo", dir.path());
     assert!(result.is_err(), "should fail without --from-last-error");
@@ -82,7 +83,7 @@ fn test_handle_feedback_no_from_last_error() {
 #[test]
 fn test_handle_feedback_invalid_kind() {
     let dir = tmp();
-    let tool = test_tool("invalid-kind");
+    let tool = unique_tool_name("invalid-kind");
     let args = FeedbackArgs::new("invalid-kind", true, true);
     let result = handle_feedback(&args, &tool, "0.1.0", "owner/repo", dir.path());
     assert!(result.is_err(), "should reject invalid kind");
@@ -93,7 +94,7 @@ fn test_handle_feedback_invalid_kind() {
 #[test]
 fn test_handle_feedback_typo_suggestion_for_kind() {
     let dir = tmp();
-    let tool = test_tool("typo");
+    let tool = unique_tool_name("typo");
     let args = FeedbackArgs::new("featuer", true, true);
     let result = handle_feedback(&args, &tool, "0.1.0", "owner/repo", dir.path());
     assert!(result.is_err(), "should reject typo kind");
@@ -111,7 +112,7 @@ fn test_valid_kinds_list_matches_validation() {
     for kind in VALID_KINDS {
         let args = FeedbackArgs::new(kind.to_string(), true, true);
         let dir = tmp();
-        let tool = test_tool("valid-kind");
+        let tool = unique_tool_name("valid-kind");
         write_scratch(&tool, 1);
         let result = handle_feedback(&args, &tool, "0.1.0", "owner/repo", dir.path());
         assert!(
@@ -127,7 +128,7 @@ fn test_valid_kinds_list_matches_validation() {
 fn test_dry_run_prints_to_stderr() {
     // Verify dry_run returns FallbackUrl (not actually creating issue)
     let dir = tmp();
-    let tool = test_tool("dry-run-2");
+    let tool = unique_tool_name("dry-run-2");
     write_scratch(&tool, 1);
     let args = FeedbackArgs::new("bug", true, true);
     let result = handle_feedback(&args, &tool, "0.1.0", "owner/repo", dir.path());
@@ -145,7 +146,7 @@ fn test_dry_run_prints_to_stderr() {
 #[test]
 fn test_aix_gap_kind_is_accepted() {
     let dir = tmp();
-    let tool = test_tool("aix-gap");
+    let tool = unique_tool_name("aix-gap");
     write_scratch(&tool, 1);
     let args = FeedbackArgs::new("aix-gap", true, true);
     let result = handle_feedback(&args, &tool, "0.1.0", "owner/repo", dir.path());
@@ -159,7 +160,7 @@ fn test_aix_gap_kind_is_accepted() {
 #[test]
 fn test_aix_gap_near_misses_suggest_aix_gap() {
     let dir = tmp();
-    let tool = test_tool("aix-gap-typo");
+    let tool = unique_tool_name("aix-gap-typo");
     for kind in ["aix_gap", "aixgap"] {
         let args = FeedbackArgs::new(kind, true, false);
         let result = handle_feedback(&args, &tool, "0.1.0", "owner/repo", dir.path());
@@ -174,8 +175,6 @@ fn test_aix_gap_near_misses_suggest_aix_gap() {
 
 #[test]
 fn test_aix_gap_capture_converts_to_replayable_scenario() {
-    // The bundle an AIX-artifact consumer captures on a stale-artifact
-    // failure: sync exited 1 pointing at a repair command.
     let bundle = stale_artifact_bundle();
     let scenario = Scenario::from_feedback_context(&bundle, vec![]);
     let report = scenario.run(vec![stale_artifact_step()]).expect("fixture");
@@ -236,7 +235,7 @@ fn context_bundle_for_scratch(tool: &str, dir: &Path) -> String {
 #[test]
 fn handle_feedback_body_threads_record_fields_into_environment() {
     let dir = tmp();
-    let tool = test_tool("env-fields");
+    let tool = unique_tool_name("env-fields");
     write_scratch(&tool, 1);
     let env = context_bundle_for_scratch(&tool, dir.path());
     assert!(
@@ -266,3 +265,5 @@ fn record_repro_hash_delegates_to_context_scheme() {
     };
     assert_ne!(scenario::record_repro_hash(&other), via_delegate);
 }
+
+mod dry_run_tests;

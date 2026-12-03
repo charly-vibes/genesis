@@ -1,0 +1,11 @@
+id = "an-unrecognized-state-is-not-a-failure"
+description = "a consumer tolerates a state it does not recognize: neither failure nor healthy"
+archetype = "CE"
+status = "active"
+superseded_by = ""
+authored_with = "0.16.0"
+
+[tests]
+cargo = [
+    { flags = "doctor_na_unrecognized_state_is_neither_failure_nor_health", timeout_seconds = 60 },
+]

@@ -1,0 +1,11 @@
+id = "a-file-detector-resolves-on-a-present-file"
+description = "a file detector resolves on a present file"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "file_detector_resolves_on_present_file", timeout_seconds = 60 },
+]

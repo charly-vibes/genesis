@@ -1,7 +1,11 @@
 # managed-block Specification
 
 ## Purpose
-TBD - created by archiving change add-artifact-provenance. Update Purpose after archive.
+Delimited managed-block injection for generated file sections (e.g.
+lefthook.yml wiring): idempotent inject/update of tagged blocks that outside
+tools can recognize and re-read, with an optional provenance footer (generator
+version, content hash, block name) so drift can be detected by hash instead of
+full-text comparison.
 ## Requirements
 ### Requirement: Provenance footer on injected managed blocks
 

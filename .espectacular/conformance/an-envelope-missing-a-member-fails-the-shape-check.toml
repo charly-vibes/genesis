@@ -1,0 +1,11 @@
+id = "an-envelope-missing-a-member-fails-the-shape-check"
+description = "an envelope missing any member fails the shape check, naming the member"
+archetype = "CE"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "missing_member_fails_the_shape_check_and_names_it", timeout_seconds = 60 },
+]

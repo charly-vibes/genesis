@@ -1,0 +1,12 @@
+id = "a-single-call-reports-every-violated-property"
+description = "one kit invocation reports shape, error, hint and exit violations at once, not just the first"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "one_invocation_reports_every_violated_property", timeout_seconds = 60 },
+    { flags = "assert_conforms_lists_every_violation", timeout_seconds = 60 },
+]

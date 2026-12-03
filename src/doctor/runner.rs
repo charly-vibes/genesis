@@ -93,15 +93,17 @@ impl DoctorRunner {
         fix: bool,
     ) -> Result<DoctorReport, Box<dyn std::error::Error>> {
         let mut entries = Vec::new();
-
         for check in &self.checks {
+            if let Some(entry) = not_applicable_entry(check.as_ref()) {
+                entries.push(entry);
+                continue;
+            }
             if fix && check.auto_fixable() {
                 self.run_fixable_check(check.as_ref(), repo_root, &mut entries);
             } else {
                 self.run_plain_check(check.as_ref(), repo_root, &mut entries);
             }
         }
-
         Ok(DoctorReport::new(&self.tool_name, entries))
     }
 
@@ -209,6 +211,13 @@ impl DoctorRunner {
             }
         }
     }
+}
+
+/// Entry for a check that reports itself not applicable, or `None`.
+fn not_applicable_entry(check: &dyn DoctorCheck) -> Option<CheckEntry> {
+    check
+        .not_applicable()
+        .map(|message| CheckEntry::not_applicable(check.name(), check.description(), message))
 }
 
 /// Entry describing the post-fix state of a check.

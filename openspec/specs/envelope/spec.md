@@ -1,7 +1,11 @@
 # envelope Specification
 
 ## Purpose
-TBD - created by archiving change add-aix-eval-loop. Update Purpose after archive.
+The JSON output contract shared by every suite tool: one parse path for
+envelopes carrying result payloads, warnings, hints, structured error
+remediation, and optional receipt metadata. Receipts, terminal-outcome
+classification, and retry identity give consumers and eval harnesses a
+uniform, machine-checkable view of what a command did and what to run next.
 ## Requirements
 ### Requirement: Receipt metadata on envelopes
 

@@ -1,0 +1,11 @@
+id = "an-unknown-detector-kind-is-rejected"
+description = "an unknown detector kind is reported invalid and never installed"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "unknown_detector_kind_is_invalid_and_never_installed", timeout_seconds = 60 },
+]

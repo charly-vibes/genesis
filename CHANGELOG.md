@@ -5,6 +5,97 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **`genesis::conformance`** (genesis-ffc,
+  openspec/changes/add-envelope-conformance-kit): the fleet-wide envelope
+  output contract as one call. `conformance_report(stdout, exit_code)`
+  evaluates all four properties of a captured invocation and
+  `assert_conforms(&report, &["shape", "error", "hint", "exit"])` asserts
+  the ones the tool owes: envelope shape (`ok`, `envelope_version`,
+  `cli_version`, `envelope_kind`, `data`), the error channel
+  (`data.remediation` with at least one command), the hint channel
+  (resolved through `genesis::evals::parse_envelope`, the reader the
+  fleet's evaluations use — legacy top-level `hints` still pass it), and
+  the exit-code mapping (success/non-success, never the exact code). One
+  invocation reports every violated property, not just the first; checks
+  are selected per call, so a success-only command may owe no error/hint
+  checks. Test-time only — no tool's runtime behavior changes. Adopted
+  optionally by each downstream tool as a single test alongside its local
+  compatibility suite.
+- **AIX artifact provenance footers** (genesis-3xf,
+  openspec/changes/add-artifact-provenance): `*_with_provenance` and
+  `*_timestamped` variants of `generate_llms_txt` / `generate_llm_txt` (and
+  the bounded `llms.txt` variant) append a `# provenance:` footer line
+  carrying the generator version, an 8-hex content hash (pinned FNV-1a,
+  covering only the artifact content — never the footer), and in the
+  timestamped variants a caller-supplied RFC 3339 generation time. Default
+  variants stay byte-identical to pre-footer output. Managed-block
+  injection gains the opt-in `BlockInjector::with_provenance` footer
+  (`<!-- provenance: generator=… version=… source=… sha=… -->`) with
+  `content_sha8` / `provenance_footer` / `split_provenance_footer`
+  primitives.
+- **`ManagedBlockDrift` lint check** (same change, §3):
+  `suite_linter::ManagedBlockDrift` + `DriftTarget` compare deployed
+  managed blocks against regenerated content — provenance-hash fast path,
+  full-text fallback for footer-less blocks; drift is a Warning carrying
+  the owning tool's fix command, missing file/block is Advisory.
+- **`receipt_records_terminal_outcome` eval check** (genesis-1mm, §4):
+  the final envelope of a mutating step must carry a `ReceiptMeta` receipt
+  whose `terminal_outcome` agrees with the envelope's `ok` flag; a missing
+  receipt, schema drift, or a success/failure contradiction is a tool fault.
+- **`aix-gap` feedback kind** (genesis-d6x, §5): `--kind aix-gap` reports
+  AIX-artifact failures (stale generated docs, drifted managed blocks);
+  `aix_gap`/`aixgap` yield a typo suggestion.
+
+Placement of this entry pending EXCL-002 decision.
+
+- **`genesis::discovery` declared/installed split** (genesis-dyn,
+  openspec/changes/populate-tool-registry): a registry entry now means
+  "declared — this tool exists in the suite"; whether it is **installed**
+  in the working copy at hand is a separate, probed state
+  (`DetectedTool::declared`/`installed()`, `ToolStatus::Installed` with
+  the path that matched / `NotInstalled`). Absence of a tool is a
+  finding, never an error or a panic. A new `command` detector kind joins
+  `file` and `directory` (executable looked up on `PATH`, resolved path
+  reported); a third outcome `ToolStatus::Invalid` reports entries that
+  cannot be detected (no detector path, unknown kind) instead of
+  collapsing them into "not installed"; `scan_report` surfaces a
+  malformed manifest as a non-fatal diagnostic. The fleet reference
+  registry (`.genesis/tools.toml`) is populated with all 18 Rust CLIs,
+  including the `.espectacular` detector (beads genesis-lu6).
+
+- **`genesis::update_check` version sources** (genesis-cn6,
+  openspec/changes/add-version-source-abstraction): a `VersionSource`
+  abstraction over the publishers the fleet actually uses — `CratesIo`,
+  `GitHubRelease` (latest release `tag_name`, leading `v` trimmed), and
+  `Npm` (resolved through the npm CLI, `cmd /C` on Windows) — with one
+  `latest_version(source, id)` entry point and one comparison path
+  (`is_outdated`: an installed semver pre-release always counts as
+  current). The crates.io path is re-expressed as `VersionSource::CratesIo`
+  with unchanged behavior (cache TTL, fail-silent, notice text). The
+  `update-check` feature stays opt-in; no tool gains a network call by
+  default.
+
+- **`genesis::doctor::standard`** (genesis-ykp,
+  openspec/changes/add-standard-doctor-checks): the shared, parameterized
+  check battery behind the fleet's `doctor` commands — `ConfigCheck` (the
+  tool's config file exists and parses as TOML), `InGitRepoCheck` (working
+  directory inside a Git repository, via the read-only `git::repo_root_from`
+  walk), `ManagedBlocksCheck` (named managed blocks match their injected
+  state — drift detection), and `CiWorkflowCheck` (the configured CI
+  workflow file exists), assembled by `standard_battery(&StandardBatteryConfig)`
+  into ordinary `DoctorCheck`s a tool mixes with its domain checks in one
+  runner. A check the tool did not configure reports **not-applicable**
+  (`CheckStatus::NotApplicable`, serialized `"not-applicable"`, counted in
+  `DoctorSummary.not_applicable`) — never healthy, never a failure — via the
+  new `DoctorCheck::not_applicable` hook; report types gained `Deserialize`
+  so serialized reports round-trip and consumers can tolerate unknown
+  states. The status bridge carries the state: not-applicable rows produce
+  no dashboard item. Existing checks keep their behavior; the severity
+  vocabulary is unchanged. Adoption by the 9 doctor-shipping tools is
+  opt-in, one ticket per repo.
+
 ## [0.16.0] — 2026-11-30
 
 ### Added

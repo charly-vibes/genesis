@@ -86,6 +86,40 @@ fn test_redact_does_not_overredact_key_substrings() {
     assert!(result.contains("keymap"));
 }
 
+/// Prose mentioning secret keywords must NOT be redacted: only
+/// assignment-shaped key/value context triggers redaction.
+#[test]
+fn test_redact_does_not_redact_prose_adjacency() {
+    let cases = [
+        "refresh token rotation failed for the api key rotation job",
+        "bearer semantics are subtle",
+        "pat matching is case-insensitive",
+    ];
+    for input in cases {
+        let result = redact_secret_values(input);
+        assert_eq!(result, input, "prose should survive: {input:?}");
+    }
+}
+
+/// Assignment-shaped values must still be redacted after gating the
+/// space-separated rule on key/value context.
+#[test]
+fn test_redact_assignment_shaped_values_still_redacted() {
+    for (input, prefix) in [
+        ("token: abc123", "token: "),
+        ("token=abc123", "token="),
+        ("password=hunter2long", "password="),
+        (r#""api_key": "x1234567""#, r#""api_key": ""#),
+        ("Authorization: Bearer eyJabc123", "Authorization: Bearer "),
+    ] {
+        let result = redact_secret_values(input);
+        assert!(
+            result.starts_with(prefix) && result.contains("[redacted]"),
+            "{input:?} should redact, got {result:?}"
+        );
+    }
+}
+
 // ── Env var value redaction ───────────────────────────────────────
 
 fn env_var_value_redacted(input: &str) -> String {

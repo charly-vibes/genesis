@@ -1,7 +1,11 @@
 # genesis Specification
 
 ## Purpose
-TBD - created by archiving change add-genesis-foundation. Update Purpose after archive.
+The shared crate for cross-cutting CLI, AIX, and self-healing infrastructure
+needed by two or more charly-vibes tools — JSON envelopes, suggestions,
+git-hook primitives, and related surfaces. Its charter is the two-tool
+boundary rule, tag-pinned git distribution, and SemVer versioning with
+coordinated, deprecated removals across dependents.
 ## Requirements
 ### Requirement: Shared crate for cross-cutting CLI infrastructure
 

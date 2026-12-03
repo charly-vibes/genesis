@@ -277,7 +277,7 @@ fn z_path_input<P: AsRef<Path>>(root: &Path, paths: &[P]) -> String {
 mod remote;
 mod worktree;
 
-pub use remote::{remote_key, remote_url, remote_url_with_policy};
+pub use remote::{remote_host, remote_key, remote_url, remote_url_with_policy};
 pub use worktree::{
     WorktreeFacts, current_branch, current_branch_with_policy, worktree_facts,
     worktree_facts_with_policy,

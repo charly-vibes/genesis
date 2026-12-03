@@ -1,0 +1,11 @@
+id = "a-conforming-error-envelope-passes-the-error-check"
+description = "an error envelope whose data.remediation names a command passes the error check"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "conforming_error_envelope_passes_the_error_check", timeout_seconds = 60 },
+]

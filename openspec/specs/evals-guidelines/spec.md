@@ -1,7 +1,12 @@
 # evals-guidelines Specification
 
 ## Purpose
-TBD - created by archiving change add-evals-guidelines. Update Purpose after archive.
+Process guidelines for consumer eval batteries: a three-tier ladder with
+bounded claims, provenance-tracked scenarios, process-boundary-only scoring,
+and confinement, bounds, and attribution rules for live model runs. It also
+defines the interoperable report contract and the fault-routing rule that
+separates tool tickets from AIX-channel work, so batteries from different
+tools aggregate and compare without per-tool mapping.
 ## Requirements
 ### Requirement: Tier ladder
 
@@ -135,26 +140,36 @@ steps.
 - **THEN** the scenario's empty-trajectory guard SHALL fail
 - **AND** the trial SHALL NOT be recorded as passed
 
-### Requirement: Live action protocol
+### Requirement: Structured action per turn
 
 Consumer harnesses running tier 2 SHALL require the agent to return one
 structured action per turn (exact command line plus done flag). Each turn
-the model SHALL receive a standardized minimum context: the scenario
-prompt and the fixture root path inside the sandbox. The **fixture
-surface** — the files the fixture contains and their contents — is
-observed only through executing actions. The context SHALL never include
-the check logic, the expected outcomes, or the distractor registry. On
-malformed output the harness SHALL re-ask once with the format error
+the model SHALL receive a standardized minimum context: the scenario prompt
+and the fixture root path inside the sandbox. The **fixture surface** — the
+files the fixture contains and their contents — is observed only through
+executing actions. The context SHALL never include the check logic, the
+expected outcomes, or the distractor registry.
+
+#### Scenario: check logic is never exposed
+
+- **WHEN** the harness builds the model's per-turn context
+- **THEN** it SHALL include only the scenario prompt and the fixture
+  root path inside the sandbox
+- **AND** it SHALL NOT include check definitions, expected outcomes, or
+  the distractor registry
+
+#### Scenario: parseable actions are executed once
+
+- **WHEN** the model returns a parseable action
+- **THEN** the harness SHALL execute the command exactly once
+- **AND** the resulting step SHALL be recorded with `executed: true`
+
+### Requirement: Malformed output handling
+
+On malformed output the harness SHALL re-ask once with the format error
 attached (the re-ask consumes a turn of the cap); persistent malformation
 SHALL end the trial as `invalid_output` with agent fault
-`ERR_ACTION_FORMAT_VIOLATION`. Every live trial SHALL be bounded by a
-turn cap, a wall-clock timeout, and a token-estimate budget — measured
-with the `aix` chars/4 heuristic over the trial's full prompt and
-completion traffic, and labeled as heuristic. The applied cap, timeout,
-and budget values SHALL be recorded in the report. A trial stopped at a
-bound SHALL end `failed`, SHALL name the reached bound in the report,
-and the bound stop itself SHALL NOT be attributed as an agent or tool
-fault.
+`ERR_ACTION_FORMAT_VIOLATION`.
 
 #### Scenario: one re-ask on malformed output
 
@@ -173,11 +188,15 @@ fault.
 - **AND** the report SHALL carry `ERR_ACTION_FORMAT_VIOLATION` as an
   agent fault, distinct from `ERR_TOOL_EXECUTION_HALLUCINATION`
 
-#### Scenario: parseable actions are executed once
+### Requirement: Trial bounds
 
-- **WHEN** the model returns a parseable action
-- **THEN** the harness SHALL execute the command exactly once
-- **AND** the resulting step SHALL be recorded with `executed: true`
+Every live trial SHALL be bounded by a turn cap, a wall-clock timeout, and a
+token-estimate budget — measured with the `aix` chars/4 heuristic over the
+trial's full prompt and completion traffic, and labeled as heuristic. The
+applied cap, timeout, and budget values SHALL be recorded in the report. A
+trial stopped at a bound SHALL end `failed`, SHALL name the reached bound in
+the report, and the bound stop itself SHALL NOT be attributed as an agent or
+tool fault.
 
 #### Scenario: bounds stop runaway trials
 
@@ -187,28 +206,25 @@ fault.
 - **AND** the trial SHALL end `failed` with the reached bound named in
   the report and no agent- or tool-fault attribution for the stop itself
 
-#### Scenario: check logic is never exposed
-
-- **WHEN** the harness builds the model's per-turn context
-- **THEN** it SHALL include only the scenario prompt and the fixture
-  root path inside the sandbox
-- **AND** it SHALL NOT include check definitions, expected outcomes, or
-  the distractor registry
-
-### Requirement: Free-tier entry and attribution
+### Requirement: Free-tier registry ordering
 
 The model registry SHALL be ordered with OpenRouter `:free` model ids as
 the default first candidates of the registry — nothing about them is
-special-cased beyond that ordering. The ordering defines trial
-scheduling priority (which cells run first); it is not failover
-semantics — model fallback is a caller-level decision that SHALL be
-recorded when used. Reports SHALL record the raw model id verbatim
-(including the `:free` suffix), one row per repetition, indexed 0-based
-per scenario × model cell. On HTTP 429 the harness SHALL retry once
-after a delay of at least two seconds; the delay used SHALL be recorded
-in the report. A second 429 SHALL end the trial `rate_limited` — never
-attributed as a tool fault, never silently retried against a different
-model.
+special-cased beyond that ordering. The ordering defines trial scheduling
+priority (which cells run first); it is not failover semantics — model
+fallback is a caller-level decision that SHALL be recorded when used.
+
+#### Scenario: no silent model substitution
+
+- **WHEN** a harness falls back to a different model for a cell
+- **THEN** the substitution SHALL be recorded
+- **AND** each trial's report SHALL name the model that actually produced
+  its trajectory
+
+### Requirement: Verbatim attribution and repetitions
+
+Reports SHALL record the raw model id verbatim (including the `:free`
+suffix), one row per repetition, indexed 0-based per scenario × model cell.
 
 #### Scenario: raw attribution
 
@@ -220,17 +236,17 @@ model.
 - **WHEN** a cell (scenario × model) is replayed more than once
 - **THEN** each repetition SHALL be a separate report row
 
+### Requirement: 429 retry policy
+
+On HTTP 429 the harness SHALL retry once after a delay of at least two
+seconds; the delay used SHALL be recorded in the report. A second 429 SHALL
+end the trial `rate_limited` — never attributed as a tool fault, never
+silently retried against a different model.
+
 #### Scenario: 429 is retried once then recorded
 
 - **WHEN** two consecutive OpenRouter calls return 429
 - **THEN** the trial SHALL end `rate_limited` with no fault attribution
-
-#### Scenario: no silent model substitution
-
-- **WHEN** a harness falls back to a different model for a cell
-- **THEN** the substitution SHALL be recorded
-- **AND** each trial's report SHALL name the model that actually produced
-  its trajectory
 
 ### Requirement: Sandbox confinement
 
@@ -260,25 +276,31 @@ execute each action exactly once and record captured streams verbatim.
 - **AND** checks MAY treat post-termination filesystem state as
   indeterminate rather than attributing it to the agent
 
-### Requirement: Interoperable report contract
+### Requirement: Versioned report contract
 
-Scenario reports SHALL serialize to a versioned JSON shape
-(`report_version`, additive evolution only within a version) carrying at
-minimum: scenario name, tool, outcome status (`passed | failed |
-rate_limited | invalid_output`), per-check outcomes — one per declared
-check, passing and failing — each carrying an outcome status, an
+Scenario reports SHALL serialize to a versioned JSON shape (`report_version`,
+additive evolution only within a version). The contract SHALL be published as
+a reference page with an example.
+
+#### Scenario: additive evolution
+
+- **WHEN** a new optional field is added to the report
+- **THEN** `report_version` SHALL remain unchanged
+- **AND** older consumers SHALL ignore the unknown field
+
+#### Scenario: breaking change bumps the version
+
+- **WHEN** a field is removed or re-typed
+- **THEN** `report_version` SHALL be incremented
+
+### Requirement: Minimum report fields
+
+Scenario reports SHALL carry at minimum: scenario name, tool, outcome status
+(`passed | failed | rate_limited | invalid_output`), per-check outcomes — one
+per declared check, passing and failing — each carrying an outcome status, an
 `ERR_*` code when and only when the failure is an agent fault, and a
-human-readable reason (for humans and tickets, not parsed by
-aggregators), and the bounds applied with their values. Optional fields
-SHALL be omitted, never `null`. Tier-2 rows SHALL additionally carry the
-raw model id and repetition index (0-based, per scenario × model cell);
-non-tier-2 rows MAY omit them. Three vocabularies are distinct and defined as follows: the
-**status** is the trial outcome (`invalid_output` carries the
-`ERR_ACTION_FORMAT_VIOLATION` agent fault; `rate_limited` carries no
-fault); a **fault** is the agent-vs-tool attribution of a failure; an
-**`ERR_*` code** is the shared taxonomy classification of an agent
-fault. The contract SHALL be published as a reference page with an
-example.
+human-readable reason (for humans and tickets, not parsed by aggregators),
+and the bounds applied with their values.
 
 #### Scenario: tool faults carry no code
 
@@ -293,32 +315,25 @@ example.
 - **THEN** a dashboard SHALL aggregate them without per-tool mapping
 - **AND** rows without model attribution SHALL group as non-tier-2
 
-#### Scenario: additive evolution
+### Requirement: Distinct vocabularies and tier-2 attribution columns
 
-- **WHEN** a new optional field is added to the report
-- **THEN** `report_version` SHALL remain unchanged
-- **AND** older consumers SHALL ignore the unknown field
+Three vocabularies are distinct: the **status** is the trial outcome
+(`invalid_output` carries the `ERR_ACTION_FORMAT_VIOLATION` agent fault;
+`rate_limited` carries none); a **fault** is the agent-vs-tool attribution
+of a failure; an **`ERR_*` code** is the taxonomy classification of an
+agent fault. Optional fields SHALL be omitted, never `null`. Tier-2 rows
+SHALL additionally carry the raw model id and repetition index (0-based,
+per scenario × model cell); non-tier-2 rows MAY omit them.
 
-#### Scenario: breaking change bumps the version
+#### Scenario: omitted fields are absent, not null
 
-- **WHEN** a field is removed or re-typed
-- **THEN** `report_version` SHALL be incremented
+- **WHEN** a report serializes an optional field it does not carry
+- **THEN** the field SHALL be absent from the serialized JSON, not `null`
 
-### Requirement: Fault routing
+### Requirement: Tool faults become tickets
 
 Tool faults SHALL be filed as tickets in the tool's repository and SHALL
-NOT be routed as AIX-channel work. Agent faults SHALL be routed by
-grouping the `ERR_*` agent-fault code within the same output channel
-(the suggestions, envelope, managed-block, or artifact surface the check
-probes): when the same agent-fault code appears across three or more
-distinct model ids for that channel — or across **all** configured ids
-when fewer than three are configured — the finding SHALL be routed as
-AIX-channel work (work on the output channel itself, e.g. a hint channel
-that weak models reliably miss → suggestions-module work in genesis or
-the tool's AIX surface), not dismissed as model noise. Agent faults
-below the routing threshold for their channel — one model id, or fewer
-than the threshold within the channel — SHALL be recorded without
-action. The scenario is a reporting dimension, not the routing key.
+NOT be routed as AIX-channel work.
 
 #### Scenario: tool fault becomes a ticket
 
@@ -326,19 +341,27 @@ action. The scenario is a reporting dimension, not the routing key.
 - **THEN** a ticket SHALL be filed in the tool's tracker referencing the
   report
 
+### Requirement: Agent-fault channel grouping
+
+Agent faults SHALL be routed by grouping the `ERR_*` agent-fault code
+within the same output channel (the suggestions, envelope, managed-block,
+or artifact surface the check probes). The scenario is a reporting
+dimension, not the routing key.
+
 #### Scenario: cross-model agent fault points at the channel
 
 - **WHEN** the same agent-fault code appears across the routing
   threshold of model ids for the same output channel
 - **THEN** the finding SHALL be routed to AIX-channel work, not to the
   model
-- **AND** single-model occurrences SHALL be recorded without action
 
-#### Scenario: sub-threshold occurrences are recorded without action
+### Requirement: AIX-channel routing threshold
 
-- **WHEN** the same agent-fault code appears in fewer model ids than the
-  routing threshold for an output channel (e.g. two of four configured)
-- **THEN** the finding SHALL be recorded without routing action
+When the same agent-fault code appears across three or more distinct
+model ids for its output channel — or across **all** configured ids when
+fewer than three are configured — the finding SHALL be routed as
+AIX-channel work (work on the output channel itself, e.g. a hint channel
+weak models reliably miss), not dismissed as model noise.
 
 #### Scenario: small registries can still route
 
@@ -346,4 +369,16 @@ action. The scenario is a reporting dimension, not the routing key.
 - **AND** the same agent-fault code appears across all of them for the
   same output channel
 - **THEN** the finding SHALL be routed to AIX-channel work
+
+### Requirement: Agent-fault sub-threshold handling
+
+Agent faults below the routing threshold for their channel — one model
+id, or fewer than the threshold within the channel — SHALL be recorded
+without action.
+
+#### Scenario: sub-threshold occurrences are recorded without action
+
+- **WHEN** the same agent-fault code appears in fewer model ids than the
+  routing threshold for an output channel (e.g. two of four configured)
+- **THEN** the finding SHALL be recorded without routing action
 

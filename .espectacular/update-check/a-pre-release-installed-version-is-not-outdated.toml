@@ -1,0 +1,11 @@
+id = "a-pre-release-installed-version-is-not-outdated"
+description = "a pre release installed version is not outdated"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.8.0"
+
+[tests]
+cargo = [
+    { flags = "prerelease_installed_reports_current", timeout_seconds = 120 }
+]

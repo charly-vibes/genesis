@@ -74,3 +74,19 @@ fn next_components(
     };
     Some((ln, cn))
 }
+
+/// One comparison path shared by every publisher
+/// (add-version-source-abstraction): `true` when `installed` is behind
+/// `published`. An installed semver pre-release always counts as current
+/// (it tracks unreleased work; a published release never "outranks" it),
+/// matching the crates.io path's existing stable-only rule. Everything else
+/// defers to [`is_newer`], so "behind" is judged identically for all
+/// sources.
+pub(super) fn is_outdated(installed: &str, published: &str) -> bool {
+    if let Ok(v) = semver::Version::parse(installed)
+        && !v.pre.is_empty()
+    {
+        return false;
+    }
+    is_newer(published, installed)
+}

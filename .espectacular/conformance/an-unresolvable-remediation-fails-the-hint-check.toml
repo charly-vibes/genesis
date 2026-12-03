@@ -1,0 +1,12 @@
+id = "an-unresolvable-remediation-fails-the-hint-check"
+description = "an error envelope naming no command in any channel fails the hint check"
+archetype = "CE"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "remediation_without_a_command_fails_the_hint_check", timeout_seconds = 60 },
+    { flags = "envelope_naming_no_command_in_any_channel_fails_the_hint_check", timeout_seconds = 60 },
+]

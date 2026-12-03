@@ -8,12 +8,12 @@
 
 use super::cache::{CacheEntry, backoff_entry, read_cache, unix_now, write_cache};
 use super::http::{self, http_get_body};
-use super::version::{is_newer, is_stable};
+use super::version::{is_outdated, is_stable};
 use super::{DEFAULT_TTL_SECS, UpdateInfo, debug_emit};
 
 pub(super) struct FetchOutcome {
-    latest: Option<String>,
-    published_at: Option<String>,
+    pub(super) latest: Option<String>,
+    pub(super) published_at: Option<String>,
 }
 
 /// A fresh-cache hit mapped to an update, if the cached latest is newer.
@@ -67,7 +67,7 @@ fn to_update_info(
     latest: String,
     published_at: Option<String>,
 ) -> Option<UpdateInfo> {
-    is_newer(&latest, current_version).then(|| UpdateInfo {
+    is_outdated(current_version, &latest).then(|| UpdateInfo {
         crate_name: crate_name.to_string(),
         latest,
         current: current_version.to_string(),
@@ -89,7 +89,7 @@ pub(super) fn fetch_latest(
     user_agent: Option<&str>,
 ) -> Option<FetchOutcome> {
     let url = format!("{api_base}/{crate_name}");
-    let body = http_get_body(&url, backoff_cache_file, user_agent)?;
+    let body = http_get_body(&url, Some(backoff_cache_file), user_agent)?;
     let parsed = parse_registry(&body, backoff_cache_file)?;
     match select_latest_stable(parsed) {
         Some(outcome) => Some(outcome),

@@ -1,0 +1,12 @@
+id = "a-dependent-without-the-feature-performs-no-lookup"
+description = "a dependent without the feature performs no lookup"
+archetype = "NR"
+status = "active"
+superseded_by = ""
+authored_with = "0.8.0"
+
+[tests]
+cargo = [
+    { flags = "http_stack_absent_without_feature", timeout_seconds = 120 },
+    { flags = "feature_selects_the_http_stack", timeout_seconds = 120 }
+]

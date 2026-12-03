@@ -14,8 +14,12 @@
 //!   replayed against a fake-agent transcript ([`AgentStep`]). No live
 //!   LLM calls, no subprocess execution environment.
 //!
-//! Managed-block audit utilities and AIX-ablation provisioning are
-//! follow-up slices (see genesis-zxv).
+//! Canned checks (re-exported: `ok_envelope`, `error_envelope_with_hint`,
+//! `receipt_records_terminal_outcome`, and agent-behavior checks) compose
+//! into scenarios: the final envelope's receipt must record a
+//! `terminal_outcome` consistent with the envelope's `ok` flag (a missing
+//! or contradicting receipt is a tool fault). Managed-block drift auditing
+//! lives in [`crate::suite_linter::ManagedBlockDrift`].
 
 // ---------------------------------------------------------------------------
 // Error taxonomy

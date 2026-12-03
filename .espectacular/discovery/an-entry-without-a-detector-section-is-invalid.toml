@@ -1,0 +1,11 @@
+id = "an-entry-without-a-detector-section-is-invalid"
+description = "a registry entry lacking the detector table is reported invalid"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "entry_without_detector_table_is_invalid", timeout_seconds = 60 },
+]

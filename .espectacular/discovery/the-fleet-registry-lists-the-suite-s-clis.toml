@@ -1,0 +1,11 @@
+id = "the-fleet-registry-lists-the-suite-s-clis"
+description = "the fleet registry lists every CLI with a description and a detector"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "fleet_registry_lists_every_cli_with_description_and_detector", timeout_seconds = 60 },
+]

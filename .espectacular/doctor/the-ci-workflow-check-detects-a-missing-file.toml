@@ -1,0 +1,11 @@
+id = "the-ci-workflow-check-detects-a-missing-file"
+description = "a missing configured CI workflow is reported as a failure naming it"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.16.0"
+
+[tests]
+cargo = [
+    { flags = "doctor_ci_missing_workflow_fails_naming_it", timeout_seconds = 60 },
+]

@@ -1,0 +1,11 @@
+id = "an-absent-tool-yields-a-report-not-an-error"
+description = "absent tools appear in the scan report instead of failing the scan"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "declared_but_absent_is_not_installed_and_not_an_error", timeout_seconds = 60 },
+]

@@ -1,0 +1,11 @@
+id = "omitted-fields-are-absent-not-null"
+description = "optional report fields are omitted, never serialized as null"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "test_report_fixtures_contain_no_nulls", timeout_seconds = 60 },
+]

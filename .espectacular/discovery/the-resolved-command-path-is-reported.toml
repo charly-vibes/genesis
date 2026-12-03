@@ -1,0 +1,11 @@
+id = "the-resolved-command-path-is-reported"
+description = "a resolved command detector reports the executable path it found"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "command_detector_resolves_and_reports_the_path", timeout_seconds = 60 },
+]
