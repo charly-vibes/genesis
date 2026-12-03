@@ -12,19 +12,19 @@
 - [x] 1.11 `lib.rs`: `pub mod git;`
 
 ## 2. Spec (this change)
-- [ ] 2.1 Spec delta + deployed spec `openspec/specs/git/spec.md`.
+- [x] 2.1 Spec delta + deployed spec `openspec/specs/git/spec.md`.
 - [x] 2.2 `.espectacular/git/` contract TOMLs mapped to test flags (one per scenario).
 - [x] 2.3 `ah check` green.
 
 ## 3. Downstream migrations (separate tickets, one per repo — filed at approval)
-- [ ] 3.1 testaruda: `change.rs` onto `changed_files_between` / `uncommitted_files` (error semantics preserved).
-- [ ] 3.2 espectacular: `changed_files_from_git` onto `changed_files` behind its documented lossy wrapper.
-- [ ] 3.3 pretender: `src/git.rs` onto shared module; drop `git2` dependency.
-- [ ] 3.4 dont: `main.rs:2744+` onto repo root / dirty / content hash with `EnvPolicy::StripHookContext`.
-- [ ] 3.5 whisper: `workspace.rs` private-zone checks onto `is_ignored` / `tracked`.
+- [x] 3.1 testaruda: `change.rs` onto `changed_files_between` / `uncommitted_files` (error semantics preserved).
+- [x] 3.2 espectacular: `changed_files_from_git` onto `changed_files` behind its documented lossy wrapper.
+- [x] 3.3 pretender: `src/git.rs` onto shared module; drop `git2` dependency.
+- [x] 3.4 dont: `main.rs:2744+` onto repo root / dirty / content hash with `EnvPolicy::StripHookContext`.
+- [x] 3.5 whisper: `workspace.rs` private-zone checks onto `is_ignored` / `tracked`.
 - [ ] 3.6 dulce: `dot_ddl.rs` tracked check onto `tracked`.
-- [ ] 3.7 wai: `close.rs` onto `uncommitted_files` (rename-line defect fixed); `plugin.rs`/`way/hooks.rs` stay on `git_hooks` per genesis-orq (note: preserve `--local`-only scope semantics).
+- [x] 3.7 wai: `close.rs` onto `uncommitted_files` (rename-line defect fixed); `plugin.rs`/`way/hooks.rs` stay on `git_hooks` per genesis-orq (note: preserve `--local`-only scope semantics).
 
 ## 4. Tidy
-- [ ] 4.1 `just ci` green (fmt, clippy, test, docs, build-release, aix-check).
-- [ ] 4.2 `versions.ddl.toml` minor bump entry (new public module).
+- [x] 4.1 `just ci` green (fmt, clippy, test, docs, build-release, aix-check).
+- [x] 4.2 `versions.ddl.toml` minor bump entry (new public module).

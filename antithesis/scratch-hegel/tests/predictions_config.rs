@@ -16,8 +16,10 @@ struct AllDefault {
 }
 
 impl AllDefault {
-    /// Consumers must join repo_root themselves: the trait doc says "relative
-    /// to repo_root", but the provided read()/write() never join it. See P3a.
+    /// Consumers must join repo_root themselves (P3a).
+    ///
+    /// The trait doc says "relative to repo_root", but the provided
+    /// read()/write() never join it.
     fn join(repo_root: &Path) -> std::path::PathBuf {
         repo_root.join("tool.toml")
     }
@@ -62,9 +64,10 @@ fn p3_config_roundtrip_all_default() {
     }
 }
 
-/// The documented contract: path() returns the file "relative to
-/// repo_root". A consumer coding to the doc writes into the project;
-/// the provided write() actually resolves against the process cwd.
+/// The documented contract: path() is "relative to repo_root".
+///
+/// A consumer coding to the doc writes into the project; the provided
+/// write() actually resolves against the process cwd.
 #[test]
 fn p3a_write_honors_repo_root() {
     let root = temp_root("config-root");
@@ -72,7 +75,7 @@ fn p3a_write_honors_repo_root() {
     common::require(RelativePathConfig::write(&cfg, root.path()), "write relative-path config");
     let in_project = root.path().join("tool.toml").exists();
     let in_cwd = Path::new("tool.toml").exists();
-    let _ = std::fs::remove_file("tool.toml"); // cleanup the stray
+    let _ = std::fs::remove_file("tool.toml");
     assert!(
         in_project,
         "P3a RESULT: RED — write(repo_root) ignored repo_root (documented relative-path contract)"
@@ -90,7 +93,6 @@ fn p3_config_roundtrip_nonempty() {
     common::require(AllDefault::write(&cfg, root.path()), "write default config");
     let v = common::require(AllDefault::read(root.path()), "read nonempty config back");
     assert_eq!(cfg, v);
-    // write→read→write byte stability
     let file = AllDefault::join(root.path());
     let b1 = common::require(std::fs::read_to_string(&file), "read config bytes 1st pass (write→read→write byte stability)");
     common::require(AllDefault::write(&v, root.path()), "rewrite nonempty config");

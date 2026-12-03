@@ -89,7 +89,6 @@ fn secret_patterns(keyword: &str) -> Vec<String> {
         format!(r#"(?i)("{}":\s*")([^"]+)(")"#, kw),
     ];
     if keyword == "bearer" {
-        // Authorization: Bearer <token> (HTTP header)
         patterns.push(r"(?i)(authorization:\s*bearer)(\s+)(\S+)".to_string());
     }
     patterns
