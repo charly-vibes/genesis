@@ -1,0 +1,11 @@
+id = "a-declaration-older-than-its-tool-is-reported"
+description = "a declaration older than its tool is reported"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "older_declared_version_is_stale", timeout_seconds = 60 },
+]

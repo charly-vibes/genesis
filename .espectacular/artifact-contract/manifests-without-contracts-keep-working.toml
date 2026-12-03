@@ -1,0 +1,11 @@
+id = "manifests-without-contracts-keep-working"
+description = "manifests without contracts keep working"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "manifest_without_contracts_parses_unchanged", timeout_seconds = 60 },
+]

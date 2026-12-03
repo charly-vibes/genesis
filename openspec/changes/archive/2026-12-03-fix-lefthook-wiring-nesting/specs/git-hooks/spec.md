@@ -27,6 +27,14 @@ verbatim, no re-indentation).
 - **THEN** a `  commands:` line SHALL be emitted directly after the stage
   anchor, followed by the managed block
 
+#### Scenario: block injected under existing pre-commit
+
+- **WHEN** `lefthook.yml` contains a `pre-commit:` section
+- **AND** `ensure_wired(root, Stage::PreCommit, block, content)` is called
+- **THEN** the managed block SHALL land nested under the stage's
+  `commands:` mapping (created when the stage lacks one)
+- **AND** the rest of the file SHALL be unchanged
+
 #### Scenario: section created when missing
 
 - **WHEN** `lefthook.yml` exists but has no `pre-push:` section

@@ -1,0 +1,11 @@
+id = "block-nested-under-existing-commands-mapping"
+description = "block nested under existing commands mapping"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "ensure_wired_nests_block_inside_existing_commands_mapping", timeout_seconds = 60 },
+]

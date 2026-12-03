@@ -1,0 +1,11 @@
+id = "a-non-converging-generator-is-caught"
+description = "a non-converging generator is caught"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "non_converging_generator_fails_naming_artifact_and_hashes", timeout_seconds = 60 },
+]

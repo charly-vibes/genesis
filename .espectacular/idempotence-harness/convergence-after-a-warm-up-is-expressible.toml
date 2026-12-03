@@ -1,0 +1,11 @@
+id = "convergence-after-a-warm-up-is-expressible"
+description = "convergence after a warm-up is expressible"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "warm_up_generator_passes_only_with_warm_up", timeout_seconds = 60 },
+]

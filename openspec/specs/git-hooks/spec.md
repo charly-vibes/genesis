@@ -2,7 +2,9 @@
 
 ## Purpose
 TBD - created by archiving change add-git-hooks. Update Purpose after archive.
+
 ## Requirements
+
 ### Requirement: Managed block format compatibility
 
 The `git_hooks` module's lefthook injection SHALL use the existing
@@ -167,22 +169,44 @@ detected via hook-file sigil).
 ### Requirement: Lefthook managed-block wiring
 
 genesis SHALL provide `lefthook::ensure_wired()` that injects a
-`managed_block`-formatted entry into the `pre-commit:` or `pre-push:`
-section of a lefthook config, idempotently.
+`managed_block`-formatted entry into the `commands:` mapping of the
+`pre-commit:` or `pre-push:` section of a lefthook config, idempotently.
+Caller content SHALL be the entries belonging inside `commands:` (inserted
+verbatim, no re-indentation).
+
+#### Scenario: block nested under existing commands mapping
+
+- **WHEN** `lefthook.yml` contains a `pre-commit:` section whose body has a
+  `commands:` key
+- **AND** `ensure_wired(root, Stage::PreCommit, block, content)` is called
+  with content written for the `commands:` child level
+- **THEN** the managed block SHALL be inserted directly after the
+  `commands:` line, with no re-indentation of the content
+- **AND** the rest of the file SHALL be unchanged
+- **AND** the stage SHALL NOT gain a second `commands:` key
+
+#### Scenario: commands mapping created when the stage lacks one
+
+- **WHEN** `lefthook.yml` contains a `pre-commit:` section whose body has
+  no `commands:` key
+- **AND** `ensure_wired()` is called
+- **THEN** a `  commands:` line SHALL be emitted directly after the stage
+  anchor, followed by the managed block
 
 #### Scenario: block injected under existing pre-commit
 
 - **WHEN** `lefthook.yml` contains a `pre-commit:` section
-- **AND** `ensure_wired(root, Stage::PreCommit, block)` is called
-- **THEN** the managed block SHALL be inserted directly after
-  `pre-commit:`
+- **AND** `ensure_wired(root, Stage::PreCommit, block, content)` is called
+- **THEN** the managed block SHALL land nested under the stage's
+  `commands:` mapping (created when the stage lacks one)
 - **AND** the rest of the file SHALL be unchanged
 
 #### Scenario: section created when missing
 
 - **WHEN** `lefthook.yml` exists but has no `pre-push:` section
-- **AND** `ensure_wired(root, Stage::PrePush, block)` is called
-- **THEN** a `pre-push:` section SHALL be created containing the managed block
+- **AND** `ensure_wired(root, Stage::PrePush, block, content)` is called
+- **THEN** a `pre-push:` section SHALL be created containing a
+  `  commands:` line followed by the managed block
 
 #### Scenario: wiring is idempotent
 
@@ -281,4 +305,3 @@ locally while git invokes hooks from a global path).
 - **WHEN** the effective `core.hooksPath` value is a relative path
 - **THEN** the resolved directory SHALL be the value joined onto the
   repository root
-

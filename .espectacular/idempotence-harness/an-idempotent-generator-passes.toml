@@ -1,0 +1,11 @@
+id = "an-idempotent-generator-passes"
+description = "an idempotent generator passes"
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.3.0"
+
+[tests]
+cargo = [
+    { flags = "idempotent_generator_passes", timeout_seconds = 60 },
+]
