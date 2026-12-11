@@ -2,15 +2,16 @@
 //! (genesis-ase): GHE and alternate remotes must map to the right host.
 
 use super::*;
+use crate::fixture::command::hermetic_git;
 use crate::testutil::TestUnwrap;
 
 /// Point `origin` at `url`, replacing any previous remote.
 fn set_origin(dir: &std::path::Path, url: &str) {
-    let _ = std::process::Command::new("git")
+    let _ = hermetic_git(&mut std::process::Command::new("git"))
         .args(["remote", "remove", "origin"])
         .current_dir(dir)
         .status();
-    let ok = std::process::Command::new("git")
+    let ok = hermetic_git(&mut std::process::Command::new("git"))
         .args(["remote", "add", "origin", url])
         .current_dir(dir)
         .status()
@@ -50,7 +51,7 @@ fn test_handle_feedback_dry_run_uses_remote_host() {
     let tool = unique_tool_name("ghe-dry-run");
     write_scratch(&tool, 1);
 
-    let ok = std::process::Command::new("git")
+    let ok = hermetic_git(&mut std::process::Command::new("git"))
         .args(["init", "-q"])
         .current_dir(dir.path())
         .status()

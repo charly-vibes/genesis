@@ -7,8 +7,13 @@ use super::{EnvPolicy, GitError, run};
 
 /// The URL of a named remote (conventionally `origin`), or `None` when
 /// the remote does not exist (`git remote get-url` exits 2).
+///
+/// The root is explicit, so hook-injected context (`GIT_DIR` and friends)
+/// is stripped: the query must describe the repository at `root`, never
+/// whatever repository the ambient environment points at (observed when
+/// the suite runs inside a git pre-commit hook).
 pub fn remote_url(root: &Path, name: &str) -> Result<Option<String>, GitError> {
-    remote_url_with_policy(root, name, EnvPolicy::Inherit)
+    remote_url_with_policy(root, name, EnvPolicy::StripHookContext)
 }
 
 /// [`remote_url`](super::remote_url) with an explicit environment policy

@@ -19,7 +19,7 @@
 //! assert!(fixture.path("hello.txt").exists());
 //! ```
 
-mod command;
+pub(crate) mod command;
 mod entries;
 mod error;
 mod git_init;

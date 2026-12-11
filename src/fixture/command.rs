@@ -71,7 +71,7 @@ pub(super) fn spawn_in(
 /// `initial` commit on a development branch). Fixtures are self-contained
 /// sandboxes; their git operations must discover the fixture repo from
 /// the command's working directory alone.
-pub(super) fn hermetic_git(cmd: &mut Command) -> &mut Command {
+pub(crate) fn hermetic_git(cmd: &mut Command) -> &mut Command {
     for var in ["GIT_DIR", "GIT_INDEX_FILE", "GIT_WORK_TREE"] {
         cmd.env_remove(var);
     }

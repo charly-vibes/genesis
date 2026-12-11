@@ -1,6 +1,7 @@
 //! Doctor runner: executes checks, dispatches auto-fix, builds the report.
 
 use super::check::DoctorCheck;
+use super::entry::{advisory_message, entry_from_lints, failing_messages};
 use super::report::{CheckEntry, DoctorReport};
 use crate::suite_linter::{LintResult, Severity};
 use std::path::Path;
@@ -119,8 +120,8 @@ impl DoctorRunner {
             return;
         };
 
-        if pre_results.iter().all(|r| r.severity == Severity::Advisory) {
-            self.push_pass(check, entries, "no issues found");
+        if let Some(msg) = advisory_message(&pre_results) {
+            self.push_pass(check, entries, &msg);
             return;
         }
 
@@ -152,13 +153,9 @@ impl DoctorRunner {
             return;
         };
 
-        if results.is_empty() {
-            self.push_pass(check, entries, "no issues found");
-            return;
-        }
-
-        for result in results {
-            entries.push(entry_from_lint(check, result));
+        match advisory_message(&results) {
+            Some(msg) => self.push_pass(check, entries, &msg),
+            None => entries.push(entry_from_lints(check, &results)),
         }
     }
 
@@ -259,35 +256,6 @@ fn fixed_fix_entry(check: &dyn DoctorCheck, fix_results: &[LintResult]) -> Check
         .map(|r| format!("fixed: {}", r.message))
         .unwrap_or_else(|| "fixed".to_string());
     CheckEntry::pass(check.name(), check.description(), msg)
-}
-
-/// Translate a lint result into a report entry for `check`.
-fn entry_from_lint(check: &dyn DoctorCheck, result: LintResult) -> CheckEntry {
-    let status = to_check_status(result.severity);
-    CheckEntry {
-        name: check.name().to_string(),
-        description: check.description().to_string(),
-        status,
-        message: result.message,
-        fix: result.fix,
-    }
-}
-
-/// Messages of all non-advisory results.
-fn failing_messages(results: &[LintResult]) -> Vec<String> {
-    results
-        .iter()
-        .filter(|r| r.severity != Severity::Advisory)
-        .map(|r| r.message.clone())
-        .collect()
-}
-
-/// Map lint severity to report status.
-fn to_check_status(severity: Severity) -> super::report::CheckStatus {
-    match severity {
-        Severity::Advisory | Severity::Warning => super::report::CheckStatus::Warn,
-        Severity::Error => super::report::CheckStatus::Fail,
-    }
 }
 
 /// Create a [`DoctorRunner`] from a slice of [`DoctorCheck`] trait objects.

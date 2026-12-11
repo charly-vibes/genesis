@@ -35,6 +35,7 @@
 //! ```
 
 mod check;
+mod entry;
 mod report;
 mod runner;
 mod standard;

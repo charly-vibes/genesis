@@ -59,10 +59,64 @@ fn test_runner_multiple_results_from_one_check() {
     let dir = tmp();
     let runner = DoctorRunner::new(vec![Box::new(MultiResultCheck)]);
     let report = runner.run(dir.path(), false).require("value");
-    // Advisory → Warn, Warning → Warn, Error → Fail
+    // One entry per check: status from the worst non-advisory result.
     assert_eq!(report.summary.pass, 0);
-    assert_eq!(report.summary.warn, 2); // advisory + warning
-    assert_eq!(report.summary.fail, 1); // error
+    assert_eq!(report.summary.warn, 0);
+    assert_eq!(report.summary.fail, 1); // error wins over warning
+    let entry = &report.checks[0];
+    assert_eq!(entry.status, CheckStatus::Fail);
+    assert!(entry.message.contains("warning 1"));
+    assert!(entry.message.contains("error 1"));
+    assert!(entry.message.contains("advisory 1"));
+}
+
+#[test]
+fn all_advisory_results_yield_pass_with_joined_message() {
+    struct AdvisoryMultiCheck;
+    impl DoctorCheck for AdvisoryMultiCheck {
+        check_meta!("advisory-multi", "Returns only advisory results");
+        fn run(&self, _: &Path) -> Result<Vec<LintResult>, Box<dyn std::error::Error>> {
+            Ok(vec![
+                LintResult::new("measurement a", Severity::Advisory),
+                LintResult::new("measurement b", Severity::Advisory),
+            ])
+        }
+    }
+
+    let dir = tmp();
+    let runner = DoctorRunner::new(vec![Box::new(AdvisoryMultiCheck)]);
+    let report = runner.run(dir.path(), false).require("value");
+    assert_eq!(report.summary.pass, 1);
+    assert_eq!(report.summary.warn, 0);
+    assert_eq!(report.summary.fail, 0);
+    assert!(report.is_healthy());
+    let entry = &report.checks[0];
+    assert_eq!(entry.status, CheckStatus::Pass);
+    assert_eq!(entry.message, "measurement a; measurement b");
+}
+
+#[test]
+fn mixed_advisory_and_warning_yields_warn_with_advisory_in_message() {
+    struct MixedAdvisoryWarnCheck;
+    impl DoctorCheck for MixedAdvisoryWarnCheck {
+        check_meta!("mixed", "Returns advisory and warning results");
+        fn run(&self, _: &Path) -> Result<Vec<LintResult>, Box<dyn std::error::Error>> {
+            Ok(vec![
+                LintResult::new("measurement 1", Severity::Advisory),
+                LintResult::new("looks suspicious", Severity::Warning),
+            ])
+        }
+    }
+
+    let dir = tmp();
+    let runner = DoctorRunner::new(vec![Box::new(MixedAdvisoryWarnCheck)]);
+    let report = runner.run(dir.path(), false).require("value");
+    assert_eq!(report.summary.warn, 1);
+    assert_eq!(report.summary.fail, 0);
+    let entry = &report.checks[0];
+    assert_eq!(entry.status, CheckStatus::Warn);
+    assert!(entry.message.contains("measurement 1"));
+    assert!(entry.message.contains("looks suspicious"));
 }
 
 #[test]
