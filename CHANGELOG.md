@@ -3,6 +3,23 @@
 All notable changes to `genesis-vibes` are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.17.1] — 2026-12-12
+
+### Fixed
+
+- **Doctor: all-Advisory check results yield Pass with joined messages**
+  (genesis-w1-advisory; unblocks ddl DDL-c0a9.22). A check whose results
+  are all `Severity::Advisory` — informational measurements such as rate
+  baselines — now renders one Pass-level entry whose message carries the
+  joined advisory text, instead of one Warn entry per advisory line that
+  made every healthy baseline look like a hygiene finding (and failed
+  `doctor --strict`). A check with mixed severities aggregates into a
+  single entry from its worst non-advisory severity; advisory lines stay
+  in the joined message. Hook-env leak fixed alongside: `remote_url` and
+  the feedback dry-run fixture git spawns now strip
+  `GIT_DIR`/`GIT_WORK_TREE`/`GIT_INDEX_FILE` so they describe the given
+  root, never the hook repo.
+
 ## [0.17.0] — 2026-12-03
 
 ### Added
