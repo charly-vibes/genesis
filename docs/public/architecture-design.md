@@ -49,6 +49,7 @@ Reader question: how is it structured and why
 - genesis/Artifact/0cd5558 — 0cd55585dfd831ad414187aa100077b3576dc7a2
 - genesis/Artifact/0ff421d — 0ff421dacf869bdc2186027688a75b68be1b650b
 - genesis/Artifact/11488ad — 11488adc8b2385c19c67ae59006448023bafe6df
+- genesis/Artifact/1695191 — 16951918ee8182ad642a74f3b5c925952c274954
 - genesis/Artifact/16a1680 — 16a1680a8d7096daee97304ced2d8bf3b5a58d80
 - genesis/Artifact/1b27fdc — 1b27fdc82711292724a585c6bb0d395ad27de6a8
 - genesis/Artifact/1c98748 — 1c9874866c92d63bde0d7d6e4a18cf3a7f15b3ec
@@ -69,6 +70,7 @@ Reader question: how is it structured and why
 - genesis/Artifact/33a6578 — 33a6578872cd317e1cb1e706e60b8cb4ef627485
 - genesis/Artifact/357309c — 357309cc0dcc4ed443e67cbd3599b84a31793d78
 - genesis/Artifact/362c07f — 362c07f5835a11da6d6f715c1a3fa412383d27c2
+- genesis/Artifact/38b5637 — 38b563757db1624f4da670608c2c0dcf29f1f933
 - genesis/Artifact/3a680da — 3a680da7c4a6dd7fa783a9848d208b481a76145b
 - genesis/Artifact/3a7bf1e — 3a7bf1e497552627c4d6b0458af12a7f72bd738e
 - genesis/Artifact/3a9f6bc — 3a9f6bc2d1875b5b01243f23a7cddb076c91d774
@@ -102,6 +104,7 @@ Reader question: how is it structured and why
 - genesis/Artifact/5f1f76a — 5f1f76a0bacbb9f940de30067ad60c6211f05de0
 - genesis/Artifact/6830d36 — 6830d36b76dd0bad1807614a250fef080a6a169b
 - genesis/Artifact/6884e00 — 6884e00eb12ccf7b8472a4a9f6eb4d4010d4d1b6
+- genesis/Artifact/6955f7e — 6955f7e06fe73c35630c98311cbaacb004ff8851
 - genesis/Artifact/6a6a1f1 — 6a6a1f1332b86f758b1d9be0b9fbb04be3a4f466
 - genesis/Artifact/6c82c3e — 6c82c3eeb7ec6792e976980f028f867f814ad2a1
 - genesis/Artifact/6d6a8ec — 6d6a8ecb3df681099fcdfe4bc29bc7e8be1735f1
@@ -193,6 +196,6 @@ Reader question: how is it structured and why
 - genesis/Source/openspec-changes-fix-envelope-hint-channel-proposal.md@9988875 — openspec/changes/fix-envelope-hint-channel/proposal.md@9988875
 - genesis/Source/wai-projects-genesis-foundation-research-tool-craft.md@9988875 — .wai/projects/genesis-foundation/research/tool-craft.md@9988875
 
-_183 nodes from 186 events._
+_186 nodes from 189 events._
 
 <!-- kaya:end generated:publication.product.architecture-design -->
