@@ -6,8 +6,8 @@
 
 genesis SHALL provide a `Digest` value whose string form is `algo:hex`, where
 `algo` names the algorithm that produced the lowercase hexadecimal `hex`. The
-algorithm SHALL be one of an allowlist: `sha256` (64 hex digits), `sha1` (40
-hex digits), and `fnv1a64` (16 hex digits, or 8 for the truncated form).
+algorithm SHALL be one of an allowlist: `sha256` (64 hex digits) and
+`fnv1a64` (16 hex digits, or 8 for the truncated form).
 
 #### Scenario: a tagged digest round-trips
 
@@ -36,7 +36,7 @@ normalize the digits.
 
 #### Scenario: an unknown algorithm is refused
 
-- **WHEN** `md5:` followed by 32 hex digits is parsed
+- **WHEN** `md5:` or `sha1:` followed by hex digits is parsed
 - **THEN** parsing SHALL fail with an error naming the allowed algorithms
 
 #### Scenario: a wrong length is refused

@@ -21,6 +21,13 @@ SHALL NOT be accepted by ignoring or overwriting a key.
 - **THEN** deserialization SHALL fail with an error naming the repeated
   `path` key
 
+#### Scenario: a refused entry in a manifest names the tool and the entry
+
+- **WHEN** `.genesis/tools.toml` gives tool `wai` the contract entry
+  `produces = [{ path = "AGENTS.md", symbl = "agents-md" }]`
+- **THEN** `parse_manifest` SHALL fail with an error starting
+  `tools.wai.contract.produces[0]:`
+
 #### Scenario: a well-formed entry is unchanged
 
 - **WHEN** an entry reads `{ path = "AGENTS.md" }` or

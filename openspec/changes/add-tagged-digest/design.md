@@ -12,6 +12,10 @@ See proposal.md, section Why. Constraints:
 - `genesis-fkt` will roll provenance footers out to dont, pretender, and
   testaruda. Changing the footer format gets more expensive after that
   rollout.
+- Two footers hash with the same `content_sha8`: the managed-block footer
+  (`src/managed_block/provenance.rs:46`) and the aix `llms.txt` / `llm.txt`
+  footer (`src/aix/generate/footer.rs:14-18`). A rule for one binds the
+  other.
 - No new runtime dependency (the same constraint as `add-fs-module`).
 - Suite precedent for tagged values is fail-closed: `edn-reader` refuses tags
   outside an allowlist (`edn-reader/src/lib.rs:177-183`).
@@ -44,16 +48,22 @@ are converted only through an explicit, named constructor such as
 `footer_digest`, which states the algorithm.
 
 **Truncation is part of the value, per algorithm.** `fnv1a64` accepts 16
-(full) or 8 (footer) hex digits. The cryptographic algorithms accept only full
-length. Two digests are equal only when algorithm and hex are equal, so a
-truncated value never equals a full one.
+(full) or 8 (footer) hex digits. `sha256` accepts only full length. Two
+digests are equal only when algorithm and hex are equal, so a truncated value
+never equals a full one.
+
+**Allowlist only what something produces.** `sha256` (wai, kaya, dulce,
+whisper, specodelic) and `fnv1a64` (genesis footers, `repro_hash` after
+`genesis-084`) have producers. `sha1` would only cover git object ids, which
+are out of scope, so it waits until a producer needs it. Adding an algorithm
+later is additive.
 
 **Keep footer bytes; name the algorithm in the spec.** Alternatives:
 
 | Option | Cost | Benefit |
 |---|---|---|
-| A. Retag now (`sha=fnv1a64:xxxxxxxx`) | wai migration; one-time re-stamp of every block in the fleet | Footers self-describe immediately |
-| **B. Keep bytes, spec names the algorithm, tagging required on any future change (chosen)** | None today | Future algorithm changes cannot cause false drift |
+| A. Retag now (`sha=fnv1a64:xxxxxxxx`) | wai migration; one-time re-stamp of every managed block and generated `llms.txt` / `llm.txt` in the fleet | Footers self-describe immediately |
+| **B. Keep bytes, spec names the algorithm in both footers, tagging required on any future change (chosen)** | None today | Future algorithm changes cannot cause false drift |
 
 B is reversible and costs nothing now. If A is wanted, it should land before
 `genesis-fkt` widens footer adoption; a note on that epic records the
