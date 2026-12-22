@@ -1,0 +1,11 @@
+id = "a-truncated-digest-never-equals-the-full-one"
+description = "a truncated digest never equals the full one"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.18.0"
+
+[tests]
+cargo = [
+    { flags = "truncated_fnv1a64_never_equals_full_one", timeout_seconds = 60 },
+]

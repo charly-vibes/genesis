@@ -1,0 +1,11 @@
+id = "a-refused-entry-in-a-manifest-names-the-tool-and-the-entry"
+description = "a refused entry in a manifest names the tool and the entry"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.18.0"
+
+[tests]
+cargo = [
+    { flags = "unknown_key_entry_is_labeled_in_manifest", timeout_seconds = 60 },
+]

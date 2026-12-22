@@ -1,0 +1,11 @@
+id = "generated-footer-bytes-are-unchanged-by-this-requirement"
+description = "generated footer bytes are unchanged by this requirement"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.18.0"
+
+[tests]
+cargo = [
+    { flags = "test_generated_footer_sha_reads_as_fnv1a64_digest", timeout_seconds = 60 },
+]

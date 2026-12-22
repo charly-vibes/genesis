@@ -1,0 +1,11 @@
+id = "an-unknown-evidence-variant-is-refused-by-the-genesis-type"
+description = "an unknown evidence variant is refused by the genesis type"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.18.0"
+
+[tests]
+cargo = [
+    { flags = "unknown_evidence_variant_is_refused_by_the_genesis_type", timeout_seconds = 60 },
+]

@@ -1,0 +1,11 @@
+id = "a-well-formed-entry-is-unchanged"
+description = "a well-formed entry is unchanged"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.18.0"
+
+[tests]
+cargo = [
+    { flags = "strict_single_key_entries_parse_unchanged", timeout_seconds = 60 },
+]

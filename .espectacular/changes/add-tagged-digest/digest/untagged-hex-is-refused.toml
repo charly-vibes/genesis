@@ -1,0 +1,11 @@
+id = "untagged-hex-is-refused"
+description = "untagged hex is refused"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.18.0"
+
+[tests]
+cargo = [
+    { flags = "untagged_hex_is_refused_naming_algo_hex_form", timeout_seconds = 60 },
+]

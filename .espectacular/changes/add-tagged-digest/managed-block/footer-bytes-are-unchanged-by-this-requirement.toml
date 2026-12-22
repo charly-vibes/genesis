@@ -1,0 +1,11 @@
+id = "footer-bytes-are-unchanged-by-this-requirement"
+description = "footer bytes are unchanged by this requirement"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.18.0"
+
+[tests]
+cargo = [
+    { flags = "test_footer_bytes_unchanged_and_sha_reads_as_fnv1a64_digest", timeout_seconds = 60 },
+]

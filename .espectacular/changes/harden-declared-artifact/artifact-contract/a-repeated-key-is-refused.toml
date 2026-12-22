@@ -1,0 +1,11 @@
+id = "a-repeated-key-is-refused"
+description = "a repeated key is refused"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.18.0"
+
+[tests]
+cargo = [
+    { flags = "repeated_key_in_entry_is_refused", timeout_seconds = 60 },
+]

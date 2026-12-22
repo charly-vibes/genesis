@@ -1,0 +1,11 @@
+id = "uppercase-digits-are-refused"
+description = "uppercase digits are refused"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.18.0"
+
+[tests]
+cargo = [
+    { flags = "uppercase_digits_are_refused_not_lowercased", timeout_seconds = 60 },
+]

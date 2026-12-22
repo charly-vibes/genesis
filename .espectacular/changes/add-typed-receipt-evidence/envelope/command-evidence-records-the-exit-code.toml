@@ -1,0 +1,11 @@
+id = "command-evidence-records-the-exit-code"
+description = "command evidence records the exit code"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.18.0"
+
+[tests]
+cargo = [
+    { flags = "command_evidence_records_exit_code", timeout_seconds = 60 },
+]

@@ -1,0 +1,11 @@
+id = "the-generated-footer-value-reads-as-fnv1a64"
+description = "the generated footer value reads as fnv1a64"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.18.0"
+
+[tests]
+cargo = [
+    { flags = "test_generated_footer_sha_reads_as_fnv1a64_digest", timeout_seconds = 60 },
+]

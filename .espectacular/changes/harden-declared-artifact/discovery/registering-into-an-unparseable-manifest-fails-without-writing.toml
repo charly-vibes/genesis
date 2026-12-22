@@ -1,0 +1,11 @@
+id = "registering-into-an-unparseable-manifest-fails-without-writing"
+description = "registering into an unparseable manifest fails without writing"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.18.0"
+
+[tests]
+cargo = [
+    { flags = "test_register_refuses_on_malformed_contract_entry", timeout_seconds = 60 },
+]

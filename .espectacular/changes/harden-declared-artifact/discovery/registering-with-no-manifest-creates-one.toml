@@ -1,0 +1,11 @@
+id = "registering-with-no-manifest-creates-one"
+description = "registering with no manifest creates one"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.18.0"
+
+[tests]
+cargo = [
+    { flags = "test_register_without_manifest_still_creates_it", timeout_seconds = 60 },
+]
