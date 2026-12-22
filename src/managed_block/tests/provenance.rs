@@ -3,9 +3,10 @@
 // pretender: role=test
 
 use super::{
-    BlockInjector, InjectResult, content_sha8, parse_footer_sha, provenance_footer,
+    BlockInjector, InjectResult, content_sha8, footer_digest, parse_footer_sha, provenance_footer,
     split_provenance_footer, test_injector, test_registry, tmp,
 };
+use crate::digest::{Digest, DigestAlgo};
 use crate::testutil::TestUnwrap;
 
 /// Extract the sha8 field from a provenance footer line.
@@ -107,6 +108,44 @@ fn test_footer_hash_excludes_footer_line_and_version() {
     assert_ne!(f_v1, f_v2, "footer text carries the version");
     assert_eq!(footer_sha(&f_v1), footer_sha(&f_v2));
     assert_eq!(footer_sha(&f_v1), content_sha8(c));
+}
+
+/// Golden (add-tagged-digest): the persisted footer stays byte-identical —
+/// `sha=` followed by 8 lowercase hex — and its untagged value reads as the
+/// `fnv1a64` digest of the footer-free body via `footer_digest`.
+#[test]
+fn test_footer_bytes_unchanged_and_sha_reads_as_fnv1a64_digest() {
+    let content = "\n# Block\n";
+    let footer = provenance_footer("genesis", "1.2.3", "WAI", content);
+    let inner = format!("{content}\n{footer}");
+
+    let (body, sha) = split_provenance_footer(&inner);
+    assert_eq!(body, content, "footer-free body recovered");
+    let sha = sha.expect("provenance footer present");
+    assert!(
+        footer.contains(&format!("sha={sha}")),
+        "footer bytes carry sha= + 8 lowercase hex: {footer}"
+    );
+    assert_eq!(sha.len(), 8);
+    assert!(
+        sha.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f')),
+        "footer sha is 8 lowercase hex digits: {sha}"
+    );
+
+    let digest = footer_digest(sha).expect("untagged footer value parses");
+    assert_eq!(digest.algo(), DigestAlgo::Fnv1a64);
+    assert_eq!(
+        digest,
+        Digest::new(DigestAlgo::Fnv1a64, &content_sha8(body)).expect("valid digest")
+    );
+}
+
+/// The 16-digit fnv1a64 form is NOT accepted as a footer value: only the
+/// truncated 8-digit form parses through `footer_digest`.
+#[test]
+fn test_footer_digest_rejects_full_length_value() {
+    assert!(footer_digest(&content_sha8("")).is_ok());
+    assert!(footer_digest("cbf29ce484222325").is_err());
 }
 
 // ── Persisted-sha stability ────────────────────────────────────────

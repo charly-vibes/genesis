@@ -11,6 +11,14 @@ use crate::managed_block::content_sha8;
 /// `content` is the footer-free artifact text — the hash never covers the
 /// footer itself, so the version bump / timestamp cannot shift it. Timestamp
 /// goes last so the line stays grep-able in both variants.
+///
+/// The `sha` field is FNV-1a 64 truncated to the first 8 lowercase hex
+/// digits — not a SHA algorithm; the field name is historical. It hashes
+/// with the same [`crate::managed_block::content_sha8`] as the managed-block
+/// provenance footer, so the two change together. If that hash algorithm
+/// ever changes, this footer must carry an algorithm-tagged digest
+/// (`algo:hex`, see [`crate::digest`]), and readers keep interpreting an
+/// untagged `sha` value as 8-digit `fnv1a64`.
 pub(super) fn aix_provenance_footer(content: &str, generated_at: Option<&str>) -> String {
     let mut line = format!(
         "# provenance: generator=genesis version={} sha={}",

@@ -1,7 +1,15 @@
 //! Provenance footer primitives for managed blocks: content hashing,
 //! footer rendering, and footer parsing.
 
+use crate::digest::{Digest, DigestAlgo, DigestError};
+
 /// Compute the 8-hex-char content hash used in provenance footers.
+///
+/// The value is FNV-1a 64-bit — not a SHA algorithm — truncated to the first
+/// 8 lowercase hex digits. Despite the footer's field name, `sha` is
+/// historical and does not denote a SHA algorithm; readers must treat the
+/// untagged footer value as 8-digit `fnv1a64` (see [`footer_digest`]). The
+/// algorithm is pinned:
 ///
 /// FNV-1a 64-bit over the content's UTF-8 bytes (offset basis
 /// `0xcbf29ce484222325`, prime `0x00000100000001b3`), truncated to the first
@@ -11,14 +19,18 @@
 /// had drifted. A golden test keeps the values locked; footers persisted
 /// under the old hasher report drift once and are re-stamped by the next
 /// inject. Truncated to 8 hex chars — collision-resistant enough for drift
-/// detection.
+/// detection. If this algorithm ever changes, the footer must carry an
+/// algorithm-tagged digest (`algo:hex`, see [`crate::digest`]) and readers
+/// keep interpreting an untagged `sha` value as 8-digit `fnv1a64`.
 pub fn content_sha8(content: &str) -> String {
     bytes_sha8(content.as_bytes())
 }
 
 /// Byte-level twin of [`content_sha8`] for non-string content (e.g. the
-/// fixture tree snapshotter). Same pinned FNV-1a 64-bit algorithm — this is
-/// the same single hash implementation, not a second one.
+/// fixture tree snapshotter). Same pinned FNV-1a 64-bit algorithm (not a SHA
+/// algorithm; the footer's `sha` field name is historical) — this is the
+/// same single hash implementation, not a second one, and it is bound by the
+/// same tagging rule on any future algorithm change.
 pub fn bytes_sha8(bytes: &[u8]) -> String {
     const FNV_OFFSET_BASIS: u64 = 0xcbf2_9ce4_8422_2325;
     const FNV_PRIME: u64 = 0x0000_0100_0000_01b3;
@@ -79,7 +91,8 @@ pub fn split_provenance_footer(inner: &str) -> (&str, Option<&str>) {
 ///
 /// Public counterpart of the footer format built by [`provenance_footer`];
 /// returns the `sha` value with any trailing whitespace-separated fields
-/// (e.g. a fourth field) excluded.
+/// (e.g. a fourth field) excluded. The returned value is the untagged
+/// 8-digit `fnv1a64` form — not a SHA hash (the field name is historical).
 pub fn parse_footer_sha(line: &str) -> Option<&str> {
     let rest = line
         .strip_prefix("<!-- provenance: ")?
@@ -87,4 +100,24 @@ pub fn parse_footer_sha(line: &str) -> Option<&str> {
     let idx = rest.find("sha=")?;
     let sha = &rest[idx + 4..];
     Some(sha.split_whitespace().next().unwrap_or(sha))
+}
+
+/// Read an untagged footer `sha` value as a typed [`Digest`].
+///
+/// The explicit, named conversion that states the algorithm instead of
+/// guessing it: the footer's untagged 8-hex value is pinned to FNV-1a 64
+/// truncated to 8 digits, so this parses it as `fnv1a64`. Only the 8-digit
+/// truncated form is accepted — a 16-digit full `fnv1a64` value returns
+/// [`DigestError::BadLength`]. If the footer hash algorithm ever changes,
+/// footers will carry `algo:hex` and readers keep interpreting an untagged
+/// `sha` value through this function.
+pub fn footer_digest(sha: &str) -> Result<Digest, DigestError> {
+    if sha.len() != 8 {
+        return Err(DigestError::BadLength {
+            algo: DigestAlgo::Fnv1a64,
+            got: sha.len(),
+            expected: "8".to_string(),
+        });
+    }
+    Digest::new(DigestAlgo::Fnv1a64, sha)
 }

@@ -5,7 +5,8 @@
 use super::generate::*;
 use super::meta::{ModuleEntry, ProjectMeta, estimate_token_cost};
 use super::sections::LlmSection;
-use crate::managed_block::content_sha8;
+use crate::digest::{Digest, DigestAlgo};
+use crate::managed_block::{content_sha8, footer_digest};
 use crate::testutil::TestUnwrap;
 
 fn test_meta() -> ProjectMeta {
@@ -111,6 +112,40 @@ fn test_timestamped_variants_carry_provided_timestamp() {
     let llm = generate_llm_txt_timestamped("t", "desc", &sections, ts);
     let last_llm = llm.lines().last().require("value");
     assert!(last_llm.contains(&format!("generated:{}", ts)));
+}
+
+/// Golden (add-tagged-digest): the generated footer stays byte-identical —
+/// `sha=` followed by 8 lowercase hex — and its untagged value reads as the
+/// `fnv1a64` digest of the footer-free content via `footer_digest`.
+#[test]
+fn test_generated_footer_sha_reads_as_fnv1a64_digest() {
+    let base = generate_llms_txt(&test_meta(), &test_modules());
+    let with_footer = generate_llms_txt_with_provenance(&test_meta(), &test_modules());
+
+    assert!(
+        with_footer.starts_with(&base),
+        "footer appended after content"
+    );
+    let last = with_footer.lines().last().require("value");
+    let sha = last
+        .split("sha=")
+        .nth(1)
+        .require("footer has sha=")
+        .split(' ')
+        .next()
+        .require("sha terminated by space");
+    assert_eq!(sha.len(), 8);
+    assert!(
+        sha.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f')),
+        "footer sha is 8 lowercase hex digits: {sha}"
+    );
+
+    let digest = footer_digest(sha).expect("untagged footer value parses");
+    assert_eq!(digest.algo(), DigestAlgo::Fnv1a64);
+    assert_eq!(
+        digest,
+        Digest::new(DigestAlgo::Fnv1a64, &content_sha8(&base)).expect("valid digest")
+    );
 }
 
 /// RED 2.3: bounded degradation stays deterministic and the footer hash

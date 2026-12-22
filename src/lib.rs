@@ -28,6 +28,7 @@ pub mod artifact_contract;
 pub mod cli;
 pub mod config;
 pub mod conformance;
+pub mod digest;
 pub mod discovery;
 pub mod doctor;
 pub mod envelope;
