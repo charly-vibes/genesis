@@ -34,7 +34,7 @@ mod receipt;
 
 pub use notice::{HintEntry, RemediationEntry, UnmetClause, Warning};
 pub use outcome::{EnvelopeOutcome, EnvelopeParseError, parse_envelope, parse_envelope_value};
-pub use receipt::{ReceiptMeta, TerminalOutcome};
+pub use receipt::{ReceiptEvidence, ReceiptMeta, TerminalOutcome};
 
 static CURRENT_AUTHOR: OnceLock<String> = OnceLock::new();
 

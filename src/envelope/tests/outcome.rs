@@ -31,6 +31,26 @@ fn test_parse_envelope_tolerates_preamble() {
     }
 }
 
+/// Characterization (add-typed-receipt-evidence): `parse_envelope` never
+/// decodes receipt evidence, so an evidence variant this genesis does not
+/// define must still yield outcome, error code, and hint commands.
+#[test]
+fn parse_envelope_tolerates_an_unknown_evidence_variant() {
+    let stdout = r#"{"ok": false, "receipt": {"terminal_outcome": "failure", "attempt": 1, "evidence": {"future": {}}}, "data": {"code": "E_FUT"}, "hints": ["wai retry"]}"#;
+    let outcome = parse_envelope(stdout).require("value");
+    match outcome {
+        EnvelopeOutcome::Error {
+            code,
+            hint_commands,
+            ..
+        } => {
+            assert_eq!(code.as_deref(), Some("E_FUT"));
+            assert_eq!(hint_commands, vec!["wai retry".to_string()]);
+        }
+        other => panic!("expected error outcome, got {other:?}"),
+    }
+}
+
 #[test]
 fn test_preamble_bearing_ok_envelope_parses() {
     let outcome = parse_envelope("notice: warming up\n{\"ok\": true}").require("value");
