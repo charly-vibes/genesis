@@ -65,3 +65,33 @@
 **Rationale:** Tools need to know which paths were newly created (for reporting) vs. which already existed (for idempotency). A simple boolean return would lose this information.
 
 **Trade-off:** The caller must handle the result struct. For most use cases, the idiomatic pattern is `let result = scaffold.build().unwrap();` and ignore the result.
+
+## Lenient readers, strict writers and tags
+
+**Decision:** Readers that only observe stay lenient to survive version drift;
+tags and anything that writes a file back are strict. A tag is unambiguous or
+an error — an unknown variant, a repeated or unknown key, an ambiguous object
+is refused, never guessed. A writer never overwrites what it could not read.
+
+**Rationale:** An envelope read by an older reader may carry variants it does
+not know; refusing it would break the fleet on every evolution. But the same
+tolerance in a tag or in a write path would silently discard or corrupt data.
+The precedent is edn-reader (campanas-823): a fail-closed tag reader.
+
+**Examples:** `parse_envelope` is lenient — an unknown evidence variant inside
+`data` is preserved and counted, not fatal (see the `envelope` spec).
+`ReceiptEvidence` (typed `ReceiptMeta.evidence`) is the strict type behind
+that leniency: single-key `file`/`commit`/`command` tags only, and an
+ambiguous object is refused while the enclosing envelope still parses. In the
+opposite direction, `DeclaredArtifact` entries are strict single-key tags:
+unknown and repeated keys are refused (see the `artifact-contract` spec,
+genesis-ffr5). `discovery::register`/`unregister` refuse to write when the
+existing manifest cannot be parsed, so an unparseable manifest is never
+overwritten with a regenerated one — fail closed on the write path (see the
+`discovery` spec, genesis-jt4s). The `digest` spec's `algo:hex` form applies
+the same discipline to the data itself: a value is untagged, or tagged with a
+known algorithm at the right length, or it is an error.
+
+**Trade-off:** Strictness pushes formatting errors to the producer instead of
+quietly normalizing them. That is the point — a tag that silently coerces is
+a future data-loss bug.

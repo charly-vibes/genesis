@@ -3,6 +3,46 @@
 All notable changes to `genesis-vibes` are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.18.0] — 2026-12-22
+
+Typed receipts, strict tags and fail-closed writes. Consumers MUST bump
+their `genesis-vibes` pin to `"0.18"`; one change is breaking.
+
+### Breaking
+
+- **`ReceiptMeta.evidence` is now typed** (openspec
+  add-typed-receipt-evidence): the free-form string field is replaced in
+  place by `ReceiptEvidence`, a single-key tagged enum (`file`, `commit`,
+  `command`) with strict deserialization — unknown variants and ambiguous
+  objects are refused, matching the fail-closed tag rule. No suite tool
+  ever set the old string field, so only external crates.io callers of
+  `ReceiptMeta` must adapt; the JSON shape of receipts is unchanged for
+  well-formed evidence.
+
+### Added
+
+- **`genesis::digest`** (openspec add-tagged-digest): strict
+  algorithm-tagged digests parsed and serialized as `algo:hex` — `sha256`
+  (64 hex digits) and `fnv1a64` (16 or 8 hex digits). Untagged hex, unknown
+  algorithms, wrong lengths and uppercase digits are refused with errors
+  naming the expected form. `managed_block::footer_digest` exposes the
+  footer hash; the `managed-block` and `aix` specs now name the footer
+  hash (FNV-1a 64, 8 hex digits) and require algorithm-tagged values on
+  any future change to it. Footer bytes are unchanged.
+
+### Fixed
+
+- **`discovery::register`/`unregister` no longer overwrite an unparseable
+  manifest** (genesis-jt4s): when `.genesis/tools.toml` cannot be parsed,
+  both operations fail without writing instead of regenerating the file —
+  a data-loss hazard where a drifted manifest's hand-edited entries were
+  silently replaced by a freshly generated one.
+- **`DeclaredArtifact` entries refuse unknown and duplicate keys**
+  (genesis-ffr5): a manifest contract entry with a second key, or a key
+  outside the entry schema, is refused at parse time instead of being
+  silently resolved against a guessed value; the manifest lint names the
+  tool and the offending entry.
+
 ## [0.17.1] — 2026-12-12
 
 ### Fixed

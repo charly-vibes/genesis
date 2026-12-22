@@ -60,5 +60,17 @@ podras = "0.1.0"
 #   `DoctorCheck::not_applicable` is the opt-in hook; report types gained
 #   `Deserialize`. Existing checks keep behavior; severity vocabulary
 #   unchanged. Additive.
+# 0.18.0 (minor, add-tagged-digest + harden-declared-artifact +
+# add-typed-receipt-evidence): breaking — `ReceiptMeta.evidence` is now
+# typed (`ReceiptEvidence`: single-key file/commit/command tags, strict
+# deserialization, replaces the string form in place; no suite tool set
+# it, crates.io callers must adapt). Added: new public module
+# `genesis::digest` — strict `algo:hex` `Digest` (sha256, fnv1a64 16/8)
+# and `managed_block::footer_digest`; managed-block and aix specs name
+# the footer hash (FNV-1a 64, 8 hex) and require algorithm-tagged values
+# on any future change; footer bytes unchanged. Fixed: discovery
+# register/unregister refuse to overwrite an unparseable manifest
+# (genesis-jt4s); DeclaredArtifact refuses unknown and duplicate keys
+# (genesis-ffr5).
 [packages]
-genesis = "0.17.0"
+genesis = "0.18.0"
