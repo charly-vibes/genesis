@@ -6,39 +6,39 @@ Meter: `just ci` and `ah check`.
 
 ## 1. Digest value (genesis, no new dependencies)
 
-- [ ] 1.1 RED: `tests/digest_parse.rs`: round-trip `sha256` and `fnv1a64`
+- [x] 1.1 RED: `tests/digest_parse.rs`: round-trip `sha256` and `fnv1a64`
       (16 and 8 digits); refuse untagged hex, `md5:`, `sha1:`, wrong length,
       uppercase digits; each error names the expected form. Include the
       equality case: an 8-digit `fnv1a64` never equals the 16-digit one
       sharing its prefix (this passes as soon as 1.2 derives `PartialEq`,
       so it rides on the 1.1/1.2 cycle rather than its own RED).
-- [ ] 1.2 GREEN: `src/digest.rs`: `DigestAlgo`, `Digest`, `DigestError`,
+- [x] 1.2 GREEN: `src/digest.rs`: `DigestAlgo`, `Digest`, `DigestError`,
       `FromStr`, `Display`, `Digest::new`; `lib.rs`: `pub mod digest;`.
-- [ ] 1.3 RED: `tests/digest_serde.rs`: JSON and TOML serialize as the
+- [x] 1.3 RED: `tests/digest_serde.rs`: JSON and TOML serialize as the
       string form; deserializing refuses the same inputs as `FromStr`.
-- [ ] 1.4 GREEN: string-form `Serialize`/`Deserialize`.
+- [x] 1.4 GREEN: string-form `Serialize`/`Deserialize`.
 
 ## 2. Footer hash named (managed-block and aix)
 
-- [ ] 2.1 RED: footer golden test: the injected footer bytes are unchanged
+- [x] 2.1 RED: footer golden test: the injected footer bytes are unchanged
       (`sha=` + 8 lowercase hex), and `footer_digest(sha)` yields an 8-digit
       `fnv1a64` digest equal to `Digest::new(Fnv1a64, content_sha8(body))`.
-- [ ] 2.2 GREEN: `managed_block::footer_digest`; rewrite the
+- [x] 2.2 GREEN: `managed_block::footer_digest`; rewrite the
       `content_sha8` / `parse_footer_sha` docs to name FNV-1a 64 and state
       that `sha` is a historical field name.
-- [ ] 2.3 RED: aix footer golden test: `generate_llms_txt_with_provenance`
+- [x] 2.3 RED: aix footer golden test: `generate_llms_txt_with_provenance`
       footer bytes unchanged (`sha=` + 8 lowercase hex), and
       `footer_digest` of that value equals the `fnv1a64` digest of the
       footer-free content.
-- [ ] 2.4 GREEN: `src/aix/generate/footer.rs` doc names FNV-1a 64 and
+- [x] 2.4 GREEN: `src/aix/generate/footer.rs` doc names FNV-1a 64 and
       points at the shared rule in `managed_block`.
 
 ## 3. Spec and contracts
 
-- [ ] 3.1 `.espectacular/digest/`, `.espectacular/managed-block/` and
-      `.espectacular/aix/` contract TOMLs, one per scenario, mapped to the
-      test flags above.
-- [ ] 3.2 `openspec validate add-tagged-digest --strict` and `ah check`
+- [x] 3.1 `.espectacular/changes/add-tagged-digest/{digest,managed-block,aix}/`
+      contract TOMLs, one per scenario, mapped to the test flags above
+      (change-scoped until the specs deploy on archive).
+- [x] 3.2 `openspec validate add-tagged-digest --strict` and `ah check`
       green.
 - [ ] 3.3 On archive: deploy `openspec/specs/digest/spec.md` and the
       managed-block and aix requirements.
@@ -53,5 +53,5 @@ Meter: `just ci` and `ah check`.
 
 ## 5. Tidy
 
-- [ ] 5.1 `just ci` green.
-- [ ] 5.2 `versions.ddl.toml` **minor** bump entry; CHANGELOG entry.
+- [x] 5.1 `just ci` green.
+- [x] 5.2 `versions.ddl.toml` **minor** bump entry; CHANGELOG entry.

@@ -253,14 +253,14 @@ impl<T: Serialize> Envelope<T> {
     /// Attach receipt metadata (builder style, consumes and returns `self`).
     ///
     /// ```
-    /// use genesis::envelope::{Envelope, EnvelopeKind, ReceiptMeta, TerminalOutcome};
+    /// use genesis::envelope::{Envelope, EnvelopeKind, ReceiptEvidence, ReceiptMeta, TerminalOutcome};
     ///
     /// let env = Envelope::success(env!("CARGO_PKG_VERSION"), "my-tool/1.0.0", EnvelopeKind::Ok, "done", vec![], vec![])
     ///     .with_receipt(ReceiptMeta {
     ///         terminal_outcome: TerminalOutcome::Success,
     ///         attempt: 1,
     ///         idempotency_key: None,
-    ///         evidence: Some("file exists at /tmp/out.txt".into()),
+    ///         evidence: Some(ReceiptEvidence::command("wai sync", Some(0))),
     ///     });
     /// assert!(env.receipt.is_some());
     /// ```
