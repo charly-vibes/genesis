@@ -1,6 +1,9 @@
 //! Serde contract tests for `genesis::digest`: serialized as the `algo:hex`
 //! string form in JSON and TOML (add-tagged-digest).
 
+mod common;
+
+use common::TestUnwrap;
 use genesis::digest::Digest;
 use serde::{Deserialize, Serialize};
 
@@ -17,9 +20,9 @@ const FNV16: &str = "fnv1a64:a430d846807efeab";
 fn serializes_as_string_in_json() {
     for s in [SHA256, FNV8, FNV16] {
         let holder = Holder {
-            digest: s.parse().expect("valid digest"),
+            digest: s.parse().require("valid digest"),
         };
-        let json = serde_json::to_string(&holder).expect("serializes");
+        let json = serde_json::to_string(&holder).require("serializes");
         assert_eq!(json, format!(r#"{{"digest":"{s}"}}"#));
     }
 }
@@ -28,7 +31,7 @@ fn serializes_as_string_in_json() {
 fn deserializes_from_string_in_json() {
     for s in [SHA256, FNV8, FNV16] {
         let json = format!(r#"{{"digest":"{s}"}}"#);
-        let holder: Holder = serde_json::from_str(&json).expect("deserializes");
+        let holder: Holder = serde_json::from_str(&json).require("deserializes");
         assert_eq!(holder.digest.to_string(), s);
     }
 }
@@ -36,21 +39,21 @@ fn deserializes_from_string_in_json() {
 #[test]
 fn json_round_trip_preserves_equality() {
     let original = Holder {
-        digest: SHA256.parse().expect("valid digest"),
+        digest: SHA256.parse().require("valid digest"),
     };
-    let json = serde_json::to_string(&original).expect("serializes");
-    let back: Holder = serde_json::from_str(&json).expect("deserializes");
+    let json = serde_json::to_string(&original).require("serializes");
+    let back: Holder = serde_json::from_str(&json).require("deserializes");
     assert_eq!(original, back);
 }
 
 #[test]
 fn serializes_as_string_in_toml() {
     let holder = Holder {
-        digest: FNV8.parse().expect("valid digest"),
+        digest: FNV8.parse().require("valid digest"),
     };
-    let toml = toml::to_string(&holder).expect("serializes");
+    let toml = toml::to_string(&holder).require("serializes");
     assert_eq!(toml, format!("digest = \"{FNV8}\"\n"));
-    let back: Holder = toml::from_str(&toml).expect("deserializes");
+    let back: Holder = toml::from_str(&toml).require("deserializes");
     assert_eq!(holder, back);
 }
 

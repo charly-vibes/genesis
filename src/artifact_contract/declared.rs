@@ -1,7 +1,7 @@
 //! [`DeclaredArtifact`] — a literal path or a symbolic name, with its
 //! TOML shape (`{ path = "…" }` or `{ symbol = "…" }`).
 
-use serde::de::{IgnoredAny, MapAccess, Visitor};
+use serde::de::{MapAccess, Visitor};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use std::fmt;
 
@@ -73,17 +73,42 @@ impl<'de> Visitor<'de> for ArtifactVisitor {
     fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Self::Value, A::Error> {
         let mut parts: (Option<String>, Option<String>) = (None, None);
         while let Some(key) = map.next_key::<String>()? {
-            match key.as_str() {
-                "path" => parts.0 = Some(map.next_value()?),
-                "symbol" => parts.1 = Some(map.next_value()?),
-                _ => {
-                    map.next_value::<IgnoredAny>()?;
-                }
-            }
+            take_key(&mut parts, &mut map, &key)?;
         }
         let (path, symbol) = parts;
         declared_from_parts(path, symbol).map_err(serde::de::Error::custom)
     }
+}
+
+/// Consume one map key into `parts`, rejecting unknown or repeated keys.
+fn take_key<'de, A: MapAccess<'de>>(
+    parts: &mut (Option<String>, Option<String>),
+    map: &mut A,
+    key: &str,
+) -> Result<(), A::Error> {
+    match key {
+        "path" => take_part(&mut parts.0, map, "path"),
+        "symbol" => take_part(&mut parts.1, map, "symbol"),
+        _ => Err(serde::de::Error::custom(format!(
+            "unknown key `{key}` in artifact entry — expected \
+             `{{ path = \"…\" }}` or `{{ symbol = \"…\" }}`"
+        ))),
+    }
+}
+
+/// Read one string value into `slot`, rejecting a repeated key.
+fn take_part<'de, A: MapAccess<'de>>(
+    slot: &mut Option<String>,
+    map: &mut A,
+    name: &str,
+) -> Result<(), A::Error> {
+    if slot.is_some() {
+        return Err(serde::de::Error::custom(format!(
+            "repeated key `{name}` in artifact entry"
+        )));
+    }
+    *slot = Some(map.next_value()?);
+    Ok(())
 }
 
 /// Assemble a [`DeclaredArtifact`] from optional path/symbol parts.

@@ -6,6 +6,74 @@ use genesis::discovery::{Manifest, parse_manifest};
 
 use super::manifest_text;
 
+/// An unknown key in a contract entry is refused naming it, not
+/// silently ignored.
+#[test]
+fn unknown_key_in_entry_is_refused() {
+    let err: Result<DeclaredArtifact, _> =
+        serde_json::from_str(r#"{"path":"AGENTS.md","symbl":"agents-md"}"#);
+    let err = err.unwrap_err().to_string();
+    assert!(err.contains("symbl"), "error must name the key: {err}");
+    assert!(
+        err.contains("unknown key"),
+        "error must say the key is unknown: {err}"
+    );
+}
+
+/// A repeated key in an entry is a labeled error naming it, not an
+/// overwrite of the earlier value.
+#[test]
+fn repeated_key_in_entry_is_refused() {
+    let err: Result<DeclaredArtifact, _> = serde_json::from_str(r#"{"path":"a.md","path":"b.md"}"#);
+    let err = err.unwrap_err();
+    assert!(
+        err.to_string().contains("path"),
+        "error must name the key: {err}"
+    );
+    assert!(
+        err.to_string().contains("repeated key"),
+        "error must say the key is repeated: {err}"
+    );
+}
+
+/// A strict entry is unchanged: exactly `path` or exactly `symbol`
+/// parses as before.
+#[test]
+fn strict_single_key_entries_parse_unchanged() {
+    let path: DeclaredArtifact = serde_json::from_str(r#"{"path":"AGENTS.md"}"#).unwrap();
+    assert_eq!(path, DeclaredArtifact::Path("AGENTS.md".into()));
+
+    let symbol: DeclaredArtifact = serde_json::from_str(r#"{"symbol":"agents-md"}"#).unwrap();
+    assert_eq!(symbol, DeclaredArtifact::Symbol("agents-md".into()));
+}
+
+/// Both keys still fail with the same message as before.
+#[test]
+fn both_keys_still_fail_with_unchanged_message() {
+    let err: Result<DeclaredArtifact, _> = serde_json::from_str(r#"{"path":"a.md","symbol":"a"}"#);
+    let err = err.unwrap_err().to_string();
+    assert!(
+        err.contains("artifact entry must set exactly one of 'path' or 'symbol'"),
+        "unexpected message: {err}"
+    );
+}
+
+/// A refused entry in a real manifest is labeled end to end: tool and
+/// entry index.
+#[test]
+fn unknown_key_entry_is_labeled_in_manifest() {
+    let bad = r#"
+[tools.wai]
+description = "x"
+contract = { produces = [{ path = "AGENTS.md", symbl = "agents-md" }] }
+"#;
+    let err = parse_manifest(bad).unwrap_err();
+    assert!(
+        err.starts_with("tools.wai.contract.produces[0]:"),
+        "error must label tool and entry: {err}"
+    );
+}
+
 /// A contract entry parses into its declared artifacts and versions.
 #[test]
 fn manifest_entry_with_contract_parses() {
