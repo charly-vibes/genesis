@@ -6,12 +6,12 @@ use super::*;
 use crate::testutil::TestUnwrap;
 use tempfile::TempDir;
 
-fn tmp() -> TempDir {
+pub(super) fn tmp() -> TempDir {
     tempfile::tempdir().require("tempdir")
 }
 
 /// Write `toml` as the project manifest inside `dir`, creating `.genesis/`.
-fn seed_manifest(dir: &TempDir, toml: &str) {
+pub(super) fn seed_manifest(dir: &TempDir, toml: &str) {
     let path = dir.path().join(MANIFEST_FILENAME);
     std::fs::create_dir_all(path.parent().require("manifest parent dir"))
         .require("manifest parent dir");

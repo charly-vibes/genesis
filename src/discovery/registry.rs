@@ -45,7 +45,7 @@ pub fn register_with_contract(
     tool_version: Option<&str>,
     contract: Option<ContractDef>,
 ) -> Result<(), String> {
-    let manifest = super::read_manifest(project_root).unwrap_or_default();
+    let manifest = super::read_manifest_checked(project_root)?.unwrap_or_default();
     let spec = ToolSpec {
         name,
         description,
@@ -136,7 +136,7 @@ pub(crate) fn write_manifest(manifest_path: &Path, manifest: &Manifest) -> Resul
 /// Useful for `deinit` or uninstall workflows. A missing manifest is a
 /// no-op success: there is nothing to remove and none must be created.
 pub fn unregister(project_root: &Path, name: &str) -> Result<(), String> {
-    let Some(mut manifest) = super::read_manifest(project_root) else {
+    let Some(mut manifest) = super::read_manifest_checked(project_root)? else {
         return Ok(());
     };
     manifest.tools.remove(name);

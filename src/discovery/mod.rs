@@ -185,3 +185,6 @@ impl DetectedTool {
 #[cfg(test)]
 #[path = "tests.rs"]
 mod tests;
+#[cfg(test)]
+#[path = "tests_manifest_writes.rs"]
+mod tests_manifest_writes;
