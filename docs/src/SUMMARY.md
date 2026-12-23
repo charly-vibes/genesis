@@ -39,6 +39,7 @@
 # Design Specs
 
 - [`aix`](./specs/aix.md)
+- [`digest`](./specs/digest.md)
 - [`envelope`](./specs/envelope.md)
 - [`evals`](./specs/evals.md)
 - [`evals-guidelines`](./specs/evals-guidelines.md)

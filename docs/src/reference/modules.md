@@ -6,10 +6,11 @@
 
 | Module | Status | Key Types / Traits | Entry Point |
 | :--- | :--- | :--- | :--- |
-| `envelope` | stable | `Envelope<T>`, `EnvelopeKind`, `ErrorResult`, `ReceiptMeta`, `TerminalOutcome`, `set_author()` | `Envelope::success()`, `Envelope::error()`, `Envelope::with_receipt()` |
+| `envelope` | stable | `Envelope<T>`, `EnvelopeKind`, `ErrorResult`, `ReceiptMeta`, `ReceiptEvidence`, `TerminalOutcome`, `set_author()` | `Envelope::success()`, `Envelope::error()`, `Envelope::with_receipt()` |
 | `guide` | stable | `Verbosity`, `Output`, `CliVerbosity`, `CliFormat`, `OutputFormat`, `ErrorSink`, `GuideBuilder`, `Guide` | `Output::success()`, `Output::emit()` |
 | `suggestions` | stable | `Suggestion`, `SuggestionEngine`, `CommandRegistry` | `SuggestionEngine::new()` |
-| `managed_block` | stable | `BlockDef`, `BlockInjector`, `BlockRegistry`, `content_sha8`, `provenance_footer` | `BlockInjector::new()` |
+| `managed_block` | stable | `BlockDef`, `BlockInjector`, `BlockRegistry`, `content_sha8`, `provenance_footer`, `footer_digest`, `fnv1a64` | `BlockInjector::new()` |
+| `digest` | stable | `Digest`, `DigestAlgo`, `DigestError` | `Digest::new()`, `"sha256:…".parse()` |
 | `aix` | stable | `ProjectMeta`, `ModuleEntry`, `LlmSection`, `TokenCost` | `generate_llms_txt()`, `generate_llms_txt_timestamped()`, `generate_llm_txt_bounded()`, `estimate_token_cost()` |
 | `config` | stable | `ConfigFile` trait, `ConfigRegistry`, `ConfigStore` | `ConfigFile::read()` |
 | `fixture` | stable | `Fixture`, `FixtureError` | `Fixture::new()` |
@@ -26,11 +27,32 @@
 
 ---
 
+## digest
+
+**Signature:** `genesis::digest`
+
+Algorithm-tagged digest values, written and parsed as `algo:hex` (`sha256`
+with 64 hex digits; `fnv1a64` with 16, or 8 for the truncated footer form).
+Untagged hex, unknown algorithms, wrong lengths and uppercase digits are
+refused with errors naming the expected form. Hash values that cross a
+process boundary carry their algorithm so a reader can tell whether two
+values are comparable.
+
+### Key Types
+
+| Type | Description |
+| :--- | :--- |
+| `Digest` | Tagged digest; serde round-trips as the `algo:hex` string |
+| `DigestAlgo` | Closed allowlist: `Sha256`, `Fnv1a64` |
+| `DigestError` | Refusal with the expected form named (`Untagged`, `UnknownAlgo`, `BadLength`, `NotLowercaseHex`) |
+
 ## envelope
 
 **Signature:** `genesis::envelope`
 
-Structured CLI output envelope. Every command returns an `Envelope<T>`.
+Structured CLI output envelope. Every command returns an `Envelope<T>`. The
+receipt's evidence is `ReceiptEvidence` (`file`, `commit`, `command`), a
+strict single-key tag; the envelope reader `parse_envelope` stays lenient.
 
 ### Key Types
 
