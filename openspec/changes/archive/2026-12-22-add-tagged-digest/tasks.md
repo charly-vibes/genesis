@@ -40,16 +40,18 @@ Meter: `just ci` and `ah check`.
       (change-scoped until the specs deploy on archive).
 - [x] 3.2 `openspec validate add-tagged-digest --strict` and `ah check`
       green.
-- [ ] 3.3 On archive: deploy `openspec/specs/digest/spec.md` and the
+- [x] 3.3 On archive: deploy `openspec/specs/digest/spec.md` and the
       managed-block and aix requirements.
 
 ## 4. Downstream adoption (one ticket per repo, filed at approval)
 
-- [ ] 4.1 wai: `freshness.rs`, `plugin/mod.rs` (already emits `sha256:`).
-- [ ] 4.2 kaya: `ledger.rs` `digest`, `adapters/turu.rs`, `projection/*`.
-- [ ] 4.3 dulce-de-leche: `manifest.rs`, `installer/method.rs`.
-- [ ] 4.4 whisper: `distill.rs`.
-- [ ] 4.5 specodelic: `skill_pack.rs`.
+- [x] 4.1 wai: `freshness.rs`, `plugin/mod.rs` — genesis-8idf.
+- [x] 4.2 kaya: `ledger.rs` `digest`, `adapters/turu.rs` — genesis-hazf
+      (`projection/*` not needed: no hash fields there).
+- [x] 4.3 dulce-de-leche: `manifest.rs` — genesis-bquv (`installer/method.rs`
+      not needed: no hash fields).
+- [x] 4.4 whisper: `distill.rs` — genesis-ax4u.
+- [x] 4.5 specodelic: `skill_pack.rs` — genesis-ivcy.
 
 ## 5. Tidy
 

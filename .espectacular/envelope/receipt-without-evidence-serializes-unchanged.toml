@@ -1,0 +1,11 @@
+id = "receipt-without-evidence-serializes-unchanged"
+description = "a receipt without evidence serializes without an evidence key"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.18.0"
+
+[tests]
+cargo = [
+    { flags = "test_receipt_optional_fields_omitted_when_none", timeout_seconds = 60 },
+]
