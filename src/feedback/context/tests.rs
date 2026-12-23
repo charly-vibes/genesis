@@ -80,6 +80,22 @@ fn test_gather_context_creates_bundle() {
     assert!(bundle.repo_state.contains(&"wai".to_string()));
 }
 
+/// Golden: repro_hash is pinned FNV-1a 64 (genesis-084), stable across
+/// rustc releases — the literal must never move.
+#[test]
+fn test_repro_hash_golden_pinned_fnv1a64() {
+    let bundle = gather_context(
+        "wai",
+        "0.4.1",
+        Some("wai sync".into()),
+        Some(0),
+        None,
+        Path::new("."),
+    );
+    assert_eq!(bundle.repro_hash, 9_350_058_256_755_845_142);
+    assert_eq!(format!("{:016x}", bundle.repro_hash), "81c214721f23e816");
+}
+
 #[test]
 fn test_repro_hash_is_consistent() {
     let bundle1 = gather_context(

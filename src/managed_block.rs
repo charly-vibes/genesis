@@ -136,7 +136,7 @@ mod provenance;
 mod splice;
 
 pub use provenance::{
-    bytes_sha8, content_sha8, footer_digest, parse_footer_sha, provenance_footer,
+    bytes_sha8, content_sha8, fnv1a64, footer_digest, parse_footer_sha, provenance_footer,
     split_provenance_footer,
 };
 

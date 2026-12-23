@@ -104,7 +104,7 @@ impl Scenario {
         let footer_text = bundle.suggestion_footer.clone().unwrap_or_default();
         let description = diagnose_description(&recorded_command, recorded_exit, &footer_text);
 
-        Self::new(format!("feedback-{:x}", bundle.repro_hash), description)
+        Self::new(format!("feedback-{:016x}", bundle.repro_hash), description)
             .fixture_files_from(fixtures)
             .check("reproduces-recorded-failure", move |result| {
                 verify_replayed_step(result, &recorded_command, recorded_exit, hint.as_deref())

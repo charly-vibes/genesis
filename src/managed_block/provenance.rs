@@ -31,7 +31,13 @@ pub fn content_sha8(content: &str) -> String {
 /// algorithm; the footer's `sha` field name is historical) — this is the
 /// same single hash implementation, not a second one, and it is bound by the
 /// same tagging rule on any future algorithm change.
-pub fn bytes_sha8(bytes: &[u8]) -> String {
+/// THE pinned FNV-1a 64-bit hash (offset basis `0xcbf29ce484222325`, prime
+/// `0x00000100000001b3`) over the given bytes: the single algorithm behind
+/// every persisted hash in genesis — provenance footers ([`content_sha8`],
+/// [`bytes_sha8`]) and feedback `repro_hash` dedup keys. Pinned, unlike the
+/// previously used `std::hash::DefaultHasher`, whose output is unspecified
+/// across rustc releases; a golden test keeps the values locked.
+pub fn fnv1a64(bytes: &[u8]) -> u64 {
     const FNV_OFFSET_BASIS: u64 = 0xcbf2_9ce4_8422_2325;
     const FNV_PRIME: u64 = 0x0000_0100_0000_01b3;
     let mut hash = FNV_OFFSET_BASIS;
@@ -39,7 +45,13 @@ pub fn bytes_sha8(bytes: &[u8]) -> String {
         hash ^= u64::from(*byte);
         hash = hash.wrapping_mul(FNV_PRIME);
     }
-    format!("{hash:016x}")[..8].to_string()
+    hash
+}
+
+/// Compute the 8-hex-char content hash used in provenance footers: the
+/// first 8 hex digits of [`fnv1a64`].
+pub fn bytes_sha8(bytes: &[u8]) -> String {
+    format!("{:016x}", fnv1a64(bytes))[..8].to_string()
 }
 
 /// Build the opt-in provenance footer line for a managed block.

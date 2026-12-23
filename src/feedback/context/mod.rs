@@ -15,9 +15,9 @@
 //! - `git_branch: <branch>` — opt-in
 //! - `git_dirty: <bool>` — opt-in
 //! - `repo_state: <suite signals: .wai/ .beads/ openspec/ .dont/ .espectacular/>`
-//! - `repro_hash: <sha256>` — dedup key
+//! - `repro_hash: <fnv1a64>` — dedup key (pinned FNV-1a 64, stable across
+//!   rustc releases)
 
-use std::hash::{Hash, Hasher};
 use std::path::Path;
 
 /// The environment context bundle.
@@ -118,8 +118,12 @@ fn probe_git(cwd: &Path) -> GitProbe {
 
 /// Build a repro hash from tool + command + exit_code.
 ///
-/// The single repro-hash implementation for the feedback crate: scenario
-/// conversion delegates to it so one hashing scheme dedups failures.
+/// Hashed with the pinned FNV-1a 64 from
+/// [`crate::managed_block::provenance`] — the same single algorithm as the
+/// provenance footers — because the value is persisted in issue bodies and
+/// scenario ids and must stay stable across rustc releases. The byte layout
+/// is the historical `"{tool}:{version}:{command}:{exit_code:?}"` string;
+/// only the hash function was pinned (genesis-084).
 pub(crate) fn repro_hash(
     tool_name: &str,
     tool_version: &str,
@@ -133,14 +137,7 @@ pub(crate) fn repro_hash(
         command.as_deref().unwrap_or(""),
         exit_code
     );
-    compute_hash(&repro_input)
-}
-
-/// Compute a simple hash for dedup purposes.
-fn compute_hash(input: &str) -> u64 {
-    let mut hasher = std::collections::hash_map::DefaultHasher::new();
-    input.hash(&mut hasher);
-    hasher.finish()
+    crate::managed_block::fnv1a64(repro_input.as_bytes())
 }
 
 /// Serialize the context bundle to a markdown section.
@@ -155,7 +152,7 @@ pub fn format_context_bundle(bundle: &ContextBundle) -> String {
     if !bundle.repo_state.is_empty() {
         out.push_str(&format!("- repo_state: {}\n", bundle.repo_state.join(" ")));
     }
-    out.push_str(&format!("- repro_hash: `{:x}`\n", bundle.repro_hash));
+    out.push_str(&format!("- repro_hash: `{:016x}`\n", bundle.repro_hash));
     out
 }
 

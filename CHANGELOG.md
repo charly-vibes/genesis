@@ -42,6 +42,9 @@ their `genesis-vibes` pin to `"0.18"`; one change is breaking.
   outside the entry schema, is refused at parse time instead of being
   silently resolved against a guessed value; the manifest lint names the
   tool and the offending entry.
+- feedback: repro_hash is now the pinned FNV-1a 64 (was DefaultHasher,
+  unstable across rustc releases); rendered fixed-width — dedup keys for
+  existing open issues change once (genesis-084).
 
 ## [0.17.1] — 2026-12-12
 
