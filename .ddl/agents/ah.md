@@ -1,20 +1,14 @@
-## espectacular
+trigger: when writing or validating behavioral scenarios and change bindings
 
-Run `ah check` to verify spec-test correspondence before committing.
+This guide is a stub: the full guide lives in the tool. Run `ah agents-doc` to print it.
 
-- `ah check` — validate all deployed specs
-- `ah check --changes <name>` — validate with a change overlay
-- `ah init` — set up or refresh espectacular project files
-- `ah doctor` — diagnose setup issues
-- `ah explain <topic>` — playbook guidance for finding kinds and suggested actions
-- `ah doctor --enable <adapter>` — write adapter config into .espectacular/config.toml
-- `ah signals` — emit dont drift signals
-
----
-
+<!-- always -->
+- Run `ah check` to verify spec-test correspondence before committing.
+<!-- /always -->
 <!-- ddl-guide-provenance
 generator=ddl agents sync
 tool=ah
-source=captured
-sha=9e6286c28a2c1c55deaef8cf3137b54608f08651ff84a1fdca2fd51ea2457f90
+version=ah 0.13.0
+source=agents-doc
+sha=7f6546abbeffa0e4c759d1b1d7c1fcff3e34c3c551af79376c672a1bbb4aa0d1
 -->

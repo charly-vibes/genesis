@@ -1,20 +1,15 @@
-# DONT MANAGED BLOCK — DO NOT EDIT
+trigger: when making design or correctness assertions during development — run `dont conclude` before asserting
 
-This project uses `dont` for grounded-claim workflow.
+This guide is a stub: the full guide lives in the tool. Run `dont agents-doc` to print it.
 
-**When to use:** When making a design or correctness assertion during development, run `dont conclude "<assertion>"` before asserting it. For documented facts, use `dont ground "<fact>" --file <path> --lines <N>`.
-
-At session start run `dont prime --json`.
-
-Canonical agent instructions: `.dont/AGENTS.md`.
-
-Edits inside this managed block will be overwritten by `dont doctor --fix`.
-
----
-
+<!-- always -->
+- `dont prime --json` at session start; `dont conclude` before asserting design or correctness claims.
+- Ground every claim (`dont ground` / `dont flag <id> --evidence`) before relying on it.
+<!-- /always -->
 <!-- ddl-guide-provenance
 generator=ddl agents sync
 tool=dont
-source=captured
-sha=2b05de0e3404d0d2491ea798ef956abb831c4532aece4f6076d2dfc39b32bd39
+version=dont 0.4.2
+source=agents-doc
+sha=d4d58da4d90cdec041fa992d46be7ac0a71ef9903a9525e80471eca6ae016f28
 -->
