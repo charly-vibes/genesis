@@ -1,7 +1,11 @@
 [pretender]
 mode = "gate"
 languages = ["auto"]
-exclude = ["vendor/**", "node_modules/**", "**/*_generated.*"]
+# scripts/** stays out of the scan: the [[boundaries]] tables need import
+# capture, which fails closed on scripts/check-links.py + record-lag.py (no
+# Python adapter) and makes a full `pretender check` exit 1. Gate runs with
+# --staged masked this because the scripts are rarely staged.
+exclude = ["vendor/**", "node_modules/**", "**/*_generated.*", "scripts/**"]
 
 [thresholds]
 cyclomatic_max = 5
@@ -61,5 +65,5 @@ mode = "gate"
 # Architecture boundaries (crystal/fluid): features may not import each
 # other; anything may use core. Enforced by pretender gate mode.
 [[boundaries]]
-from = "src/features/*"
+from = "src/features/**"
 may_use = ["src/core/**"]
