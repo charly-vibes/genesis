@@ -1,46 +1,46 @@
 {
   "ok": true,
   "envelope_version": "0.1",
-  "cli_version": "0.1.0",
+  "cli_version": "0.5.0",
   "envelope_kind": "ok",
   "data": {
     "schema_version": "brief.v1",
-    "as_of": "2026-11-25",
-    "generated_at": "2026-11-25T18:24:52.143791203Z",
+    "as_of": "2026-12-29",
+    "generated_at": "2026-12-29T17:23:56.807294986Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-11-25T18:20:14Z",
+        "observed_at": "2026-12-29T17:23:56Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-11-25T18:22:17Z",
+        "observed_at": "2026-12-29T13:54:27Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "openspec",
         "status": "present",
-        "observed_at": "2026-11-25T17:19:50.917364342Z",
+        "observed_at": "2026-12-29T13:54:08Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "whisper",
         "status": "present",
-        "observed_at": "2026-11-25T17:58:48Z",
-        "staleness": "fresh",
+        "observed_at": "2026-11-27T19:22:03Z",
+        "staleness": "stale",
         "detail": null
       },
       {
         "name": "curation",
         "status": "present",
         "observed_at": "2026-11-18T21:12:09.144748612Z",
-        "staleness": "fresh",
+        "staleness": "stale",
         "detail": null
       }
     ],
@@ -52,74 +52,72 @@
     "focus": [],
     "in_flight": [
       {
-        "id": "genesis-jsu",
-        "title": "P0 fix-envelope-hint-channel: envelope error remediation channel vs evals hint reader",
-        "status": "open",
-        "priority": 0,
-        "blocked_by": [],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
         "id": "genesis-ntg",
         "title": "Epic: Agent Value Alignment — cross-cutting findings across all 7 tools",
         "status": "open",
         "priority": 0,
         "blocked_by": [],
-        "age_days": 116,
+        "age_days": 150,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-azy",
-        "title": "Research: Hegel property-based testing plan (antithesis-research)",
+        "id": "genesis-ntg.1",
+        "title": "va-l1: falsifiable value propositions across the 7 tool repos",
         "status": "open",
-        "priority": 1,
+        "priority": 0,
         "blocked_by": [],
-        "age_days": 9,
+        "age_days": 26,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-b9p",
-        "title": "docs: apply README front-door standard v0.4 (§5.1)",
+        "id": "genesis-ntg.2",
+        "title": "va-l2: behavioral charter (prohibitions, escalation, scope) for the suite",
         "status": "open",
-        "priority": 1,
+        "priority": 0,
         "blocked_by": [],
-        "age_days": 9,
+        "age_days": 26,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-mqt",
-        "title": "P1 add-fs-module: shared atomic-write primitives (12 sites, 7 tools)",
+        "id": "genesis-ntg.3",
+        "title": "va-l3: Goal Sandwich + prohibitions + escalation in runtime AGENTS.md",
         "status": "open",
-        "priority": 1,
+        "priority": 0,
         "blocked_by": [],
-        "age_days": 0,
+        "age_days": 26,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-otx",
-        "title": "Implement Hegel property tests",
+        "id": "genesis-ntg.4",
+        "title": "va-l4: behavioral eval suite per tool (outcome achievement, not output shape)",
         "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "genesis-azy"
-        ],
-        "age_days": 9,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "genesis-svt",
-        "title": "P1 add-fleet-adoption-plan: index the fleet-adoption tickets (12 repos)",
-        "status": "open",
-        "priority": 1,
+        "priority": 0,
         "blocked_by": [],
-        "age_days": 0,
+        "age_days": 26,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "genesis-ntg.5",
+        "title": "va-l4: alignment observability — drift detection + decay dashboard",
+        "status": "open",
+        "priority": 0,
+        "blocked_by": [],
+        "age_days": 26,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "genesis-ntg.6",
+        "title": "va-integration: shared vocabulary + traceability matrix + verbatim propagation",
+        "status": "open",
+        "priority": 0,
+        "blocked_by": [],
+        "age_days": 26,
         "reason": null,
         "confirmed_at": null
       },
@@ -129,27 +127,17 @@
         "status": "open",
         "priority": 2,
         "blocked_by": [],
-        "age_days": 55,
+        "age_days": 89,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-7mi",
-        "title": "P2 document-fleet-adoption-review: fleet adoption matrix and findings index",
+        "id": "genesis-8rr",
+        "title": "ConfigFile read/write never join repo_root — cwd leak (P3a)",
         "status": "open",
         "priority": 2,
         "blocked_by": [],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "genesis-9h9",
-        "title": "pre-push hook broken: lefthook.yml passes --advisory-until but installed pretender CLI rejects it",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 40,
+        "age_days": 26,
         "reason": null,
         "confirmed_at": null
       },
@@ -158,26 +146,14 @@
         "title": "add-artifact-provenance: CI eval-gate recipe — scenario replay as merge check for AIX-artifact changes",
         "status": "open",
         "priority": 2,
-        "blocked_by": [
-          "genesis-ihq"
-        ],
-        "age_days": 55,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "genesis-c9x",
-        "title": "feedback: ErrorRecord has no error-message field — auto-reported GH issues have an empty '## Error' body",
-        "status": "open",
-        "priority": 2,
         "blocked_by": [],
-        "age_days": 42,
+        "age_days": 89,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-cn6",
-        "title": "P2 add-version-source-abstraction: crates.io / GitHub release / npm publishers",
+        "id": "genesis-aboz",
+        "title": "ddl agents sync re-render drops SESSION-PROTOCOL span from AGENTS.md",
         "status": "open",
         "priority": 2,
         "blocked_by": [],
@@ -186,112 +162,95 @@
         "confirmed_at": null
       },
       {
-        "id": "genesis-dvf",
-        "title": "testaruda: wire feedback subcommand via genesis::feedback",
+        "id": "genesis-b5r",
+        "title": "P2 ledger-shrink: dulce-de-leche — burn down 279 grandfathered pretender findings",
         "status": "open",
         "priority": 2,
         "blocked_by": [],
-        "age_days": 69,
+        "age_days": 32,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-dyn",
-        "title": "P2 populate-tool-registry: declared vs installed, command detector, fleet manifest",
+        "id": "genesis-b5r.1",
+        "title": "dulce-de-leche ledger-shrink: function_lines_max (91 finding(s))",
         "status": "open",
         "priority": 2,
         "blocked_by": [],
-        "age_days": 0,
+        "age_days": 26,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "genesis-b5r.10",
+        "title": "dulce-de-leche ledger-shrink: nesting_max (7 finding(s))",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 26,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "genesis-b5r.11",
+        "title": "dulce-de-leche ledger-shrink: min_assertions+lazy_cluster+bool_cluster tail (3 finding(s))",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 26,
         "reason": null,
         "confirmed_at": null
       }
     ],
-    "blocked": [
-      {
-        "id": "genesis-otx",
-        "title": "Implement Hegel property tests",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "genesis-azy"
-        ],
-        "age_days": 9,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "genesis-a3k",
-        "title": "add-artifact-provenance: CI eval-gate recipe — scenario replay as merge check for AIX-artifact changes",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [
-          "genesis-ihq"
-        ],
-        "age_days": 55,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "genesis-fkt",
-        "title": "add-artifact-provenance: per-repo adoption — managed-block footers + drift lint (wai, dont, pretender, testaruda)",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [
-          "genesis-ihq"
-        ],
-        "age_days": 55,
-        "reason": null,
-        "confirmed_at": null
-      }
-    ],
+    "blocked": [],
     "next": [
-      {
-        "id": "genesis-jsu",
-        "title": "P0 fix-envelope-hint-channel: envelope error remediation channel vs evals hint reader",
-        "status": "open",
-        "priority": 0,
-        "blocked_by": [],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
       {
         "id": "genesis-ntg",
         "title": "Epic: Agent Value Alignment — cross-cutting findings across all 7 tools",
         "status": "open",
         "priority": 0,
         "blocked_by": [],
-        "age_days": 116,
+        "age_days": 150,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-azy",
-        "title": "Research: Hegel property-based testing plan (antithesis-research)",
+        "id": "genesis-ntg.1",
+        "title": "va-l1: falsifiable value propositions across the 7 tool repos",
         "status": "open",
-        "priority": 1,
+        "priority": 0,
         "blocked_by": [],
-        "age_days": 9,
+        "age_days": 26,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-b9p",
-        "title": "docs: apply README front-door standard v0.4 (§5.1)",
+        "id": "genesis-ntg.2",
+        "title": "va-l2: behavioral charter (prohibitions, escalation, scope) for the suite",
         "status": "open",
-        "priority": 1,
+        "priority": 0,
         "blocked_by": [],
-        "age_days": 9,
+        "age_days": 26,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-mqt",
-        "title": "P1 add-fs-module: shared atomic-write primitives (12 sites, 7 tools)",
+        "id": "genesis-ntg.3",
+        "title": "va-l3: Goal Sandwich + prohibitions + escalation in runtime AGENTS.md",
         "status": "open",
-        "priority": 1,
+        "priority": 0,
         "blocked_by": [],
-        "age_days": 0,
+        "age_days": 26,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "genesis-ntg.4",
+        "title": "va-l4: behavioral eval suite per tool (outcome achievement, not output shape)",
+        "status": "open",
+        "priority": 0,
+        "blocked_by": [],
+        "age_days": 26,
         "reason": null,
         "confirmed_at": null
       }
@@ -300,33 +259,33 @@
     "needs_retriage": [],
     "recent": [
       {
-        "sha": "6fc95401ee92c7443f6625c86946834c4515286c",
-        "committed_at": "2026-11-25T18:22:17Z",
-        "subject": "chore(tools): adopt kaya, sad and podras fully - record, gates, publication",
+        "sha": "fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d",
+        "committed_at": "2026-12-29T13:54:27Z",
+        "subject": "beads: export add-aix-agent-stubs ticket closure",
         "outcome": null
       },
       {
-        "sha": "9988875e8fe6917ee640919dde29c94e995310c4",
-        "committed_at": "2026-11-25T18:12:39Z",
-        "subject": "chore(tools): init kaya research ledger and adopt the sad prose gate",
+        "sha": "774882dbef440bb605ee00865e70db6181f1a8f8",
+        "committed_at": "2026-12-29T13:54:08Z",
+        "subject": "aix: genesis::aix::stubs agent stub lifecycle (genesis-vibes 0.19.0)",
         "outcome": null
       },
       {
-        "sha": "0cd55585dfd831ad414187aa100077b3576dc7a2",
-        "committed_at": "2026-11-25T18:08:02Z",
-        "subject": "chore(dont): restore required subdirs and ignore runtime dirs",
+        "sha": "2335d9806acc27817dd1e3712664bea67e5008fa",
+        "committed_at": "2026-12-23T14:14:35Z",
+        "subject": "chore(record): nightly research snapshot",
         "outcome": null
       },
       {
-        "sha": "5ea6213d9479695e0e8a6f912ae658e39f26a582",
-        "committed_at": "2026-11-25T18:07:48Z",
-        "subject": "fix(beads): normalize metadata.files to real JSON arrays on 32 issues",
+        "sha": "2751af72ed53e935951c9fb4c5d369e24bdfcf89",
+        "committed_at": "2026-12-23T10:15:46Z",
+        "subject": "chore: session close handoff 2026-12-23",
         "outcome": null
       },
       {
-        "sha": "7933f4b49261a05bb46021d48ae6bf189923c17f",
-        "committed_at": "2026-11-25T17:20:13Z",
-        "subject": "docs(openspec): apply the Rule-of-5 findings to the 7 proposals",
+        "sha": "fdcf1ac613469c05b8e2ac8972e275ed584e9b70",
+        "committed_at": "2026-12-23T02:33:04Z",
+        "subject": "docs: wire digest spec page and module entries into the book; version pins to 0.18.0",
         "outcome": null
       }
     ],
@@ -336,26 +295,26 @@
       "signals": [
         {
           "kind": "orphan_commits",
-          "reason": "10 commits in the 14-day window link no tracker id or open work-item path: 04d06ef0374d88f8bf5396dc17533645af95069b (chore: dogfood podras — managed block, curation scaffold, committed brief); 0cd55585dfd831ad414187aa100077b3576dc7a2 (chore(dont): restore required subdirs and ignore runtime dirs); 4ef418e09dd743fb13033cb9fb81a9adee17cec3 (docs(openspec): propose 7 changes from the fleet adoption review); 5ea6213d9479695e0e8a6f912ae658e39f26a582 (fix(beads): normalize metadata.files to real JSON arrays on 32 issues); 6fc95401ee92c7443f6625c86946834c4515286c (chore(tools): adopt kaya, sad and podras fully - record, gates, publication); 756c4e3b324f873d9a167bef72f5f6a1271bca29 (docs: file README front-door and release tickets); 7933f4b49261a05bb46021d48ae6bf189923c17f (docs(openspec): apply the Rule-of-5 findings to the 7 proposals); 9988875e8fe6917ee640919dde29c94e995310c4 (chore(tools): init kaya research ledger and adopt the sad prose gate); a6a5150a622e165c1ccd14c2e72975ad2499caf0 (docs: apply issue-review fixes to README/release tickets); ac69ea1ac94caea8d87fba5ac8afb57116dd3056 (docs: apply issue-review fixes to README/release tickets)"
+          "reason": "15 commits in the 14-day window link no tracker id or open work-item path: 18172be141ab352342c182b71f71395090197c41 (openspec: tick implemented tasks; with_receipt doctest uses typed evidence); 2335d9806acc27817dd1e3712664bea67e5008fa (chore(record): nightly research snapshot); 2751af72ed53e935951c9fb4c5d369e24bdfcf89 (chore: session close handoff 2026-12-23); 48f3810638b20dc96dccb76988e21a76ff7baac1 (artifact-contract: DeclaredArtifact is a strict single-key tag); 5c9a3938aef0cf0666fd0bbbf21b4c1371a8fab2 (openspec: revise tagged-digest, strict-artifact, typed-evidence proposals); 691882279bb403628c4ddad917838b69cc097f57 (envelope: typed receipt evidence (file/commit/command)); 860c2397249239507675f2a2086dfb0ebbeb6c1f (feedback: repro_hash pinned to FNV-1a 64); d04cf0a787975d7c4e82b1a6fb9592757e48661e (contracts: change-scoped contract TOMLs for the three openspec changes); d3224ce241ec811e534248f292261db7f8abc6c1 (discovery: register/unregister refuse to overwrite an unparseable manifest); da46fc15d0e3f9bb2f6fa4a95fa7d91146c8a489 (openspec: propose tagged digest, strict artifact tags, typed receipt evidence); dbcfc76213e56aa72c5fb063acd3ddaab66da0f6 (digest: algorithm-tagged Digest value; footer hash named in managed-block and aix); e9eaa75be16b1664eb23c59d98a26b6ae21354dd (contracts+docs: change-scoped contract TOMLs; lenient/strict rule; 0.18.0 release notes); fae9667ce4bb9f1fbb33fc2fefd36df18125d9e7 (openspec: archive digest, strict-artifact and typed-evidence changes); fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d (beads: export add-aix-agent-stubs ticket closure); fdcf1ac613469c05b8e2ac8972e275ed584e9b70 (docs: wire digest spec page and module entries into the book; version pins to 0.18.0)"
         },
         {
           "kind": "spec_change_without_bead",
-          "reason": "openspec changes link no tracker id: `add-envelope-conformance-kit` changed 0 days ago, `add-fleet-adoption-plan` changed 0 days ago, `add-fs-module` changed 0 days ago, `add-standard-doctor-checks` changed 0 days ago, `add-version-source-abstraction` changed 0 days ago, `document-agent-instruction-boundaries` changed 8 days ago, `document-fleet-adoption-review` changed 0 days ago, `fix-envelope-hint-channel` changed 0 days ago, `populate-tool-registry` changed 0 days ago"
+          "reason": "openspec changes link no tracker id: `add-aix-agent-stubs` changed 0 days ago"
         }
       ],
       "owner": null,
-      "reason": "orphan_commits: 10 commits in the 14-day window link no tracker id or open work-item path: 04d06ef0374d88f8bf5396dc17533645af95069b (chore: dogfood podras — managed block, curation scaffold, committed brief); 0cd55585dfd831ad414187aa100077b3576dc7a2 (chore(dont): restore required subdirs and ignore runtime dirs); 4ef418e09dd743fb13033cb9fb81a9adee17cec3 (docs(openspec): propose 7 changes from the fleet adoption review); 5ea6213d9479695e0e8a6f912ae658e39f26a582 (fix(beads): normalize metadata.files to real JSON arrays on 32 issues); 6fc95401ee92c7443f6625c86946834c4515286c (chore(tools): adopt kaya, sad and podras fully - record, gates, publication); 756c4e3b324f873d9a167bef72f5f6a1271bca29 (docs: file README front-door and release tickets); 7933f4b49261a05bb46021d48ae6bf189923c17f (docs(openspec): apply the Rule-of-5 findings to the 7 proposals); 9988875e8fe6917ee640919dde29c94e995310c4 (chore(tools): init kaya research ledger and adopt the sad prose gate); a6a5150a622e165c1ccd14c2e72975ad2499caf0 (docs: apply issue-review fixes to README/release tickets); ac69ea1ac94caea8d87fba5ac8afb57116dd3056 (docs: apply issue-review fixes to README/release tickets); spec_change_without_bead: openspec changes link no tracker id: `add-envelope-conformance-kit` changed 0 days ago, `add-fleet-adoption-plan` changed 0 days ago, `add-fs-module` changed 0 days ago, `add-standard-doctor-checks` changed 0 days ago, `add-version-source-abstraction` changed 0 days ago, `document-agent-instruction-boundaries` changed 8 days ago, `document-fleet-adoption-review` changed 0 days ago, `fix-envelope-hint-channel` changed 0 days ago, `populate-tool-registry` changed 0 days ago"
+      "reason": "orphan_commits: 15 commits in the 14-day window link no tracker id or open work-item path: 18172be141ab352342c182b71f71395090197c41 (openspec: tick implemented tasks; with_receipt doctest uses typed evidence); 2335d9806acc27817dd1e3712664bea67e5008fa (chore(record): nightly research snapshot); 2751af72ed53e935951c9fb4c5d369e24bdfcf89 (chore: session close handoff 2026-12-23); 48f3810638b20dc96dccb76988e21a76ff7baac1 (artifact-contract: DeclaredArtifact is a strict single-key tag); 5c9a3938aef0cf0666fd0bbbf21b4c1371a8fab2 (openspec: revise tagged-digest, strict-artifact, typed-evidence proposals); 691882279bb403628c4ddad917838b69cc097f57 (envelope: typed receipt evidence (file/commit/command)); 860c2397249239507675f2a2086dfb0ebbeb6c1f (feedback: repro_hash pinned to FNV-1a 64); d04cf0a787975d7c4e82b1a6fb9592757e48661e (contracts: change-scoped contract TOMLs for the three openspec changes); d3224ce241ec811e534248f292261db7f8abc6c1 (discovery: register/unregister refuse to overwrite an unparseable manifest); da46fc15d0e3f9bb2f6fa4a95fa7d91146c8a489 (openspec: propose tagged digest, strict artifact tags, typed receipt evidence); dbcfc76213e56aa72c5fb063acd3ddaab66da0f6 (digest: algorithm-tagged Digest value; footer hash named in managed-block and aix); e9eaa75be16b1664eb23c59d98a26b6ae21354dd (contracts+docs: change-scoped contract TOMLs; lenient/strict rule; 0.18.0 release notes); fae9667ce4bb9f1fbb33fc2fefd36df18125d9e7 (openspec: archive digest, strict-artifact and typed-evidence changes); fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d (beads: export add-aix-agent-stubs ticket closure); fdcf1ac613469c05b8e2ac8972e275ed584e9b70 (docs: wire digest spec page and module entries into the book; version pins to 0.18.0); spec_change_without_bead: openspec changes link no tracker id: `add-aix-agent-stubs` changed 0 days ago"
     },
     "truncation": {
       "applied": true,
       "omitted_counts": {
-        "in_flight": 14,
-        "next": 16,
+        "in_flight": 32,
+        "next": 40,
         "recent": 195
       }
     },
-    "head_sha": "6fc95401ee92c7443f6625c86946834c4515286c",
-    "source_hash": "d368166f751e8e47d32a3321b5345f748c91537d4241671ddfd3bb3ca7fcc968",
+    "head_sha": "fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d",
+    "source_hash": "452e6b2af61f0054137359c5469097b07f5efc66ae099e1231af9e7f976963b2",
     "warnings": []
   },
   "warnings": [],

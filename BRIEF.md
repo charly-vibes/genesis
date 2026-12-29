@@ -10,37 +10,35 @@ none
 
 ## In flight
 
-- genesis-jsu — P0 fix-envelope-hint-channel: envelope error remediation channel vs evals hint reader (status: open; priority: 0; age: 0d)
-- genesis-ntg — Epic: Agent Value Alignment — cross-cutting findings across all 7 tools (status: open; priority: 0; age: 116d)
-- genesis-azy — Research: Hegel property-based testing plan (antithesis-research) (status: open; priority: 1; age: 9d)
-- genesis-b9p — docs: apply README front-door standard v0.4 (§5.1) (status: open; priority: 1; age: 9d)
-- genesis-mqt — P1 add-fs-module: shared atomic-write primitives (12 sites, 7 tools) (status: open; priority: 1; age: 0d)
-- genesis-otx — Implement Hegel property tests (status: open; priority: 1; age: 9d; blocked by: genesis-azy)
-- genesis-svt — P1 add-fleet-adoption-plan: index the fleet-adoption tickets (12 repos) (status: open; priority: 1; age: 0d)
-- genesis-3ps — CI eval-gate: wire receipt check + scenario replay into downstream CI (status: open; priority: 2; age: 55d)
-- genesis-7mi — P2 document-fleet-adoption-review: fleet adoption matrix and findings index (status: open; priority: 2; age: 0d)
-- genesis-9h9 — pre-push hook broken: lefthook.yml passes --advisory-until but installed pretender CLI rejects it (status: open; priority: 2; age: 40d)
-- genesis-a3k — add-artifact-provenance: CI eval-gate recipe — scenario replay as merge check for AIX-artifact changes (status: open; priority: 2; age: 55d; blocked by: genesis-ihq)
-- genesis-c9x — feedback: ErrorRecord has no error-message field — auto-reported GH issues have an empty '## Error' body (status: open; priority: 2; age: 42d)
-- genesis-cn6 — P2 add-version-source-abstraction: crates.io / GitHub release / npm publishers (status: open; priority: 2; age: 0d)
-- genesis-dvf — testaruda: wire feedback subcommand via genesis::feedback (status: open; priority: 2; age: 69d)
-- genesis-dyn — P2 populate-tool-registry: declared vs installed, command detector, fleet manifest (status: open; priority: 2; age: 0d)
-(14 more omitted)
+- genesis-ntg — Epic: Agent Value Alignment — cross-cutting findings across all 7 tools (status: open; priority: 0; age: 150d)
+- genesis-ntg.1 — va-l1: falsifiable value propositions across the 7 tool repos (status: open; priority: 0; age: 26d)
+- genesis-ntg.2 — va-l2: behavioral charter (prohibitions, escalation, scope) for the suite (status: open; priority: 0; age: 26d)
+- genesis-ntg.3 — va-l3: Goal Sandwich + prohibitions + escalation in runtime AGENTS.md (status: open; priority: 0; age: 26d)
+- genesis-ntg.4 — va-l4: behavioral eval suite per tool (outcome achievement, not output shape) (status: open; priority: 0; age: 26d)
+- genesis-ntg.5 — va-l4: alignment observability — drift detection + decay dashboard (status: open; priority: 0; age: 26d)
+- genesis-ntg.6 — va-integration: shared vocabulary + traceability matrix + verbatim propagation (status: open; priority: 0; age: 26d)
+- genesis-3ps — CI eval-gate: wire receipt check + scenario replay into downstream CI (status: open; priority: 2; age: 89d)
+- genesis-8rr — ConfigFile read/write never join repo_root — cwd leak (P3a) (status: open; priority: 2; age: 26d)
+- genesis-a3k — add-artifact-provenance: CI eval-gate recipe — scenario replay as merge check for AIX-artifact changes (status: open; priority: 2; age: 89d)
+- genesis-aboz — ddl agents sync re-render drops SESSION-PROTOCOL span from AGENTS.md (status: open; priority: 2; age: 0d)
+- genesis-b5r — P2 ledger-shrink: dulce-de-leche — burn down 279 grandfathered pretender findings (status: open; priority: 2; age: 32d)
+- genesis-b5r.1 — dulce-de-leche ledger-shrink: function_lines_max (91 finding(s)) (status: open; priority: 2; age: 26d)
+- genesis-b5r.10 — dulce-de-leche ledger-shrink: nesting_max (7 finding(s)) (status: open; priority: 2; age: 26d)
+- genesis-b5r.11 — dulce-de-leche ledger-shrink: min_assertions+lazy_cluster+bool_cluster tail (3 finding(s)) (status: open; priority: 2; age: 26d)
+(32 more omitted)
 
 ## Blocked / waiting
 
-- genesis-otx — Implement Hegel property tests (status: open; priority: 1; age: 9d; blocked by: genesis-azy)
-- genesis-a3k — add-artifact-provenance: CI eval-gate recipe — scenario replay as merge check for AIX-artifact changes (status: open; priority: 2; age: 55d; blocked by: genesis-ihq)
-- genesis-fkt — add-artifact-provenance: per-repo adoption — managed-block footers + drift lint (wai, dont, pretender, testaruda) (status: open; priority: 2; age: 55d; blocked by: genesis-ihq)
+none
 
 ## Next / ready
 
-- genesis-jsu — P0 fix-envelope-hint-channel: envelope error remediation channel vs evals hint reader (status: open; priority: 0; age: 0d)
-- genesis-ntg — Epic: Agent Value Alignment — cross-cutting findings across all 7 tools (status: open; priority: 0; age: 116d)
-- genesis-azy — Research: Hegel property-based testing plan (antithesis-research) (status: open; priority: 1; age: 9d)
-- genesis-b9p — docs: apply README front-door standard v0.4 (§5.1) (status: open; priority: 1; age: 9d)
-- genesis-mqt — P1 add-fs-module: shared atomic-write primitives (12 sites, 7 tools) (status: open; priority: 1; age: 0d)
-(16 more omitted)
+- genesis-ntg — Epic: Agent Value Alignment — cross-cutting findings across all 7 tools (status: open; priority: 0; age: 150d)
+- genesis-ntg.1 — va-l1: falsifiable value propositions across the 7 tool repos (status: open; priority: 0; age: 26d)
+- genesis-ntg.2 — va-l2: behavioral charter (prohibitions, escalation, scope) for the suite (status: open; priority: 0; age: 26d)
+- genesis-ntg.3 — va-l3: Goal Sandwich + prohibitions + escalation in runtime AGENTS.md (status: open; priority: 0; age: 26d)
+- genesis-ntg.4 — va-l4: behavioral eval suite per tool (outcome achievement, not output shape) (status: open; priority: 0; age: 26d)
+(40 more omitted)
 
 ## Parked
 
@@ -52,29 +50,29 @@ none
 
 ## Recent
 
-- 6fc95401ee92c7443f6625c86946834c4515286c chore(tools): adopt kaya, sad and podras fully - record, gates, publication (2026-11-25T18:22:17Z)
-- 9988875e8fe6917ee640919dde29c94e995310c4 chore(tools): init kaya research ledger and adopt the sad prose gate (2026-11-25T18:12:39Z)
-- 0cd55585dfd831ad414187aa100077b3576dc7a2 chore(dont): restore required subdirs and ignore runtime dirs (2026-11-25T18:08:02Z)
-- 5ea6213d9479695e0e8a6f912ae658e39f26a582 fix(beads): normalize metadata.files to real JSON arrays on 32 issues (2026-11-25T18:07:48Z)
-- 7933f4b49261a05bb46021d48ae6bf189923c17f docs(openspec): apply the Rule-of-5 findings to the 7 proposals (2026-11-25T17:20:13Z)
+- fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d beads: export add-aix-agent-stubs ticket closure (2026-12-29T13:54:27Z)
+- 774882dbef440bb605ee00865e70db6181f1a8f8 aix: genesis::aix::stubs agent stub lifecycle (genesis-vibes 0.19.0) (2026-12-29T13:54:08Z)
+- 2335d9806acc27817dd1e3712664bea67e5008fa chore(record): nightly research snapshot (2026-12-23T14:14:35Z)
+- 2751af72ed53e935951c9fb4c5d369e24bdfcf89 chore: session close handoff 2026-12-23 (2026-12-23T10:15:46Z)
+- fdcf1ac613469c05b8e2ac8972e275ed584e9b70 docs: wire digest spec page and module entries into the book; version pins to 0.18.0 (2026-12-23T02:33:04Z)
 (195 more omitted)
 
 ## Health + confidence
 
-Health: **amber** — basis: signals — owner: none — reason: orphan_commits: 10 commits in the 14-day window link no tracker id or open work-item path: 04d06ef0374d88f8bf5396dc17533645af95069b (chore: dogfood podras — managed block, curation scaffold, committed brief); 0cd55585dfd831ad414187aa100077b3576dc7a2 (chore(dont): restore required subdirs and ignore runtime dirs); 4ef418e09dd743fb13033cb9fb81a9adee17cec3 (docs(openspec): propose 7 changes from the fleet adoption review); 5ea6213d9479695e0e8a6f912ae658e39f26a582 (fix(beads): normalize metadata.files to real JSON arrays on 32 issues); 6fc95401ee92c7443f6625c86946834c4515286c (chore(tools): adopt kaya, sad and podras fully - record, gates, publication); 756c4e3b324f873d9a167bef72f5f6a1271bca29 (docs: file README front-door and release tickets); 7933f4b49261a05bb46021d48ae6bf189923c17f (docs(openspec): apply the Rule-of-5 findings to the 7 proposals); 9988875e8fe6917ee640919dde29c94e995310c4 (chore(tools): init kaya research ledger and adopt the sad prose gate); a6a5150a622e165c1ccd14c2e72975ad2499caf0 (docs: apply issue-review fixes to README/release tickets); ac69ea1ac94caea8d87fba5ac8afb57116dd3056 (docs: apply issue-review fixes to README/release tickets); spec_change_without_bead: openspec changes link no tracker id: `add-envelope-conformance-kit` changed 0 days ago, `add-fleet-adoption-plan` changed 0 days ago, `add-fs-module` changed 0 days ago, `add-standard-doctor-checks` changed 0 days ago, `add-version-source-abstraction` changed 0 days ago, `document-agent-instruction-boundaries` changed 8 days ago, `document-fleet-adoption-review` changed 0 days ago, `fix-envelope-hint-channel` changed 0 days ago, `populate-tool-registry` changed 0 days ago
-- signal: orphan commits — 10 commits in the 14-day window link no tracker id or open work-item path: 04d06ef0374d88f8bf5396dc17533645af95069b (chore: dogfood podras — managed block, curation scaffold, committed brief); 0cd55585dfd831ad414187aa100077b3576dc7a2 (chore(dont): restore required subdirs and ignore runtime dirs); 4ef418e09dd743fb13033cb9fb81a9adee17cec3 (docs(openspec): propose 7 changes from the fleet adoption review); 5ea6213d9479695e0e8a6f912ae658e39f26a582 (fix(beads): normalize metadata.files to real JSON arrays on 32 issues); 6fc95401ee92c7443f6625c86946834c4515286c (chore(tools): adopt kaya, sad and podras fully - record, gates, publication); 756c4e3b324f873d9a167bef72f5f6a1271bca29 (docs: file README front-door and release tickets); 7933f4b49261a05bb46021d48ae6bf189923c17f (docs(openspec): apply the Rule-of-5 findings to the 7 proposals); 9988875e8fe6917ee640919dde29c94e995310c4 (chore(tools): init kaya research ledger and adopt the sad prose gate); a6a5150a622e165c1ccd14c2e72975ad2499caf0 (docs: apply issue-review fixes to README/release tickets); ac69ea1ac94caea8d87fba5ac8afb57116dd3056 (docs: apply issue-review fixes to README/release tickets)
-- signal: spec change without bead — openspec changes link no tracker id: `add-envelope-conformance-kit` changed 0 days ago, `add-fleet-adoption-plan` changed 0 days ago, `add-fs-module` changed 0 days ago, `add-standard-doctor-checks` changed 0 days ago, `add-version-source-abstraction` changed 0 days ago, `document-agent-instruction-boundaries` changed 8 days ago, `document-fleet-adoption-review` changed 0 days ago, `fix-envelope-hint-channel` changed 0 days ago, `populate-tool-registry` changed 0 days ago
+Health: **amber** — basis: signals — owner: none — reason: orphan_commits: 15 commits in the 14-day window link no tracker id or open work-item path: 18172be141ab352342c182b71f71395090197c41 (openspec: tick implemented tasks; with_receipt doctest uses typed evidence); 2335d9806acc27817dd1e3712664bea67e5008fa (chore(record): nightly research snapshot); 2751af72ed53e935951c9fb4c5d369e24bdfcf89 (chore: session close handoff 2026-12-23); 48f3810638b20dc96dccb76988e21a76ff7baac1 (artifact-contract: DeclaredArtifact is a strict single-key tag); 5c9a3938aef0cf0666fd0bbbf21b4c1371a8fab2 (openspec: revise tagged-digest, strict-artifact, typed-evidence proposals); 691882279bb403628c4ddad917838b69cc097f57 (envelope: typed receipt evidence (file/commit/command)); 860c2397249239507675f2a2086dfb0ebbeb6c1f (feedback: repro_hash pinned to FNV-1a 64); d04cf0a787975d7c4e82b1a6fb9592757e48661e (contracts: change-scoped contract TOMLs for the three openspec changes); d3224ce241ec811e534248f292261db7f8abc6c1 (discovery: register/unregister refuse to overwrite an unparseable manifest); da46fc15d0e3f9bb2f6fa4a95fa7d91146c8a489 (openspec: propose tagged digest, strict artifact tags, typed receipt evidence); dbcfc76213e56aa72c5fb063acd3ddaab66da0f6 (digest: algorithm-tagged Digest value; footer hash named in managed-block and aix); e9eaa75be16b1664eb23c59d98a26b6ae21354dd (contracts+docs: change-scoped contract TOMLs; lenient/strict rule; 0.18.0 release notes); fae9667ce4bb9f1fbb33fc2fefd36df18125d9e7 (openspec: archive digest, strict-artifact and typed-evidence changes); fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d (beads: export add-aix-agent-stubs ticket closure); fdcf1ac613469c05b8e2ac8972e275ed584e9b70 (docs: wire digest spec page and module entries into the book; version pins to 0.18.0); spec_change_without_bead: openspec changes link no tracker id: `add-aix-agent-stubs` changed 0 days ago
+- signal: orphan commits — 15 commits in the 14-day window link no tracker id or open work-item path: 18172be141ab352342c182b71f71395090197c41 (openspec: tick implemented tasks; with_receipt doctest uses typed evidence); 2335d9806acc27817dd1e3712664bea67e5008fa (chore(record): nightly research snapshot); 2751af72ed53e935951c9fb4c5d369e24bdfcf89 (chore: session close handoff 2026-12-23); 48f3810638b20dc96dccb76988e21a76ff7baac1 (artifact-contract: DeclaredArtifact is a strict single-key tag); 5c9a3938aef0cf0666fd0bbbf21b4c1371a8fab2 (openspec: revise tagged-digest, strict-artifact, typed-evidence proposals); 691882279bb403628c4ddad917838b69cc097f57 (envelope: typed receipt evidence (file/commit/command)); 860c2397249239507675f2a2086dfb0ebbeb6c1f (feedback: repro_hash pinned to FNV-1a 64); d04cf0a787975d7c4e82b1a6fb9592757e48661e (contracts: change-scoped contract TOMLs for the three openspec changes); d3224ce241ec811e534248f292261db7f8abc6c1 (discovery: register/unregister refuse to overwrite an unparseable manifest); da46fc15d0e3f9bb2f6fa4a95fa7d91146c8a489 (openspec: propose tagged digest, strict artifact tags, typed receipt evidence); dbcfc76213e56aa72c5fb063acd3ddaab66da0f6 (digest: algorithm-tagged Digest value; footer hash named in managed-block and aix); e9eaa75be16b1664eb23c59d98a26b6ae21354dd (contracts+docs: change-scoped contract TOMLs; lenient/strict rule; 0.18.0 release notes); fae9667ce4bb9f1fbb33fc2fefd36df18125d9e7 (openspec: archive digest, strict-artifact and typed-evidence changes); fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d (beads: export add-aix-agent-stubs ticket closure); fdcf1ac613469c05b8e2ac8972e275ed584e9b70 (docs: wire digest spec page and module entries into the book; version pins to 0.18.0)
+- signal: spec change without bead — openspec changes link no tracker id: `add-aix-agent-stubs` changed 0 days ago
 
 ## Sources & freshness
 
 | source | status | observed_at | staleness | detail |
 | --- | --- | --- | --- | --- |
-| beads | present | 2026-11-25T18:20:14Z | fresh | none |
-| git | present | 2026-11-25T18:22:17Z | fresh | none |
-| openspec | present | 2026-11-25T17:19:50Z | fresh | none |
-| whisper | present | 2026-11-25T17:58:48Z | fresh | none |
-| curation | present | 2026-11-18T21:12:09Z | fresh | none |
+| beads | present | 2026-12-29T17:23:56Z | fresh | none |
+| git | present | 2026-12-29T13:54:27Z | fresh | none |
+| openspec | present | 2026-12-29T13:54:08Z | fresh | none |
+| whisper | present | 2026-11-27T19:22:03Z | stale | none |
+| curation | present | 2026-11-18T21:12:09Z | stale | none |
 
 Curation: updated_at 2026-11-18T21:12:09Z; confirmed_at none.
 
-Freshness: generated_at 2026-11-25T18:24:52Z; per-source observed_at and staleness are listed above.
+Freshness: generated_at 2026-12-29T17:23:56Z; per-source observed_at and staleness are listed above.

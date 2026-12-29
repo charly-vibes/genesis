@@ -1,23 +1,37 @@
-[tools.bajan]
-description = "Spec-driven knowledge-graph pipeline CLI — ingest sources, extract claims, query the graph"
+[tools.testeruda]
+description = "Test-runner companion for testaruda suites"
 
-[tools.bajan.detector]
+[tools.testeruda.detector]
+type = "file"
+path = "testaruda.toml"
+
+[tools.sunshine]
+description = "Compiles claim anchor manifests into tagged, auditable documents (PDF/MD/org/HTML)"
+
+[tools.sunshine.detector]
 type = "command"
-path = "bajan"
+path = "sunshine"
 
-[tools.dont]
-description = "Epistemic discipline for autonomous LLM workflows — grounded-claim state machine"
+[tools.evallerina]
+description = "Eval battery for the dulce-de-leche tool family: do LLM agents actually use the suite's AIX output channels?"
 
-[tools.dont.detector]
+[tools.evallerina.detector]
+type = "command"
+path = "evallerina"
+
+[tools.podras]
+description = "Per-repository project status brief for humans and AI agents"
+
+[tools.podras.detector]
+type = "command"
+path = "podras"
+
+[tools.vampiro]
+description = "A program analysis tool for verifying compliance with laws and policies"
+
+[tools.vampiro.detector]
 type = "directory"
-path = ".dont"
-
-[tools.dulce-de-leche]
-description = "Orchestrator for the charly-vibes tool ecosystem — one command to install, configure, and update every tool"
-
-[tools.dulce-de-leche.detector]
-type = "directory"
-path = ".ddl"
+path = ".vampiro"
 
 [tools.espectacular]
 description = "Spec-test correspondence enforcer"
@@ -26,12 +40,54 @@ description = "Spec-test correspondence enforcer"
 type = "directory"
 path = ".espectacular"
 
-[tools.evallerina]
-description = "Eval battery for the dulce-de-leche tool family: do LLM agents actually use the suite's AIX output channels?"
+[tools.kaya]
+description = "A living record of exploration — compiles a project's artifacts into continuously generated, human-owned documentation"
 
-[tools.evallerina.detector]
+[tools.kaya.detector]
+type = "directory"
+path = ".kaya"
+
+[tools.dont]
+description = "Epistemic discipline for autonomous LLM workflows — grounded-claim state machine"
+
+[tools.dont.detector]
+type = "directory"
+path = ".dont"
+
+[tools.bajan]
+description = "Spec-driven knowledge-graph pipeline CLI — ingest sources, extract claims, query the graph"
+
+[tools.bajan.detector]
 type = "command"
-path = "evallerina"
+path = "bajan"
+
+[tools.pretender]
+description = "Multi-language structural code-quality checks"
+
+[tools.pretender.detector]
+type = "file"
+path = "pretender.toml"
+
+[tools.whisper]
+description = "Deterministic knowledge workspace management for AI agents — the mechanical half of the whisper skill as a CLI"
+
+[tools.whisper.detector]
+type = "directory"
+path = ".whisper"
+
+[tools.dulce-de-leche]
+description = "Orchestrator for the charly-vibes tool ecosystem — one command to install, configure, and update every tool"
+
+[tools.dulce-de-leche.detector]
+type = "directory"
+path = ".ddl"
+
+[tools.wild]
+description = "Scoped dependency-contract checker for Rust/Cargo updates"
+
+[tools.wild.detector]
+type = "command"
+path = "wild"
 
 [tools.funkalization]
 description = "Visual semantic design workspace — versioned design semantics with evidence tracking"
@@ -47,68 +103,12 @@ description = "Rust port of Perl's Graph::Easy — deterministic graph layout an
 type = "command"
 path = "gently"
 
-[tools.kaya]
-description = "A living record of exploration — compiles a project's artifacts into continuously generated, human-owned documentation"
-
-[tools.kaya.detector]
-type = "directory"
-path = ".kaya"
-
-[tools.podras]
-description = "Per-repository project status brief for humans and AI agents"
-
-[tools.podras.detector]
-type = "command"
-path = "podras"
-
-[tools.pretender]
-description = "Multi-language structural code-quality checks"
-
-[tools.pretender.detector]
-type = "file"
-path = "pretender.toml"
-
-[tools.sad]
-description = "In-code prose gate — deterministically flags comments and doc strings doing work the code should do"
-
-[tools.sad.detector]
-type = "command"
-path = "sad"
-
-[tools.specodelic]
-description = "Markdown specification format (Intent / Constraints / Model / Properties) and the spk CLI that lints, compiles, verifies, and refactors it"
-
-[tools.specodelic.detector]
-type = "command"
-path = "spk"
-
-[tools.sunshine]
-description = "Compiles claim anchor manifests into tagged, auditable documents (PDF/MD/org/HTML)"
-
-[tools.sunshine.detector]
-type = "command"
-path = "sunshine"
-
 [tools.testaruda]
 description = "Language-agnostic test selection engine"
 
 [tools.testaruda.detector]
 type = "file"
 path = "testaruda.toml"
-
-[tools.testeruda]
-description = "Test-runner companion for testaruda suites"
-
-[tools.testeruda.detector]
-type = "file"
-path = "testaruda.toml"
-
-[tools.vampiro]
-description = "A program analysis tool for verifying compliance with laws and policies"
-
-[tools.vampiro.detector]
-type = "directory"
-path = ".vampiro"
 
 [tools.wai]
 description = "Workflow manager for AI-assisted development"
@@ -117,16 +117,16 @@ description = "Workflow manager for AI-assisted development"
 type = "directory"
 path = ".wai"
 
-[tools.whisper]
-description = "Deterministic knowledge workspace management for AI agents — the mechanical half of the whisper skill as a CLI"
+[tools.specodelic]
+description = "Specodelic spec format linter + pipeline (spk)"
 
-[tools.whisper.detector]
-type = "directory"
-path = ".whisper"
+[tools.specodelic.detector]
+type = "file"
+path = "AGENTS.md"
 
-[tools.wild]
-description = "Scoped dependency-contract checker for Rust/Cargo updates"
+[tools.sad]
+description = "In-code prose gate — deterministically flags comments and doc strings doing work the code should do"
 
-[tools.wild.detector]
+[tools.sad.detector]
 type = "command"
-path = "wild"
+path = "sad"

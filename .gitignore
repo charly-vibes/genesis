@@ -88,3 +88,10 @@ docs/src/specs/
 
 # hegel property-test engine state (bd genesis-otx)
 .hegel/
+
+# tool data dirs (managed by `ddl init --gates`)
+
+# ddl: tracked beads export negates the global ignore (DDL-9kz.2)
+!.beads/
+.beads/embeddeddolt/
+.vampiro/

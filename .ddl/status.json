@@ -1,0 +1,2054 @@
+{
+  "ok": true,
+  "envelope_version": "0.1",
+  "schema_version": "repo-status.v1",
+  "generated_at": "2026-12-29T17:23:58.427934737+00:00",
+  "header": "Repo status record — produced by ddl (ddl status --refresh); the generated_at timestamp is the write stamp of this record, and this file (.ddl/status.json) is the single source of truth for repo status. Hand-written status documents are not authoritative.",
+  "data": {
+    "feeds": [
+      {
+        "name": "podras",
+        "observed_at": "2026-12-29T17:23:57.263612353+00:00",
+        "staleness": "fresh",
+        "payload": {
+          "cli_version": "0.5.0",
+          "data": {
+            "as_of": "2026-12-29",
+            "blocked": [],
+            "curation": {
+              "confirmed_at": null,
+              "updated_at": "2026-11-18T21:12:09.144748612Z"
+            },
+            "focus": [],
+            "generated_at": "2026-12-29T17:23:56.984678258Z",
+            "head_sha": "fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d",
+            "health": {
+              "basis": "signals",
+              "owner": null,
+              "reason": "orphan_commits: 15 commits in the 14-day window link no tracker id or open work-item path: 18172be141ab352342c182b71f71395090197c41 (openspec: tick implemented tasks; with_receipt doctest uses typed evidence); 2335d9806acc27817dd1e3712664bea67e5008fa (chore(record): nightly research snapshot); 2751af72ed53e935951c9fb4c5d369e24bdfcf89 (chore: session close handoff 2026-12-23); 48f3810638b20dc96dccb76988e21a76ff7baac1 (artifact-contract: DeclaredArtifact is a strict single-key tag); 5c9a3938aef0cf0666fd0bbbf21b4c1371a8fab2 (openspec: revise tagged-digest, strict-artifact, typed-evidence proposals); 691882279bb403628c4ddad917838b69cc097f57 (envelope: typed receipt evidence (file/commit/command)); 860c2397249239507675f2a2086dfb0ebbeb6c1f (feedback: repro_hash pinned to FNV-1a 64); d04cf0a787975d7c4e82b1a6fb9592757e48661e (contracts: change-scoped contract TOMLs for the three openspec changes); d3224ce241ec811e534248f292261db7f8abc6c1 (discovery: register/unregister refuse to overwrite an unparseable manifest); da46fc15d0e3f9bb2f6fa4a95fa7d91146c8a489 (openspec: propose tagged digest, strict artifact tags, typed receipt evidence); dbcfc76213e56aa72c5fb063acd3ddaab66da0f6 (digest: algorithm-tagged Digest value; footer hash named in managed-block and aix); e9eaa75be16b1664eb23c59d98a26b6ae21354dd (contracts+docs: change-scoped contract TOMLs; lenient/strict rule; 0.18.0 release notes); fae9667ce4bb9f1fbb33fc2fefd36df18125d9e7 (openspec: archive digest, strict-artifact and typed-evidence changes); fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d (beads: export add-aix-agent-stubs ticket closure); fdcf1ac613469c05b8e2ac8972e275ed584e9b70 (docs: wire digest spec page and module entries into the book; version pins to 0.18.0); spec_change_without_bead: openspec changes link no tracker id: `add-aix-agent-stubs` changed 0 days ago",
+              "signals": [
+                {
+                  "kind": "orphan_commits",
+                  "reason": "15 commits in the 14-day window link no tracker id or open work-item path: 18172be141ab352342c182b71f71395090197c41 (openspec: tick implemented tasks; with_receipt doctest uses typed evidence); 2335d9806acc27817dd1e3712664bea67e5008fa (chore(record): nightly research snapshot); 2751af72ed53e935951c9fb4c5d369e24bdfcf89 (chore: session close handoff 2026-12-23); 48f3810638b20dc96dccb76988e21a76ff7baac1 (artifact-contract: DeclaredArtifact is a strict single-key tag); 5c9a3938aef0cf0666fd0bbbf21b4c1371a8fab2 (openspec: revise tagged-digest, strict-artifact, typed-evidence proposals); 691882279bb403628c4ddad917838b69cc097f57 (envelope: typed receipt evidence (file/commit/command)); 860c2397249239507675f2a2086dfb0ebbeb6c1f (feedback: repro_hash pinned to FNV-1a 64); d04cf0a787975d7c4e82b1a6fb9592757e48661e (contracts: change-scoped contract TOMLs for the three openspec changes); d3224ce241ec811e534248f292261db7f8abc6c1 (discovery: register/unregister refuse to overwrite an unparseable manifest); da46fc15d0e3f9bb2f6fa4a95fa7d91146c8a489 (openspec: propose tagged digest, strict artifact tags, typed receipt evidence); dbcfc76213e56aa72c5fb063acd3ddaab66da0f6 (digest: algorithm-tagged Digest value; footer hash named in managed-block and aix); e9eaa75be16b1664eb23c59d98a26b6ae21354dd (contracts+docs: change-scoped contract TOMLs; lenient/strict rule; 0.18.0 release notes); fae9667ce4bb9f1fbb33fc2fefd36df18125d9e7 (openspec: archive digest, strict-artifact and typed-evidence changes); fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d (beads: export add-aix-agent-stubs ticket closure); fdcf1ac613469c05b8e2ac8972e275ed584e9b70 (docs: wire digest spec page and module entries into the book; version pins to 0.18.0)"
+                },
+                {
+                  "kind": "spec_change_without_bead",
+                  "reason": "openspec changes link no tracker id: `add-aix-agent-stubs` changed 0 days ago"
+                }
+              ],
+              "status": "amber"
+            },
+            "in_flight": [
+              {
+                "age_days": 150,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-ntg",
+                "priority": 0,
+                "reason": null,
+                "status": "open",
+                "title": "Epic: Agent Value Alignment — cross-cutting findings across all 7 tools"
+              },
+              {
+                "age_days": 26,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-ntg.1",
+                "priority": 0,
+                "reason": null,
+                "status": "open",
+                "title": "va-l1: falsifiable value propositions across the 7 tool repos"
+              },
+              {
+                "age_days": 26,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-ntg.2",
+                "priority": 0,
+                "reason": null,
+                "status": "open",
+                "title": "va-l2: behavioral charter (prohibitions, escalation, scope) for the suite"
+              },
+              {
+                "age_days": 26,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-ntg.3",
+                "priority": 0,
+                "reason": null,
+                "status": "open",
+                "title": "va-l3: Goal Sandwich + prohibitions + escalation in runtime AGENTS.md"
+              },
+              {
+                "age_days": 26,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-ntg.4",
+                "priority": 0,
+                "reason": null,
+                "status": "open",
+                "title": "va-l4: behavioral eval suite per tool (outcome achievement, not output shape)"
+              },
+              {
+                "age_days": 26,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-ntg.5",
+                "priority": 0,
+                "reason": null,
+                "status": "open",
+                "title": "va-l4: alignment observability — drift detection + decay dashboard"
+              },
+              {
+                "age_days": 26,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-ntg.6",
+                "priority": 0,
+                "reason": null,
+                "status": "open",
+                "title": "va-integration: shared vocabulary + traceability matrix + verbatim propagation"
+              },
+              {
+                "age_days": 89,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-3ps",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "CI eval-gate: wire receipt check + scenario replay into downstream CI"
+              },
+              {
+                "age_days": 26,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-8rr",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "ConfigFile read/write never join repo_root — cwd leak (P3a)"
+              },
+              {
+                "age_days": 89,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-a3k",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "add-artifact-provenance: CI eval-gate recipe — scenario replay as merge check for AIX-artifact changes"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-aboz",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "ddl agents sync re-render drops SESSION-PROTOCOL span from AGENTS.md"
+              },
+              {
+                "age_days": 32,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-b5r",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "P2 ledger-shrink: dulce-de-leche — burn down 279 grandfathered pretender findings"
+              },
+              {
+                "age_days": 26,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-b5r.1",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "dulce-de-leche ledger-shrink: function_lines_max (91 finding(s))"
+              },
+              {
+                "age_days": 26,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-b5r.10",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "dulce-de-leche ledger-shrink: nesting_max (7 finding(s))"
+              },
+              {
+                "age_days": 26,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-b5r.11",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "dulce-de-leche ledger-shrink: min_assertions+lazy_cluster+bool_cluster tail (3 finding(s))"
+              }
+            ],
+            "needs_retriage": [],
+            "next": [
+              {
+                "age_days": 150,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-ntg",
+                "priority": 0,
+                "reason": null,
+                "status": "open",
+                "title": "Epic: Agent Value Alignment — cross-cutting findings across all 7 tools"
+              },
+              {
+                "age_days": 26,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-ntg.1",
+                "priority": 0,
+                "reason": null,
+                "status": "open",
+                "title": "va-l1: falsifiable value propositions across the 7 tool repos"
+              },
+              {
+                "age_days": 26,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-ntg.2",
+                "priority": 0,
+                "reason": null,
+                "status": "open",
+                "title": "va-l2: behavioral charter (prohibitions, escalation, scope) for the suite"
+              },
+              {
+                "age_days": 26,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-ntg.3",
+                "priority": 0,
+                "reason": null,
+                "status": "open",
+                "title": "va-l3: Goal Sandwich + prohibitions + escalation in runtime AGENTS.md"
+              },
+              {
+                "age_days": 26,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "genesis-ntg.4",
+                "priority": 0,
+                "reason": null,
+                "status": "open",
+                "title": "va-l4: behavioral eval suite per tool (outcome achievement, not output shape)"
+              }
+            ],
+            "parked": [],
+            "purpose_lite": null,
+            "recent": [
+              {
+                "committed_at": "2026-12-29T13:54:27Z",
+                "outcome": null,
+                "sha": "fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d",
+                "subject": "beads: export add-aix-agent-stubs ticket closure"
+              },
+              {
+                "committed_at": "2026-12-29T13:54:08Z",
+                "outcome": null,
+                "sha": "774882dbef440bb605ee00865e70db6181f1a8f8",
+                "subject": "aix: genesis::aix::stubs agent stub lifecycle (genesis-vibes 0.19.0)"
+              },
+              {
+                "committed_at": "2026-12-23T14:14:35Z",
+                "outcome": null,
+                "sha": "2335d9806acc27817dd1e3712664bea67e5008fa",
+                "subject": "chore(record): nightly research snapshot"
+              },
+              {
+                "committed_at": "2026-12-23T10:15:46Z",
+                "outcome": null,
+                "sha": "2751af72ed53e935951c9fb4c5d369e24bdfcf89",
+                "subject": "chore: session close handoff 2026-12-23"
+              },
+              {
+                "committed_at": "2026-12-23T02:33:04Z",
+                "outcome": null,
+                "sha": "fdcf1ac613469c05b8e2ac8972e275ed584e9b70",
+                "subject": "docs: wire digest spec page and module entries into the book; version pins to 0.18.0"
+              }
+            ],
+            "schema_version": "brief.v1",
+            "source_hash": "452e6b2af61f0054137359c5469097b07f5efc66ae099e1231af9e7f976963b2",
+            "sources": [
+              {
+                "detail": null,
+                "name": "beads",
+                "observed_at": "2026-12-29T17:23:56Z",
+                "staleness": "fresh",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "git",
+                "observed_at": "2026-12-29T13:54:27Z",
+                "staleness": "fresh",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "openspec",
+                "observed_at": "2026-12-29T13:54:08Z",
+                "staleness": "fresh",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "whisper",
+                "observed_at": "2026-11-27T19:22:03Z",
+                "staleness": "stale",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "curation",
+                "observed_at": "2026-11-18T21:12:09.144748612Z",
+                "staleness": "stale",
+                "status": "present"
+              }
+            ],
+            "truncation": {
+              "applied": true,
+              "omitted_counts": {
+                "in_flight": 32,
+                "next": 40,
+                "recent": 195
+              }
+            },
+            "warnings": []
+          },
+          "envelope_kind": "ok",
+          "envelope_version": "0.1",
+          "hints": [],
+          "meta": {
+            "duration_ms": 0,
+            "request_id": null,
+            "tx": null
+          },
+          "ok": true,
+          "warnings": []
+        }
+      },
+      {
+        "name": "bd",
+        "observed_at": "2026-12-29T17:23:58.069358107+00:00",
+        "staleness": "fresh",
+        "payload": [
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:59Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:59Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ntg",
+                "issue_id": "genesis-ntg.6",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Integration finding of the Agent Value Alignment audit (genesis-ntg): no shared vocabulary — AGENTS.md, openspec, and codebases use different terms for the same concepts; no traceability matrix; no verbatim propagation.\n\n**Change:** define the shared vocabulary (charter/spec/managed-block/drift/behavioral-check), publish a traceability matrix (docs/src/explanation/) mapping each concept to its owner artifact per repo, and make propagation mechanical (managed-block regeneration like genesis-12p's harness).\n\n**Gate:** matrix published in docs and building via mdbook; vocabulary terms resolve 1:1 across the 7 repos' AGENTS.md and specs; a drift lint fails on verbatim-propagation breaks.\n\n**Lane:** afk; objective gate = mdbook build + lint.\n",
+            "estimated_minutes": 90,
+            "id": "genesis-ntg.6",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "complexity:xl"
+            ],
+            "metadata": {
+              "files": [
+                "docs/src/explanation/",
+                "src/managed_block/",
+                "src/suite_linter/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ntg",
+            "priority": 0,
+            "status": "open",
+            "title": "va-integration: shared vocabulary + traceability matrix + verbatim propagation",
+            "updated_at": "2026-12-03T18:13:59Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:58Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:58Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ntg",
+                "issue_id": "genesis-ntg.5",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Layer L4 finding of the Agent Value Alignment audit (genesis-ntg): no alignment observability — no drift detection, decay dashboard, or behavioral regression testing.\n\n**Change:** extend genesis::doctor/evals with an alignment checkpoint: behavioral checks versioned with the charter (see va-l2), drift lint compares AGENTS.md/charter claims against actual behavior probes, and a generated dashboard (mdbook artifact) tracks per-tool alignment state over time.\n\n**Gate:** doctor reports alignment state per tool; dashboard regenerates in CI; a seeded behavioral regression flips a check red.\n\n**Lane:** afk; objective gate = doctor + CI regeneration.\n",
+            "estimated_minutes": 120,
+            "id": "genesis-ntg.5",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:l",
+              "complexity:xl"
+            ],
+            "metadata": {
+              "files": [
+                "src/doctor/",
+                "src/evals/",
+                "docs/src/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ntg",
+            "priority": 0,
+            "status": "open",
+            "title": "va-l4: alignment observability — drift detection + decay dashboard",
+            "updated_at": "2026-12-03T18:13:58Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:57Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:57Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ntg",
+                "issue_id": "genesis-ntg.3",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Layer L3 finding of the Agent Value Alignment audit (genesis-ntg): runtime AGENTS.md files have workflow instructions but no Goal Sandwich, no prohibitions, no escalation triggers.\n\n**Change:** per tool repo, extend AGENTS.md with the Goal Sandwich shape + explicit prohibitions + escalation triggers. dont/wai AGENTS.md (autonomous-work policy with stop conditions) is the in-fleet donor shape.\n\n**Gate:** each repo's AGENTS.md carries all three sections; content survives a fresh-agent read test (agent can state what it must NOT do and when to stop without asking).\n\n**Lane:** design + owner sign-off (HITL).\n",
+            "estimated_minutes": 120,
+            "id": "genesis-ntg.3",
+            "issue_type": "task",
+            "labels": [
+              "complexity:l",
+              "complexity:xl",
+              "design",
+              "hitl"
+            ],
+            "metadata": {
+              "files": [
+                "wai:AGENTS.md",
+                "dont:AGENTS.md",
+                "AGENTS.md",
+                "pretender:AGENTS.md",
+                "espectacular:AGENTS.md",
+                "testaruda:AGENTS.md",
+                "vampiro:AGENTS.md",
+                "dulce-de-leche:AGENTS.md"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ntg",
+            "priority": 0,
+            "status": "open",
+            "title": "va-l3: Goal Sandwich + prohibitions + escalation in runtime AGENTS.md",
+            "updated_at": "2026-12-03T18:13:57Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:57Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:58Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ntg",
+                "issue_id": "genesis-ntg.4",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Layer L4 finding of the Agent Value Alignment audit (genesis-ntg): no behavioral eval suite — no evals measure outcome achievement vs output correctness.\n\n**Change:** build behavioral batteries on genesis::evals (Scenario builder, src/evals/scenario.rs; with_model at :151) per tool repo: scenarios assert the tool achieved its stated outcome (receipt_records_terminal_outcome on mutating steps), not just output shape. Wire as a cargo test target per repo.\n\n**Gate:** each repo runs its behavioral battery in CI; scenarios fail when outcome is wrong even when output is well-formed (distractor cases from genesis evals).\n\n**Lane:** afk; objective gate = CI battery.\n",
+            "estimated_minutes": 120,
+            "id": "genesis-ntg.4",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:xl"
+            ],
+            "metadata": {
+              "files": [
+                "src/evals/",
+                "tests/",
+                "genesis-vibes:justfile"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ntg",
+            "priority": 0,
+            "status": "open",
+            "title": "va-l4: behavioral eval suite per tool (outcome achievement, not output shape)",
+            "updated_at": "2026-12-03T18:13:57Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:56Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:56Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ntg",
+                "issue_id": "genesis-ntg.1",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Layer L1 finding of the Agent Value Alignment audit (genesis-ntg): no tool repo has a falsifiable value proposition — every VP fails the \"can it be proven false?\" test.\n\n**Change:** per tool repo (wai, dont, espectacular, pretender, testaruda, vampiro, dulce-de-leche), rewrite the README purpose statement as a falsifiable claim: measurable outcome + unit + threshold + timeframe, plus the check that would falsify it (doctor check, CI metric, or documented manual probe).\n\n**Gate:** each repo's README states a VP with unit+number+threshold, and the falsification check is named and runnable (or documented as manual with a procedure).\n\n**Lane:** design + owner sign-off per repo (HITL) — VP wording is a maintainer decision.\n",
+            "estimated_minutes": 120,
+            "id": "genesis-ntg.1",
+            "issue_type": "task",
+            "labels": [
+              "complexity:l",
+              "complexity:xl",
+              "design",
+              "hitl"
+            ],
+            "metadata": {
+              "files": [
+                "wai:README.md",
+                "dont:README.md",
+                "pretender:README.md",
+                "espectacular:README.md",
+                "testaruda:README.md",
+                "vampiro:README.md",
+                "dulce-de-leche:README.md"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ntg",
+            "priority": 0,
+            "status": "open",
+            "title": "va-l1: falsifiable value propositions across the 7 tool repos",
+            "updated_at": "2026-12-03T18:13:56Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:56Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:56Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ntg",
+                "issue_id": "genesis-ntg.2",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Layer L2 finding of the Agent Value Alignment audit (genesis-ntg): agent governance is informal — openspec provides change governance but no behavioral BSD/Charter exists in any repo.\n\n**Change:** add a behavioral charter per repo (or one fleet charter inherited per repo): prohibitions, escalation triggers, scope guardrails — the behavioral complement to openspec's process governance. dulce-de-leche's adversarial-evaluation.md is the closest existing artifact and the donor.\n\n**Gate:** each repo carries the charter in a managed block or docs page; AGENTS.md references it; at least one prohibition and one escalation trigger per repo are concrete (not aspirational).\n\n**Lane:** design + owner sign-off (HITL).\n",
+            "estimated_minutes": 120,
+            "id": "genesis-ntg.2",
+            "issue_type": "task",
+            "labels": [
+              "complexity:l",
+              "complexity:xl",
+              "design",
+              "hitl"
+            ],
+            "metadata": {
+              "files": [
+                "AGENTS.md",
+                "openspec/",
+                "dulce-de-leche:docs/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ntg",
+            "priority": 0,
+            "status": "open",
+            "title": "va-l2: behavioral charter (prohibitions, escalation, scope) for the suite",
+            "updated_at": "2026-12-03T18:13:56Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-08-01T17:38:31Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "## Summary\n\nRan a 4-layer Agent Value Alignment audit across all 7 tool repos (wai, dont, espectacular, pretender, testaruda, vampiro, dulce-de-leche).\n\n> **Provenance note (2026-12-03):** the original per-tool remediation report was never filed as tickets and is not retained (session archive predates retention). Cross-cutting findings below + the downstream remainder recorded in whisper env.md 2026-09-17 (\"epic remainder lives downstream: 5-tool VP upgrades + bpuo wiring chores\") are the recoverable scope; it now lives in the child tickets.\n\n### Verdict by layer\n\n| Layer | Status |\n|-------|--------|\n| L1 — Falsifiable Value Proposition | 🟡 PARTIAL — all tools have purpose statements but none has a falsifiable VP |\n| L2 — Governance | 🟡 PARTIAL — openspec provides change governance but NO behavioral BSD/Charter exists |\n| L3 — Runtime Prompt (AGENTS.md) | 🟡 PARTIAL — workflow instructions ok, but no Goal Sandwich, no prohibitions, no escalation triggers |\n| L4 — Infrastructure | 🔴 NOT ALIGNED — no alignment checkpointing, no decay dashboard, no eval suite |\n| Integration | 🔴 NOT ALIGNED — no shared vocabulary, no traceability matrix, no verbatim propagation |\n\n### Top cross-cutting findings\n\n1. **No falsifiable value proposition** in any repo — every VP fails the \"can it be proven false?\" test\n2. **Agent governance is informal** — AGENTS.md has workflow but no behavioral guardrails (prohibitions, escalation, scope)\n3. **No behavioral eval suite** — no evals measuring outcome achievement vs output correctness\n4. **No alignment observability** — no drift detection, decay dashboard, or behavioral regression testing\n5. **No shared vocabulary** — different terms across AGENTS.md, openspec, and codebase for same concepts\n\n### Strongest outliers\n- **dulce-de-leche**: has adversarial-evaluation.md and closest-to-complete AGENTS.md\n- **vampiro**: vampiro-ears-spec.md with REQ-* IDs = closest to BSD\n- **pretender**: weakest — no VP articulated at all in README\n\n### Child tickets (filed 2026-12-03)\n\n- genesis-ntg.1 — va-l1: falsifiable VPs (7 repos, design/hitl)\n- genesis-ntg.2 — va-l2: behavioral charter (design/hitl)\n- genesis-ntg.3 — va-l3: Goal Sandwich + prohibitions + escalation in AGENTS.md (design/hitl)\n- genesis-ntg.4 — va-l4: behavioral eval suite per tool (afk)\n- genesis-ntg.5 — va-l4: alignment observability, drift + decay dashboard (afk)\n- genesis-ntg.6 — va-integration: shared vocabulary + traceability matrix (afk)\n\nEpic closes when all six close.",
+            "estimated_minutes": 120,
+            "id": "genesis-ntg",
+            "issue_type": "task",
+            "labels": [
+              "complexity:xl"
+            ],
+            "metadata": {
+              "files": "[\"wai:\", \"dont:\", \"pretender:\", \"espectacular:\", \"testaruda:\", \"vampiro:\", \"dulce-de-leche:\", \"AGENTS.md\", \"docs/src/\", \"src/evals/\", \"src/doctor/\"]"
+            },
+            "notes": "**Child tickets created 2026-07-31:**\n\n### Per-tool: Behavioral guardrails in AGENTS.md (P0)\n| Repo | Ticket |\n|------|--------|\n| wai | wai-wzgz |\n| dont | dont-flvw |\n| espectacular | espectacular-tw0 |\n| pretender | pretender-2as |\n| testaruda | testaruda-fwq |\n| vampiro | vampiro-oca |\n| dulce-de-leche | DDL-ur4 |\n\n### Per-tool: Falsifiable value proposition (P1)\n| Repo | Ticket |\n|------|--------|\n| wai | wai-0qx0 |\n| pretender | pretender-blf |\n\n**Cross-suite note:** The other 5 tools (dont, espectacular, testaruda, vampiro, dulce-de-leche) also need VP upgrades — their current purpose statements are unfalsifiable aspirations. Not ticketed individually but tracked here.\nCOMPLETED 2026-07-31: Behavioral guardrails added to all 7 repos. Each now has: Goal Sandwich, Prohibited section, 7 escalation triggers, Minimal Footprint clause, and Drift Detection self-check.\nUPDATE 2026-09-17: dont-bpuo resolved (CLOSED 2026-09-15) — decision ADR'd as repo-local, opt-in, adoption ladder (dont docs/enforcement.md); follow-up wiring filed as testaruda-zvbw, vampiro-bf6, dont-d8jf (open, owned by their repos). Falsifiable VP upgrades DONE: wai-0qx0 and pretender-blf both CLOSED. Remaining under this epic: VP upgrades for dont/espectacular/testaruda/vampiro/dulce-de-leche (still unticketed), plus the three bpuo wiring chores tracked in their repos.\nUPDATE 2026-11-27: Remaining VP upgrades now ticketed in their own repos: dont-k55o, espectacular-dxy, testaruda-fh8s, vampiro-uiu, DDL-s813 (all P1). Epic now tracks only those five plus the three bpuo wiring chores (testaruda-zvbw, vampiro-bf6, dont-d8jf) owned by their repos.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 0,
+            "status": "open",
+            "title": "Epic: Agent Value Alignment — cross-cutting findings across all 7 tools",
+            "updated_at": "2026-12-03T18:38:22Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-29T17:23:04Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "In genesis 2026-12-29, pre-commit runs showed ddl-brief-drift failing with 'the gate changed the working tree' while the renders matched. Cause: ddl-close-evidence runs bd export + git add -f .beads/issues.jsonl concurrently with ddl-brief-drift's git status --porcelain snapshots (parallel: true; lefthook priority only orders under parallel: false / piped: true — see the close-evidence comment). Standalone the brief-drift gate passes. Repo-side workaround applied: parallel: false in lefthook.yml. ddl-side fix options: make brief-drift scope its tree assertion to files it did not produce, make close-evidence skip the export when the staged index is already current, or wire brief-drift to run after close-evidence.",
+            "id": "genesis-ga01",
+            "issue_type": "bug",
+            "metadata": {
+              "escaped_from": "none",
+              "found_by": "agent"
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "ddl-brief-drift tree guard races ddl-close-evidence re-export under lefthook parallel: true",
+            "updated_at": "2026-12-29T17:23:56Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-29T17:18:11Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Observed in genesis 2026-12-29: after appending the canonical <!-- SESSION-PROTOCOL:START --> span at AGENTS.md end, running ddl agents sync (0.16.0) re-rendered AGENTS.md and silently dropped the span; ddl.repo.blocks then flagged 'missing the session-close protocol block' until it was re-appended. render_root_agents_md should preserve foreign ddl-owned spans (session-protocol, beads-semantics) across re-renders. Related: ddl init --gates tail runs wai init, which re-stamps wai WAI:REFLECT spans after a human deletes them, recreating block conflicts.",
+            "id": "genesis-aboz",
+            "issue_type": "bug",
+            "metadata": {
+              "escaped_from": "none",
+              "found_by": "agent"
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "ddl agents sync re-render drops SESSION-PROTOCOL span from AGENTS.md",
+            "updated_at": "2026-12-29T17:19:38Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-29T17:18:01Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "ddl agents sync re-homes a tool's AGENTS.md managed block only when the tool implements the agents-doc contract (docs/standardization.md § The agents-doc contract): '<tool> agents-doc' prints markdown with an optional <!-- always --> section. podras does; wai 0.13.0, turu 0.12.0, dont 0.4.2, ah, specodelic 0.16.0 do not, so their blocks stay in AGENTS.md root and ddl doctor's ddl.repo.blocks check keeps pointing at them. Implement the command in each tool, then run ddl agents sync in genesis.",
+            "id": "genesis-ucv8",
+            "issue_type": "task",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "Implement agents-doc contract in wai, turu, dont, ah, specodelic",
+            "updated_at": "2026-12-29T17:18:01Z"
+          },
+          {
+            "acceptance_criteria": "openspec validate add-aix-agent-stubs --type change --strict green; all tasks.md boxes checked; genesis-vibes published with genesis::aix::stubs re-exported; existing aix test suites and 'just aix-gen' self-host stay byte-identical",
+            "comment_count": 0,
+            "created_at": "2026-12-29T03:58:55Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Implement openspec/changes/add-aix-agent-stubs per its tasks.md: group 1 stub format + ownership stamps (atomic install, dry-run, force semantics), group 2 agent-dir discovery + collision policy + status verdicts, group 3 re-export from genesis::aix + genesis-vibes minor release. Review passed (rule-of-5: 7 findings fixed, strict validation green). First consumer: dulce-de-leche change add-agent-doc-stubs.",
+            "id": "genesis-kurh",
+            "issue_type": "task",
+            "labels": [
+              "aix",
+              "genesis-vibes",
+              "openspec"
+            ],
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "Implement openspec change add-aix-agent-stubs (genesis::aix::stubs)",
+            "updated_at": "2026-12-29T03:58:55Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-14T15:48:59Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Native `.ddl/<tool>/` state lookup, upstream of dulce-de-leche ticket DDL-5e98.3.8 (epic DDL-5e98 \"dulce-de-leche\").\n\n## Lookup contract\nIn this tool's genesis-based config resolution, add one lookup step, in order:\n1. `GENESIS_DIR` environment variable (explicit override);\n2. `.ddl/<tool>/` (the new relocated location);\n3. legacy location — still honoured, but emit a warning when used.\n\n## Background\nThe ddl fleet relocation (dulce-de-leche epic DDL-5e98, change `relocate-tool-state-into-dot-ddl`, decision D1) moves each owned tool's state files from its legacy root directory into `.ddl/<tool>/`, committed as real tracked files. After relocation this tool must find its state at the new path natively — no symlinks and no ddl-mediated `--dir` flags (agents and hooks invoke the tool directly).\n\nThis tool ships native lookup; its release then raises the relocation floor in ddl's tool registry (`MANAGED_TOOLS`), which lets repositories relocate this tool's state.\n",
+            "id": "genesis-mxs",
+            "issue_type": "task",
+            "labels": [
+              "ddl-5e98",
+              "upstream"
+            ],
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "native .ddl/genesis/ state lookup (ddl DDL-5e98.3.8)",
+            "updated_at": "2026-12-14T15:48:59Z"
+          },
+          {
+            "acceptance_criteria": "Property P3a: ConfigFile::read/write resolve relative paths against repo_root (doc says 'relative to repo_root'); today they resolve against the process cwd. Repro: antithesis/scratch-hegel/tests/predictions_config.rs p3a_write_honors_repo_root.",
+            "comment_count": 0,
+            "created_at": "2026-12-03T20:18:43Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Found by hegel property research (genesis-otx, catalog P3a; reproduced in antithesis/scratch-hegel p3a_write_honors_repo_root).\n\n`ConfigFile::read`/`write` never join `repo_root` onto the path returned by `path()` — a doc-faithful `path()` implementation returns a relative path and the io lands in the process cwd. Any consumer spawning genesis from a different cwd writes/reads config in the wrong place.\n\n**Property:** read/write honor repo_root relative to the project, not the cwd.\n",
+            "estimated_minutes": 60,
+            "id": "genesis-8rr",
+            "issue_type": "bug",
+            "labels": [
+              "hegel",
+              "property-found"
+            ],
+            "metadata": {
+              "files": [
+                "src/config.rs",
+                "src/config/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "ConfigFile read/write never join repo_root — cwd leak (P3a)",
+            "updated_at": "2026-12-03T20:18:43Z"
+          },
+          {
+            "acceptance_criteria": "Property P3: ConfigFile::write then read round-trips for structs where every field is Default (currently: write serializes to empty string; read_from rejects empty as invalid).",
+            "comment_count": 0,
+            "created_at": "2026-12-03T20:18:43Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Found by hegel property research (genesis-otx, catalog P3).\n\n`toml` serializes an all-default config struct to `\"\"`; `read_from` rejects empty content as invalid — so the total write→read property fails exactly for all-default configurations.\n\n**Property:** config write/read is total, including all-default structs.\n**RED today:** write(AllDefault) then read() errors.\n",
+            "estimated_minutes": 60,
+            "id": "genesis-dhh",
+            "issue_type": "bug",
+            "labels": [
+              "hegel",
+              "property-found"
+            ],
+            "metadata": {
+              "files": [
+                "src/config.rs",
+                "src/config/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "All-default config write produces empty string that read() rejects (P3)",
+            "updated_at": "2026-12-03T20:18:43Z"
+          },
+          {
+            "acceptance_criteria": "Property P2b/c/d: block_span never removes user text between a stray/quoted marker and the real block; START-only prose files never gain a duplicate START; stray END markers are left intact. RED cases in antithesis/scratchbook (P2b/c/d) and tests/hegel_properties managed_block RED notes.",
+            "comment_count": 0,
+            "created_at": "2026-12-03T20:18:43Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Found by hegel property research (genesis-otx, catalog P2b/c/d; splice also named by genesis-otx's ticket).\n\nThree RED modes against the managed-block inject/extract seam:\n- (P2b) a quoted marker line before the real block makes `block_span` splice away the user text between the quote and the real block;\n- (P2c) a START-only prose file gains a duplicate START marker on injection;\n- (P2d) a stray END marker survives injection, leaving a second END.\n\n**Property:** exactly one ordered marker pair per file after injection, pre-existing non-marker lines preserved byte-for-byte.\nAlso file: manifest byte non-determinism (P4b) is tracked separately if not covered here — see genesis ledger; do not close this ticket for P4b.\n",
+            "estimated_minutes": 90,
+            "id": "genesis-j2x",
+            "issue_type": "bug",
+            "labels": [
+              "hegel",
+              "property-found"
+            ],
+            "metadata": {
+              "files": [
+                "src/managed_block/",
+                "src/managed_block.rs"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "Managed-block splice: quoted/stray markers corrupt surrounding content (P2b/c/d)",
+            "updated_at": "2026-12-03T20:18:43Z"
+          },
+          {
+            "acceptance_criteria": "Property P1b (tests/hegel_properties): an Envelope<ErrorResult> constructed with empty remediation must fail deserialization (or expose the fault via the error channel) instead of silently parsing.",
+            "comment_count": 0,
+            "created_at": "2026-12-03T20:18:42Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Found by hegel property test research (genesis-otx, catalog P1b / antithesis/scratchbook/property-catalog.md).\n\nThe derived `Deserialize` on `Envelope<ErrorResult>` accepts an error envelope whose `remediation` is empty — the invariant that every error envelope carries a remediation command is enforced only at construction, not at the deserialization boundary. A peer tool (or any of the consumer versions embedding genesis) that parses a malformed envelope gets an Err-shaped value with no remediation instead of a parse error.\n\n**Property:** every deserialized error envelope exposes ≥1 remediation command, or the parse fails.\n**RED today:** `serde_json::from_str::<Envelope<ErrorResult>>(r#\"{\"ok\":false,...,\"remediation\":[]}\"#)` succeeds.\n",
+            "estimated_minutes": 60,
+            "external_ref": "gh-none",
+            "id": "genesis-gjr",
+            "issue_type": "bug",
+            "labels": [
+              "hegel",
+              "property-found"
+            ],
+            "metadata": {
+              "files": [
+                "src/envelope.rs"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "Envelope derived Deserialize bypasses remediation invariant (P1b)",
+            "updated_at": "2026-12-03T20:18:42Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:15Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:15Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-b5r",
+                "issue_id": "genesis-b5r.11",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 3 finding(s) in the dulce-de-leche pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-b5r).\n\n**Rule(s):** `min_assertions+lazy_cluster+bool_cluster tail`\n\n**ID set** — entries in `dulce-de-leche/pretender-baseline.json` `finding_ids`:\n\n    jq -r '.finding_ids[] | select(test(\"::(min_assertions|lazy_cluster|bool_cluster)$\"))' dulce-de-leche/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 90,
+            "id": "genesis-b5r.11",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "dulce-de-leche:pretender-baseline.json",
+                "dulce-de-leche:src/",
+                "dulce-de-leche:scripts/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-b5r",
+            "priority": 2,
+            "status": "open",
+            "title": "dulce-de-leche ledger-shrink: min_assertions+lazy_cluster+bool_cluster tail (3 finding(s))",
+            "updated_at": "2026-12-03T18:13:15Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:14Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:14Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-b5r",
+                "issue_id": "genesis-b5r.10",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 7 finding(s) in the dulce-de-leche pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-b5r).\n\n**Rule(s):** `nesting_max`\n\n**ID set** — entries in `dulce-de-leche/pretender-baseline.json` `finding_ids`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::nesting_max\"))' dulce-de-leche/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 90,
+            "id": "genesis-b5r.10",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "dulce-de-leche:pretender-baseline.json",
+                "dulce-de-leche:src/",
+                "dulce-de-leche:scripts/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-b5r",
+            "priority": 2,
+            "status": "open",
+            "title": "dulce-de-leche ledger-shrink: nesting_max (7 finding(s))",
+            "updated_at": "2026-12-03T18:13:14Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:14Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:14Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-b5r",
+                "issue_id": "genesis-b5r.9",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 9 finding(s) in the dulce-de-leche pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-b5r).\n\n**Rule(s):** `mut_ratio`\n\n**ID set** — entries in `dulce-de-leche/pretender-baseline.json` `finding_ids`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::mut_ratio\"))' dulce-de-leche/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 90,
+            "id": "genesis-b5r.9",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "dulce-de-leche:pretender-baseline.json",
+                "dulce-de-leche:src/",
+                "dulce-de-leche:scripts/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-b5r",
+            "priority": 2,
+            "status": "open",
+            "title": "dulce-de-leche ledger-shrink: mut_ratio (9 finding(s))",
+            "updated_at": "2026-12-03T18:13:14Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:13Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:13Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-b5r",
+                "issue_id": "genesis-b5r.7",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 13 finding(s) in the dulce-de-leche pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-b5r).\n\n**Rule(s):** `mock_count`\n\n**ID set** — entries in `dulce-de-leche/pretender-baseline.json` `finding_ids`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::mock_count\"))' dulce-de-leche/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 90,
+            "id": "genesis-b5r.7",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "dulce-de-leche:pretender-baseline.json",
+                "dulce-de-leche:src/",
+                "dulce-de-leche:scripts/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-b5r",
+            "priority": 2,
+            "status": "open",
+            "title": "dulce-de-leche ledger-shrink: mock_count (13 finding(s))",
+            "updated_at": "2026-12-03T18:13:13Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:13Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:13Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-b5r",
+                "issue_id": "genesis-b5r.8",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 11 finding(s) in the dulce-de-leche pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-b5r).\n\n**Rule(s):** `cognitive_max`\n\n**ID set** — entries in `dulce-de-leche/pretender-baseline.json` `finding_ids`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::cognitive_max\"))' dulce-de-leche/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 90,
+            "id": "genesis-b5r.8",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "dulce-de-leche:pretender-baseline.json",
+                "dulce-de-leche:src/",
+                "dulce-de-leche:scripts/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-b5r",
+            "priority": 2,
+            "status": "open",
+            "title": "dulce-de-leche ledger-shrink: cognitive_max (11 finding(s))",
+            "updated_at": "2026-12-03T18:13:13Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:12Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:12Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-b5r",
+                "issue_id": "genesis-b5r.5",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 24 finding(s) in the dulce-de-leche pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-b5r).\n\n**Rule(s):** `file_lines`\n\n**ID set** — entries in `dulce-de-leche/pretender-baseline.json` `finding_ids`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::file_lines\"))' dulce-de-leche/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 90,
+            "id": "genesis-b5r.5",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "dulce-de-leche:pretender-baseline.json",
+                "dulce-de-leche:src/",
+                "dulce-de-leche:scripts/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-b5r",
+            "priority": 2,
+            "status": "open",
+            "title": "dulce-de-leche ledger-shrink: file_lines (24 finding(s))",
+            "updated_at": "2026-12-03T18:13:12Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:12Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:12Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-b5r",
+                "issue_id": "genesis-b5r.6",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 15 finding(s) in the dulce-de-leche pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-b5r).\n\n**Rule(s):** `cyclomatic_max`\n\n**ID set** — entries in `dulce-de-leche/pretender-baseline.json` `finding_ids`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::cyclomatic_max\"))' dulce-de-leche/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 90,
+            "id": "genesis-b5r.6",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "dulce-de-leche:pretender-baseline.json",
+                "dulce-de-leche:src/",
+                "dulce-de-leche:scripts/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-b5r",
+            "priority": 2,
+            "status": "open",
+            "title": "dulce-de-leche ledger-shrink: cyclomatic_max (15 finding(s))",
+            "updated_at": "2026-12-03T18:13:12Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:11Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:11Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-b5r",
+                "issue_id": "genesis-b5r.3",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 36 finding(s) in the dulce-de-leche pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-b5r).\n\n**Rule(s):** `params_max`\n\n**ID set** — entries in `dulce-de-leche/pretender-baseline.json` `finding_ids`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::params_max\"))' dulce-de-leche/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 90,
+            "id": "genesis-b5r.3",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "dulce-de-leche:pretender-baseline.json",
+                "dulce-de-leche:src/",
+                "dulce-de-leche:scripts/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-b5r",
+            "priority": 2,
+            "status": "open",
+            "title": "dulce-de-leche ledger-shrink: params_max (36 finding(s))",
+            "updated_at": "2026-12-03T18:13:11Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:11Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:11Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-b5r",
+                "issue_id": "genesis-b5r.4",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 26 finding(s) in the dulce-de-leche pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-b5r).\n\n**Rule(s):** `abc_max`\n\n**ID set** — entries in `dulce-de-leche/pretender-baseline.json` `finding_ids`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::abc_max\"))' dulce-de-leche/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 90,
+            "id": "genesis-b5r.4",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "dulce-de-leche:pretender-baseline.json",
+                "dulce-de-leche:src/",
+                "dulce-de-leche:scripts/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-b5r",
+            "priority": 2,
+            "status": "open",
+            "title": "dulce-de-leche ledger-shrink: abc_max (26 finding(s))",
+            "updated_at": "2026-12-03T18:13:11Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:10Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:10Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-b5r",
+                "issue_id": "genesis-b5r.2",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 39 finding(s) in the dulce-de-leche pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-b5r).\n\n**Rule(s):** `unwraps`\n\n**ID set** — entries in `dulce-de-leche/pretender-baseline.json` `finding_ids`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::unwraps\"))' dulce-de-leche/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 120,
+            "id": "genesis-b5r.2",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:l",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "dulce-de-leche:pretender-baseline.json",
+                "dulce-de-leche:src/",
+                "dulce-de-leche:scripts/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-b5r",
+            "priority": 2,
+            "status": "open",
+            "title": "dulce-de-leche ledger-shrink: unwraps (39 finding(s))",
+            "updated_at": "2026-12-03T18:13:10Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:13:09Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:13:09Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-b5r",
+                "issue_id": "genesis-b5r.1",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 91 finding(s) in the dulce-de-leche pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-b5r).\n\n**Rule(s):** `function_lines_max`\n\n**ID set** — entries in `dulce-de-leche/pretender-baseline.json` `finding_ids`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::function_lines_max\"))' dulce-de-leche/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 120,
+            "id": "genesis-b5r.1",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:l",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "dulce-de-leche:pretender-baseline.json",
+                "dulce-de-leche:src/",
+                "dulce-de-leche:scripts/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-b5r",
+            "priority": 2,
+            "status": "open",
+            "title": "dulce-de-leche ledger-shrink: function_lines_max (91 finding(s))",
+            "updated_at": "2026-12-03T18:13:09Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:12:50Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:12:50Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ei3",
+                "issue_id": "genesis-ei3.12",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 9 finding(s) in the vampiro pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-ei3).\n\n**Rule(s):** `excessive_fields` (4), `mock_count` (3), `void_mutator` (2)\n\n**ID set** — entries in `vampiro/pretender-baseline.json` `finding_ids`:\n\n    jq -r '.finding_ids[] | select(test(\"::(excessive_fields|mock_count|void_mutator)$\"))' vampiro/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.",
+            "estimated_minutes": 90,
+            "id": "genesis-ei3.12",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "vampiro:pretender-baseline.json",
+                "vampiro:crates/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ei3",
+            "priority": 2,
+            "status": "open",
+            "title": "vampiro ledger-shrink: excessive_fields+mock_count+void_mutator tail (9 finding(s))",
+            "updated_at": "2026-12-03T18:13:41Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:12:49Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:12:49Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ei3",
+                "issue_id": "genesis-ei3.11",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 13 `lazy_cluster` finding(s) in the vampiro pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-ei3).\n\n**ID set** — every entry in `vampiro/pretender-baseline.json` `finding_ids` whose rule segment (last `::` field) is `lazy_cluster`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::lazy_cluster\"))' vampiro/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 90,
+            "id": "genesis-ei3.11",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "vampiro:pretender-baseline.json",
+                "vampiro:crates/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ei3",
+            "priority": 2,
+            "status": "open",
+            "title": "vampiro ledger-shrink: lazy_cluster (13 finding(s))",
+            "updated_at": "2026-12-03T18:12:49Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:12:48Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:12:48Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ei3",
+                "issue_id": "genesis-ei3.10",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 15 `mut_ratio` finding(s) in the vampiro pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-ei3).\n\n**ID set** — every entry in `vampiro/pretender-baseline.json` `finding_ids` whose rule segment (last `::` field) is `mut_ratio`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::mut_ratio\"))' vampiro/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 90,
+            "id": "genesis-ei3.10",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "vampiro:pretender-baseline.json",
+                "vampiro:crates/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ei3",
+            "priority": 2,
+            "status": "open",
+            "title": "vampiro ledger-shrink: mut_ratio (15 finding(s))",
+            "updated_at": "2026-12-03T18:12:48Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:12:48Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:12:48Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ei3",
+                "issue_id": "genesis-ei3.9",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 25 `cyclomatic_max` finding(s) in the vampiro pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-ei3).\n\n**ID set** — every entry in `vampiro/pretender-baseline.json` `finding_ids` whose rule segment (last `::` field) is `cyclomatic_max`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::cyclomatic_max\"))' vampiro/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 90,
+            "id": "genesis-ei3.9",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "vampiro:pretender-baseline.json",
+                "vampiro:crates/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ei3",
+            "priority": 2,
+            "status": "open",
+            "title": "vampiro ledger-shrink: cyclomatic_max (25 finding(s))",
+            "updated_at": "2026-12-03T18:12:48Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:12:47Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:12:47Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ei3",
+                "issue_id": "genesis-ei3.8",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 30 `file_lines` finding(s) in the vampiro pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-ei3).\n\n**ID set** — every entry in `vampiro/pretender-baseline.json` `finding_ids` whose rule segment (last `::` field) is `file_lines`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::file_lines\"))' vampiro/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 90,
+            "id": "genesis-ei3.8",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "vampiro:pretender-baseline.json",
+                "vampiro:crates/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ei3",
+            "priority": 2,
+            "status": "open",
+            "title": "vampiro ledger-shrink: file_lines (30 finding(s))",
+            "updated_at": "2026-12-03T18:12:47Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:12:46Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:12:46Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ei3",
+                "issue_id": "genesis-ei3.7",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 32 `cognitive_max` finding(s) in the vampiro pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-ei3).\n\n**ID set** — every entry in `vampiro/pretender-baseline.json` `finding_ids` whose rule segment (last `::` field) is `cognitive_max`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::cognitive_max\"))' vampiro/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 120,
+            "id": "genesis-ei3.7",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:l",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "vampiro:pretender-baseline.json",
+                "vampiro:crates/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ei3",
+            "priority": 2,
+            "status": "open",
+            "title": "vampiro ledger-shrink: cognitive_max (32 finding(s))",
+            "updated_at": "2026-12-03T18:12:46Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:12:45Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:12:45Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ei3",
+                "issue_id": "genesis-ei3.6",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 36 `nesting_max` finding(s) in the vampiro pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-ei3).\n\n**ID set** — every entry in `vampiro/pretender-baseline.json` `finding_ids` whose rule segment (last `::` field) is `nesting_max`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::nesting_max\"))' vampiro/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 120,
+            "id": "genesis-ei3.6",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:l",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "vampiro:pretender-baseline.json",
+                "vampiro:crates/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ei3",
+            "priority": 2,
+            "status": "open",
+            "title": "vampiro ledger-shrink: nesting_max (36 finding(s))",
+            "updated_at": "2026-12-03T18:12:45Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:12:44Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:12:44Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ei3",
+                "issue_id": "genesis-ei3.4",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 43 `unwraps` finding(s) in the vampiro pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-ei3).\n\n**ID set** — every entry in `vampiro/pretender-baseline.json` `finding_ids` whose rule segment (last `::` field) is `unwraps`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::unwraps\"))' vampiro/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 120,
+            "id": "genesis-ei3.4",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:l",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "vampiro:pretender-baseline.json",
+                "vampiro:crates/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ei3",
+            "priority": 2,
+            "status": "open",
+            "title": "vampiro ledger-shrink: unwraps (43 finding(s))",
+            "updated_at": "2026-12-03T18:12:44Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:12:44Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:12:44Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ei3",
+                "issue_id": "genesis-ei3.5",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 37 `abc_max` finding(s) in the vampiro pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-ei3).\n\n**ID set** — every entry in `vampiro/pretender-baseline.json` `finding_ids` whose rule segment (last `::` field) is `abc_max`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::abc_max\"))' vampiro/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 120,
+            "id": "genesis-ei3.5",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:l",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "vampiro:pretender-baseline.json",
+                "vampiro:crates/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ei3",
+            "priority": 2,
+            "status": "open",
+            "title": "vampiro ledger-shrink: abc_max (37 finding(s))",
+            "updated_at": "2026-12-03T18:12:44Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:12:43Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:12:43Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ei3",
+                "issue_id": "genesis-ei3.3",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 44 `min_assertions` finding(s) in the vampiro pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-ei3).\n\n**ID set** — every entry in `vampiro/pretender-baseline.json` `finding_ids` whose rule segment (last `::` field) is `min_assertions`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::min_assertions\"))' vampiro/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 120,
+            "id": "genesis-ei3.3",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:l",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "vampiro:pretender-baseline.json",
+                "vampiro:crates/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ei3",
+            "priority": 2,
+            "status": "open",
+            "title": "vampiro ledger-shrink: min_assertions (44 finding(s))",
+            "updated_at": "2026-12-03T18:12:43Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:12:42Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:12:42Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ei3",
+                "issue_id": "genesis-ei3.2",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 56 `params_max` finding(s) in the vampiro pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-ei3).\n\n**ID set** — every entry in `vampiro/pretender-baseline.json` `finding_ids` whose rule segment (last `::` field) is `params_max`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::params_max\"))' vampiro/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 120,
+            "id": "genesis-ei3.2",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:l",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "vampiro:pretender-baseline.json",
+                "vampiro:crates/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ei3",
+            "priority": 2,
+            "status": "open",
+            "title": "vampiro ledger-shrink: params_max (56 finding(s))",
+            "updated_at": "2026-12-03T18:12:42Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T18:12:41Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T18:12:41Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ei3",
+                "issue_id": "genesis-ei3.1",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Burn down all 156 `function_lines_max` finding(s) in the vampiro pretender baseline (grandfathered at pretender 0.13.0 adoption; parent: genesis-ei3).\n\n**ID set** — every entry in `vampiro/pretender-baseline.json` `finding_ids` whose rule segment (last `::` field) is `function_lines_max`:\n\n    jq -r '.finding_ids[] | select(endswith(\"::function_lines_max\"))' vampiro/pretender-baseline.json\n\n**Workflow** (pretender docs/our-standard.md): research note with concrete evidence -> design with responsibility map -> RED via `just dogfood-red <path> <rule>` removing this ticket's IDs -> GREEN refactor, no behavior change -> TIDY -> independent /ro5 review -> ledger update with the removed-ID delta.\n\n**Gate:** baseline-monotonicity stays green — IDs removed at RED stay removed; additions are forbidden, the baseline may only shrink. Partial progress is safe and monotonic: record the resume point via `bd note` if the session ends mid-rule.\n",
+            "estimated_minutes": 120,
+            "id": "genesis-ei3.1",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:l",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": [
+                "vampiro:pretender-baseline.json",
+                "vampiro:crates/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "genesis-ei3",
+            "priority": 2,
+            "status": "open",
+            "title": "vampiro ledger-shrink: function_lines_max (156 finding(s))",
+            "updated_at": "2026-12-03T18:12:41Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-27T19:19:49Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-11-27T19:19:49Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-7mi",
+                "issue_id": "genesis-ei3",
+                "metadata": "{}",
+                "type": "discovered-from"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Tracking shell (split 2026-12-03, issue-review SCOPE-001): the 496-finding burn-down is now per-rule children — one pretender-standard workflow (research → design → RED → GREEN → TIDY → ro5 review → ledger) per rule, sized to a session.\n\nChildren (genesis-ei3.1 … .12): function_lines_max 156 · params_max 56 · min_assertions 44 · unwraps 43 · abc_max 37 · nesting_max 36 · cognitive_max 32 · file_lines 30 · cyclomatic_max 25 · mut_ratio 15 · lazy_cluster 13 · tail (excessive_fields/mock_count/void_mutator) 9.\n\nEach child derives its exact ID set from `vampiro/pretender-baseline.json` `finding_ids` by rule segment. Baseline is a burn-down list, not a suppression list (pretender docs/our-standard.md): additions are forbidden, it may only shrink; the baseline-monotonicity gate must stay green.\n\nWork happens in the vampiro repo; tracked here for fleet coordination (vampiro has its own beads DB — mirror before starting). Adopted during fleet gate unification, context in genesis-7mi.\n\n**Close when:** `jq '.finding_ids | length' vampiro/pretender-baseline.json` is 0.",
+            "estimated_minutes": 120,
+            "id": "genesis-ei3",
+            "issue_type": "task",
+            "labels": [
+              "complexity:xl",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": "[\"vampiro:pretender-baseline.json\", \"vampiro:crates/\"]"
+            },
+            "notes": "Filed 2026-11-27 during fleet follow-up session (genesis main @ 5f1f76a, pushed). No work started.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "P2 ledger-shrink: vampiro — burn down 496 grandfathered pretender findings",
+            "updated_at": "2026-12-03T18:14:40Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-27T19:19:45Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-11-27T19:19:45Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-7mi",
+                "issue_id": "genesis-b5r",
+                "metadata": "{}",
+                "type": "discovered-from"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Tracking shell (split 2026-12-03, issue-review SCOPE-001): the 279-finding burn-down is now per-rule children — one pretender-standard workflow (research → design → RED → GREEN → TIDY → ro5 review → ledger) per rule, sized to a session.\n\nChildren (genesis-b5r.1 … .11): function_lines_max 91 · unwraps 39 · params_max 36 · abc_max 26 · file_lines 24 · cyclomatic_max 15 · mock_count 13 · cognitive_max 11 · mut_ratio 9 · nesting_max 7 · tail (min_assertions/lazy_cluster/bool_cluster) 3.\n\nEach child derives its exact ID set from `dulce-de-leche/pretender-baseline.json` `finding_ids` by rule segment. Baseline is a burn-down list, not a suppression list (pretender docs/our-standard.md): additions are forbidden, it may only shrink; the baseline-monotonicity gate must stay green.\n\nWork happens in the dulce-de-leche repo; tracked here for fleet coordination (dulce has its own beads DB — mirror before starting). Adopted during fleet gate unification, context in genesis-7mi.\n\n**Close when:** `jq '.finding_ids | length' dulce-de-leche/pretender-baseline.json` is 0.",
+            "estimated_minutes": 120,
+            "id": "genesis-b5r",
+            "issue_type": "task",
+            "labels": [
+              "complexity:xl",
+              "fleet",
+              "ledger-shrink"
+            ],
+            "metadata": {
+              "files": "[\"dulce-de-leche:pretender-baseline.json\", \"dulce-de-leche:src/\", \"dulce-de-leche:scripts/\"]"
+            },
+            "notes": "Filed 2026-11-27 during fleet follow-up session (genesis main @ 5f1f76a, pushed). No work started.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "P2 ledger-shrink: dulce-de-leche — burn down 279 grandfathered pretender findings",
+            "updated_at": "2026-12-03T18:14:40Z"
+          },
+          {
+            "comment_count": 2,
+            "created_at": "2026-10-09T20:38:41Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "**Status 2026-12-03 (re-scoped at HEAD 45e99f6):** 13/23 tasks done; the module core is landed. Remaining scope (openspec/changes/add-git-interface/tasks.md):\n\n- [ ] 2.1 Spec delta + deployed spec `openspec/specs/git/spec.md`\n- [ ] 3.1 testaruda: `change.rs` onto `changed_files_between` / `uncommitted_files` (error semantics preserved)\n- [ ] 3.2 espectacular: `changed_files_from_git` onto `changed_files` behind its documented lossy wrapper\n- [ ] 3.3 pretender: `src/git.rs` onto shared module; drop `git2` dependency\n- [ ] 3.4 dont: `main.rs:2744+` onto repo root / dirty / content hash with `EnvPolicy::StripHookContext`\n- [ ] 3.5 whisper: `workspace.rs` private-zone checks onto `is_ignored` / `tracked`\n- [ ] 3.6 dulce: `dot_ddl.rs` tracked check onto `tracked`\n- [ ] 3.7 wai: `close.rs` onto `uncommitted_files` (rename-line defect fixed); `plugin.rs`/`way/hooks.rs` stay on `git_hooks` per genesis-orq (note: preserve `--local`-only scope semantics)\n- [ ] 4.1 `just ci` green (fmt, clippy, test, docs, build-release, aix-check)\n- [ ] 4.2 `versions.ddl.toml` minor bump entry (new public module)\n\n## Original audit context\n\n7 suite tools reimplement git plumbing via subprocess (pretender via git2 lib — divergent substrate). Common ops: repo root (dont/specodelic/wai plugin.rs), changed files (testaruda/espectacular/pretender), dirty status (dont/testaruda/wai close), tracked/ignored (whisper/dulce), content hash (dont). genesis::git is thin, subprocess-based (no git2), canonical run() with env hygiene (GIT_DIR etc.), donors: testaruda change.rs, espectacular changed_files_from_git, pretender src/git.rs, dont main.rs:2744+, whisper workspace.rs, dulce dot_ddl.rs. git_hooks stays hooks-scoped; wai/specodelic/pretender hooks migrations tracked in genesis-orq and genesis-q4k. Keep git write paths (add/commit/init) out — wai-only domain action. After adoption, pretender drops git2 dep.\n\nEach 3.x item is one repo's migration — candidates for per-repo child tickets if a session can't absorb several at once.",
+            "estimated_minutes": 90,
+            "id": "genesis-tpf",
+            "issue_type": "epic",
+            "labels": [
+              "afk",
+              "complexity:m"
+            ],
+            "metadata": {
+              "base_commit": "45e99f64e58613951eef3243073bcd47a11aacec",
+              "files": [
+                "openspec/changes/add-git-interface/proposal.md",
+                "openspec/changes/add-git-interface/tasks.md",
+                "openspec/changes/add-git-interface/specs/git/spec.md"
+              ]
+            },
+            "notes": "CORRECTION: description says '7 suite tools' — actual count is 8 (wai, dont, espectacular, testaruda, specodelic, whisper, dulce-de-leche subprocess; pretender git2). See review comments.\n2026-10-09 session: orchestration still pending after .1 (v0.13.0 shipped at bcd7fa8). .2-.8 open. Donor repos currently occupied by parallel-agent work — separate per-repo worktrees required for the migration wave: espectacular (wt=2, security remediation branch), pretender (wt=2, security remediation branch), dont (2 in_progress, whisper fix branches), testaruda (wt=1). wai 0 in_progress (first adopter already done in .1). Do not migrate in donor main checkouts while those branches are in flight.\nProgress 2026-12-03: 2.1 delta verified complete; 3.1 (testaruda), 3.2 (espectacular), 3.3 (pretender, git2 dropped), 3.4 (dont), 3.5 (whisper), 3.7 (wai) verified migrated (most pre-existing upstream); 4.1 just ci green; 4.2 ledger consolidated (0.17.0 next minor). REMAINING: 3.6 dulce dot_ddl.rs — blocked: dulce repo is mid-review on branch ddl-os27-beads-block-sweep with uncommitted foreign changes; run after that branch merges to main.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "Add shared git interface module to genesis",
+            "updated_at": "2026-12-03T20:18:44Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-10-01T17:46:24Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Recipe ticket (same pattern as genesis-2ex phase 3): downstream repos run their eval scenarios (Scenario::run with recorded AgentStep transcripts, incl. receipt_records_terminal_outcome on mutating steps) as a CI gate — fail the build when scenario.passed is false. Steps: (1) each consumer defines scenarios via from_feedback_context/from_last_error or hand-built Scenario; (2) add a cargo test or just target that runs them and asserts report.passed; (3) hook into CI after lint/test. Depends on per-repo adoption tickets: wai-jfc4, dont-0x6t, pretender-ivo, testaruda-p7m0.",
+            "estimated_minutes": 90,
+            "id": "genesis-3ps",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m"
+            ],
+            "metadata": {
+              "files": "[\"docs/src/\", \"src/evals/\"]"
+            },
+            "notes": "Cross-repo prerequisites (wai-jfc4, dont-0x6t, pretender-ivo, testaruda-p7m0) live in their own repos' trackers and cannot be linked here — verify each ticket's state at claim time before wiring a consumer.\nRecipe now documented (see genesis-a3k: docs/src/how-to/ci-eval-gate.md). REMAINING: consumer repos wire the gate — depends on wai-jfc4, dont-0x6t, pretender-ivo, testaruda-p7m0 (cross-repo, HITL per a3k's boundary).\nTyped receipt evidence landed (genesis-nl9j, 0.18.0): ReceiptMeta.evidence is ReceiptEvidence (file/commit/command, single-key tags, strict genesis type; parse_envelope stays lenient). The downstream CI receipt check can match evidence variants mechanically; start from dulce's four EvidenceVia channels for what to assert.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "CI eval-gate: wire receipt check + scenario replay into downstream CI",
+            "updated_at": "2026-12-22T22:49:43Z"
+          },
+          {
+            "acceptance_criteria": "Documented recipe plus example workflow in genesis docs; at least one consumer repo gates on it.",
+            "comment_count": 0,
+            "created_at": "2026-10-01T15:14:58Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-10-01T15:15:07Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ihq",
+                "issue_id": "genesis-a3k",
+                "metadata": "{}",
+                "type": "blocks"
+              },
+              {
+                "created_at": "2026-10-01T15:15:07Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-1mm",
+                "issue_id": "genesis-a3k",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 2,
+            "dependent_count": 0,
+            "design": "tasks.md §6.4. Recipe per consumer repo: run genesis eval scenarios as a required CI check when a PR touches AIX-artifact generation (aix.rs templates, managed-block content, doctor wording); --models matrix via Scenario::with_model (src/evals.rs:343,495). Precondition: consumer repo must have CI (whisper-bez has none). Include the receipt check in the gate once genesis-1mm lands. Corpus basis: B268 evals-as-merge-gate, B171 rerun on model change.",
+            "estimated_minutes": 90,
+            "id": "genesis-a3k",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "hitl"
+            ],
+            "metadata": {
+              "base_commit": "45e99f64e58613951eef3243073bcd47a11aacec",
+              "files": [
+                "docs/src/"
+              ]
+            },
+            "notes": "METER (AFK part): recipe doc builds via mdbook; example workflow yaml lint-clean. HITL boundary: wiring an actual consumer repo's CI needs that repo's maintainer — do not self-approve cross-repo changes. ANTI-GOAL: gate must fail on missing receipt check regression, never be skipped via allowlist.\nRevalidated at HEAD 45e99f6 (2026-12-03): Scenario::with_model now at src/evals/scenario.rs:151 (design cited src/evals.rs:343,495 — module split since base fa6497c); backing change archived at openspec/changes/archive/2026-10-01-add-artifact-provenance; docs/src/ substantially rewritten since base — re-derive recipe examples from the current docs tree at start.\nGenesis-side deliverable DONE: docs/src/how-to/ci-eval-gate.md recipe + example workflow (scenario replay, receipt check anti-goal, model matrix, HITL boundary). REMAINING (HITL): at least one consumer repo gating on it — needs that repo's maintainer.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "add-artifact-provenance: CI eval-gate recipe — scenario replay as merge check for AIX-artifact changes",
+            "updated_at": "2026-12-03T20:18:44Z"
+          },
+          {
+            "acceptance_criteria": "Each suite repo runs the drift check in CI; its managed blocks carry footers.",
+            "comment_count": 0,
+            "created_at": "2026-10-01T15:14:58Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-10-01T15:15:06Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "genesis-ihq",
+                "issue_id": "genesis-fkt",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 1,
+            "dependent_count": 0,
+            "design": "Follow-up adoption: each consumer repo adopts provenance footers on its genesis-managed blocks and wires ManagedBlockDrift into its linter/doctor invocation — one ticket per repo, mirroring the update_check wiring pattern (genesis-2ex). Requires the genesis release carrying the footer API. Split into per-repo child tickets on start.",
+            "estimated_minutes": 120,
+            "id": "genesis-fkt",
+            "issue_type": "epic",
+            "labels": [
+              "complexity:xl",
+              "hitl"
+            ],
+            "metadata": {
+              "base_commit": "45e99f64e58613951eef3243073bcd47a11aacec",
+              "files": "[\"wai:\", \"dont:\", \"pretender:\", \"testaruda:\"]"
+            },
+            "notes": "HITL epic: split into per-repo child tickets at start; each child needs that repo's owner sign-off (AFK cannot merge cross-repo). Meter per child: drift check green in each repo's CI.\nFooter hash decision point (add-tagged-digest / genesis-gfw, 2026-12-22): footer bytes stay sha=<8 hex FNV-1a 64>; any later algorithm change must use a tagged digest. If footers should self-describe now (sha=fnv1a64:...), land that before this epic spreads footers beyond wai: wai compares footer sha by string (wai/src/commands/doctor/checks_blocks.rs:187-189).",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "add-artifact-provenance: per-repo adoption — managed-block footers + drift lint (wai, dont, pretender, testaruda)",
+            "updated_at": "2026-12-22T20:25:24Z"
+          },
+          {
+            "assignee": "charly vibes",
+            "comment_count": 0,
+            "created_at": "2026-11-27T20:53:08Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "From sad-q3n rule-of-5 review (tracked in sad repo as sad-4gc).\n\nEvery genesis (and bd-via-genesis) invocation reorders [tools.*] blocks in tools.toml, producing commit churn (3rd reorder this week in sad). Root cause is likely serde_json/toml serialization without preserved insertion order or sorting by HashMap iteration.\n\n## Must gate\nConsecutive genesis runs over an unchanged config produce byte-identical tools.toml.\n\n## Meter\n- regression test: write config, read, write again, byte-compare (stable order: either insertion order or fully sorted — pick one and pin it)\n- existing config round-trip tests stay green",
+            "estimated_minutes": 45,
+            "heartbeat_at": "2026-11-27T20:53:08Z",
+            "id": "genesis-bhe",
+            "issue_type": "bug",
+            "lease_expires_at": "2026-11-27T20:58:08Z",
+            "metadata": {
+              "files": "[\"src/config.rs\",\"src/config/\"]"
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 3,
+            "started_at": "2026-11-27T20:53:08Z",
+            "status": "in_progress",
+            "title": "tools.toml: [tools.*] table order is nondeterministic across invocations",
+            "updated_at": "2026-11-27T20:53:09Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-09-01T18:57:05Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Follow-up CORR-001 from Rule of 5 review of genesis-r0p. src/cli.rs:109 uses .expect(\"write version envelope\") on write failure — matches the old println! panic behavior (no regression), but the new API accepts arbitrary impl Write where propagation is more appropriate than panicking. Breaking change: change return type to io::Result<bool> in a future breaking release (v0.7+), update tests/doc_examples.rs step4_version_json_from_args and getting-started.md Step 4 wording if affected.",
+            "id": "genesis-le7",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m"
+            ],
+            "metadata": {
+              "base_commit": "db871666ec872aec89634331305d2ad839846fbd",
+              "files": [
+                "src/cli.rs",
+                "tests/doc_examples.rs",
+                "docs/getting-started.md"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 3,
+            "status": "deferred",
+            "title": "refactor(cli): return io::Result<bool> from maybe_print_version_json_from",
+            "updated_at": "2026-09-16T00:20:27Z"
+          }
+        ]
+      },
+      {
+        "name": "git",
+        "observed_at": "2026-12-29T17:23:58.083461003+00:00",
+        "staleness": "fresh",
+        "payload": {
+          "ahead": 0,
+          "behind": 0,
+          "branch": "main",
+          "dirty_files": 31,
+          "upstream_detail": null
+        }
+      },
+      {
+        "name": "openspec",
+        "observed_at": "2026-12-29T17:23:58.427918115+00:00",
+        "staleness": "fresh",
+        "payload": {
+          "active_changes": 7,
+          "changes": [
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-12-29T13:43:47.311Z",
+              "name": "add-aix-agent-stubs",
+              "status": "in-progress",
+              "totalTasks": 8
+            },
+            {
+              "completedTasks": 22,
+              "lastModified": "2026-12-03T20:16:43.966Z",
+              "name": "add-git-interface",
+              "status": "in-progress",
+              "totalTasks": 23
+            },
+            {
+              "completedTasks": 16,
+              "lastModified": "2026-11-27T17:32:17.905Z",
+              "name": "add-fleet-adoption-plan",
+              "status": "in-progress",
+              "totalTasks": 18
+            },
+            {
+              "completedTasks": 16,
+              "lastModified": "2026-11-27T17:32:17.868Z",
+              "name": "add-fs-module",
+              "status": "in-progress",
+              "totalTasks": 24
+            },
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-11-25T17:19:50.917Z",
+              "name": "document-fleet-adoption-review",
+              "status": "in-progress",
+              "totalTasks": 13
+            },
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-11-17T19:50:38.370Z",
+              "name": "document-agent-instruction-boundaries",
+              "status": "in-progress",
+              "totalTasks": 11
+            },
+            {
+              "completedTasks": 8,
+              "lastModified": "2026-09-30T22:46:40.580Z",
+              "name": "add-update-check",
+              "status": "in-progress",
+              "totalTasks": 12
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
