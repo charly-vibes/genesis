@@ -33,6 +33,7 @@
 mod generate;
 mod meta;
 mod sections;
+mod stubs;
 
 #[cfg(test)]
 #[path = "aix/tests.rs"]
@@ -41,6 +42,12 @@ mod tests;
 #[cfg(test)]
 #[path = "aix/tests_provenance.rs"]
 mod tests_provenance;
+#[cfg(test)]
+#[path = "aix/tests_stubs.rs"]
+mod tests_stubs;
+#[cfg(test)]
+#[path = "aix/tests_stubs_discovery.rs"]
+mod tests_stubs_discovery;
 
 #[cfg(test)]
 #[path = "aix/tests_sections.rs"]
@@ -56,4 +63,9 @@ pub use meta::{ModuleEntry, ProjectMeta, TOKEN_COST_HEURISTIC, TokenCost, estima
 pub use sections::{
     LlmSection, agents_block, authorship_section, commands_section, genesis_adoption_section,
     links_section, modules_section,
+};
+pub use stubs::{
+    AGENT_DIRS, ForeignReason, InstallIdentity, InstallOutcome, RemoveOutcome, Scope, Stamp,
+    StatusCheck, StatusOutcome, StatusVerdict, StubError, StubParams, discover, install,
+    parse_stamp, remove, render_stub, status, status_checks,
 };

@@ -3,6 +3,24 @@
 All notable changes to `genesis-vibes` are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.19.0] — 2026-12-29
+
+### Added
+
+- **`genesis::aix::stubs`** (openspec add-aix-agent-stubs): fleet-wide
+  agent stubs for the content-in-binary model — small ownership-stamped
+  markdown pointers to a tool's full guide command. Deterministic stub
+  rendering (H1, pointer prose, YAML stamp frontmatter: tool, skill name,
+  installed version, guide content sha256, installed-by), atomic installs
+  with dry-run support, ownership-bound remove and foreign-file refusal
+  with `force` semantics, explicit agent-directory discovery (claude,
+  codex, copilot, cursor, gemini, opencode, pi; shared `~/.agents/skills`
+  fallback; project scope as a parameter), a tool-prefix collision policy
+  (`<tool>-<topic>` names), and structured per-path `status` verdicts
+  (`missing`/`current`/`stale`/`foreign`) against caller-supplied expected
+  shas. Additive only; first consumer is dulce-de-leche's
+  `add-agent-doc-stubs` change.
+
 ## [0.18.0] — 2026-12-22
 
 Typed receipts, strict tags and fail-closed writes. Consumers MUST bump
