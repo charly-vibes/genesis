@@ -2,13 +2,13 @@
   "ok": true,
   "envelope_version": "0.1",
   "schema_version": "repo-status.v1",
-  "generated_at": "2026-12-29T17:23:58.427934737+00:00",
+  "generated_at": "2026-12-29T20:51:51.937328145+00:00",
   "header": "Repo status record — produced by ddl (ddl status --refresh); the generated_at timestamp is the write stamp of this record, and this file (.ddl/status.json) is the single source of truth for repo status. Hand-written status documents are not authoritative.",
   "data": {
     "feeds": [
       {
         "name": "podras",
-        "observed_at": "2026-12-29T17:23:57.263612353+00:00",
+        "observed_at": "2026-12-29T20:51:50.913401056+00:00",
         "staleness": "fresh",
         "payload": {
           "cli_version": "0.5.0",
@@ -20,16 +20,16 @@
               "updated_at": "2026-11-18T21:12:09.144748612Z"
             },
             "focus": [],
-            "generated_at": "2026-12-29T17:23:56.984678258Z",
-            "head_sha": "fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d",
+            "generated_at": "2026-12-29T20:51:50.594598314Z",
+            "head_sha": "d71414eec2f6b479a8bf6e679a50d73f01d4082a",
             "health": {
               "basis": "signals",
               "owner": null,
-              "reason": "orphan_commits: 15 commits in the 14-day window link no tracker id or open work-item path: 18172be141ab352342c182b71f71395090197c41 (openspec: tick implemented tasks; with_receipt doctest uses typed evidence); 2335d9806acc27817dd1e3712664bea67e5008fa (chore(record): nightly research snapshot); 2751af72ed53e935951c9fb4c5d369e24bdfcf89 (chore: session close handoff 2026-12-23); 48f3810638b20dc96dccb76988e21a76ff7baac1 (artifact-contract: DeclaredArtifact is a strict single-key tag); 5c9a3938aef0cf0666fd0bbbf21b4c1371a8fab2 (openspec: revise tagged-digest, strict-artifact, typed-evidence proposals); 691882279bb403628c4ddad917838b69cc097f57 (envelope: typed receipt evidence (file/commit/command)); 860c2397249239507675f2a2086dfb0ebbeb6c1f (feedback: repro_hash pinned to FNV-1a 64); d04cf0a787975d7c4e82b1a6fb9592757e48661e (contracts: change-scoped contract TOMLs for the three openspec changes); d3224ce241ec811e534248f292261db7f8abc6c1 (discovery: register/unregister refuse to overwrite an unparseable manifest); da46fc15d0e3f9bb2f6fa4a95fa7d91146c8a489 (openspec: propose tagged digest, strict artifact tags, typed receipt evidence); dbcfc76213e56aa72c5fb063acd3ddaab66da0f6 (digest: algorithm-tagged Digest value; footer hash named in managed-block and aix); e9eaa75be16b1664eb23c59d98a26b6ae21354dd (contracts+docs: change-scoped contract TOMLs; lenient/strict rule; 0.18.0 release notes); fae9667ce4bb9f1fbb33fc2fefd36df18125d9e7 (openspec: archive digest, strict-artifact and typed-evidence changes); fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d (beads: export add-aix-agent-stubs ticket closure); fdcf1ac613469c05b8e2ac8972e275ed584e9b70 (docs: wire digest spec page and module entries into the book; version pins to 0.18.0); spec_change_without_bead: openspec changes link no tracker id: `add-aix-agent-stubs` changed 0 days ago",
+              "reason": "orphan_commits: 20 commits in the 14-day window link no tracker id or open work-item path: 01f4dd8b3f65016d546d201d175f04f261e81200 (fix(tools): make ddl doctor fully green (0 fail / 0 warn across 51 checks)); 108fbf5c637ee9ce44a6f22f2f86040d6eb7d042 (chore(record): nightly research snapshot); 18172be141ab352342c182b71f71395090197c41 (openspec: tick implemented tasks; with_receipt doctest uses typed evidence); 2335d9806acc27817dd1e3712664bea67e5008fa (chore(record): nightly research snapshot); 2751af72ed53e935951c9fb4c5d369e24bdfcf89 (chore: session close handoff 2026-12-23); 2d52d7e874a008f5df1a7dc59bf6e83a2ff4a6fe (chore(wai): session close handoff); 48f3810638b20dc96dccb76988e21a76ff7baac1 (artifact-contract: DeclaredArtifact is a strict single-key tag); 5c9a3938aef0cf0666fd0bbbf21b4c1371a8fab2 (openspec: revise tagged-digest, strict-artifact, typed-evidence proposals); 691882279bb403628c4ddad917838b69cc097f57 (envelope: typed receipt evidence (file/commit/command)); 6d88657b3b5910b1b5d7bc0ed2b1fcc78e171256 (chore(release): v0.20.0); 843454582bc0e87b26eca0b5f8ea0347d7fb6825 (chore(wai): session close handoff); 860c2397249239507675f2a2086dfb0ebbeb6c1f (feedback: repro_hash pinned to FNV-1a 64); d04cf0a787975d7c4e82b1a6fb9592757e48661e (contracts: change-scoped contract TOMLs for the three openspec changes); d3224ce241ec811e534248f292261db7f8abc6c1 (discovery: register/unregister refuse to overwrite an unparseable manifest); da46fc15d0e3f9bb2f6fa4a95fa7d91146c8a489 (openspec: propose tagged digest, strict artifact tags, typed receipt evidence); dbcfc76213e56aa72c5fb063acd3ddaab66da0f6 (digest: algorithm-tagged Digest value; footer hash named in managed-block and aix); e9eaa75be16b1664eb23c59d98a26b6ae21354dd (contracts+docs: change-scoped contract TOMLs; lenient/strict rule; 0.18.0 release notes); fae9667ce4bb9f1fbb33fc2fefd36df18125d9e7 (openspec: archive digest, strict-artifact and typed-evidence changes); fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d (beads: export add-aix-agent-stubs ticket closure); fdcf1ac613469c05b8e2ac8972e275ed584e9b70 (docs: wire digest spec page and module entries into the book; version pins to 0.18.0); spec_change_without_bead: openspec changes link no tracker id: `add-aix-agent-stubs` changed 0 days ago",
               "signals": [
                 {
                   "kind": "orphan_commits",
-                  "reason": "15 commits in the 14-day window link no tracker id or open work-item path: 18172be141ab352342c182b71f71395090197c41 (openspec: tick implemented tasks; with_receipt doctest uses typed evidence); 2335d9806acc27817dd1e3712664bea67e5008fa (chore(record): nightly research snapshot); 2751af72ed53e935951c9fb4c5d369e24bdfcf89 (chore: session close handoff 2026-12-23); 48f3810638b20dc96dccb76988e21a76ff7baac1 (artifact-contract: DeclaredArtifact is a strict single-key tag); 5c9a3938aef0cf0666fd0bbbf21b4c1371a8fab2 (openspec: revise tagged-digest, strict-artifact, typed-evidence proposals); 691882279bb403628c4ddad917838b69cc097f57 (envelope: typed receipt evidence (file/commit/command)); 860c2397249239507675f2a2086dfb0ebbeb6c1f (feedback: repro_hash pinned to FNV-1a 64); d04cf0a787975d7c4e82b1a6fb9592757e48661e (contracts: change-scoped contract TOMLs for the three openspec changes); d3224ce241ec811e534248f292261db7f8abc6c1 (discovery: register/unregister refuse to overwrite an unparseable manifest); da46fc15d0e3f9bb2f6fa4a95fa7d91146c8a489 (openspec: propose tagged digest, strict artifact tags, typed receipt evidence); dbcfc76213e56aa72c5fb063acd3ddaab66da0f6 (digest: algorithm-tagged Digest value; footer hash named in managed-block and aix); e9eaa75be16b1664eb23c59d98a26b6ae21354dd (contracts+docs: change-scoped contract TOMLs; lenient/strict rule; 0.18.0 release notes); fae9667ce4bb9f1fbb33fc2fefd36df18125d9e7 (openspec: archive digest, strict-artifact and typed-evidence changes); fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d (beads: export add-aix-agent-stubs ticket closure); fdcf1ac613469c05b8e2ac8972e275ed584e9b70 (docs: wire digest spec page and module entries into the book; version pins to 0.18.0)"
+                  "reason": "20 commits in the 14-day window link no tracker id or open work-item path: 01f4dd8b3f65016d546d201d175f04f261e81200 (fix(tools): make ddl doctor fully green (0 fail / 0 warn across 51 checks)); 108fbf5c637ee9ce44a6f22f2f86040d6eb7d042 (chore(record): nightly research snapshot); 18172be141ab352342c182b71f71395090197c41 (openspec: tick implemented tasks; with_receipt doctest uses typed evidence); 2335d9806acc27817dd1e3712664bea67e5008fa (chore(record): nightly research snapshot); 2751af72ed53e935951c9fb4c5d369e24bdfcf89 (chore: session close handoff 2026-12-23); 2d52d7e874a008f5df1a7dc59bf6e83a2ff4a6fe (chore(wai): session close handoff); 48f3810638b20dc96dccb76988e21a76ff7baac1 (artifact-contract: DeclaredArtifact is a strict single-key tag); 5c9a3938aef0cf0666fd0bbbf21b4c1371a8fab2 (openspec: revise tagged-digest, strict-artifact, typed-evidence proposals); 691882279bb403628c4ddad917838b69cc097f57 (envelope: typed receipt evidence (file/commit/command)); 6d88657b3b5910b1b5d7bc0ed2b1fcc78e171256 (chore(release): v0.20.0); 843454582bc0e87b26eca0b5f8ea0347d7fb6825 (chore(wai): session close handoff); 860c2397249239507675f2a2086dfb0ebbeb6c1f (feedback: repro_hash pinned to FNV-1a 64); d04cf0a787975d7c4e82b1a6fb9592757e48661e (contracts: change-scoped contract TOMLs for the three openspec changes); d3224ce241ec811e534248f292261db7f8abc6c1 (discovery: register/unregister refuse to overwrite an unparseable manifest); da46fc15d0e3f9bb2f6fa4a95fa7d91146c8a489 (openspec: propose tagged digest, strict artifact tags, typed receipt evidence); dbcfc76213e56aa72c5fb063acd3ddaab66da0f6 (digest: algorithm-tagged Digest value; footer hash named in managed-block and aix); e9eaa75be16b1664eb23c59d98a26b6ae21354dd (contracts+docs: change-scoped contract TOMLs; lenient/strict rule; 0.18.0 release notes); fae9667ce4bb9f1fbb33fc2fefd36df18125d9e7 (openspec: archive digest, strict-artifact and typed-evidence changes); fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d (beads: export add-aix-agent-stubs ticket closure); fdcf1ac613469c05b8e2ac8972e275ed584e9b70 (docs: wire digest spec page and module entries into the book; version pins to 0.18.0)"
                 },
                 {
                   "kind": "spec_change_without_bead",
@@ -247,50 +247,50 @@
             "purpose_lite": null,
             "recent": [
               {
-                "committed_at": "2026-12-29T13:54:27Z",
+                "committed_at": "2026-12-29T20:19:18Z",
                 "outcome": null,
-                "sha": "fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d",
-                "subject": "beads: export add-aix-agent-stubs ticket closure"
+                "sha": "d71414eec2f6b479a8bf6e679a50d73f01d4082a",
+                "subject": "feat(agents): re-home all tool blocks into ddl guides via the agents-doc contract (genesis-ucv8)"
               },
               {
-                "committed_at": "2026-12-29T13:54:08Z",
+                "committed_at": "2026-12-29T19:07:24Z",
                 "outcome": null,
-                "sha": "774882dbef440bb605ee00865e70db6181f1a8f8",
-                "subject": "aix: genesis::aix::stubs agent stub lifecycle (genesis-vibes 0.19.0)"
+                "sha": "843454582bc0e87b26eca0b5f8ea0347d7fb6825",
+                "subject": "chore(wai): session close handoff"
               },
               {
-                "committed_at": "2026-12-23T14:14:35Z",
+                "committed_at": "2026-12-29T18:55:10Z",
                 "outcome": null,
-                "sha": "2335d9806acc27817dd1e3712664bea67e5008fa",
-                "subject": "chore(record): nightly research snapshot"
+                "sha": "6d88657b3b5910b1b5d7bc0ed2b1fcc78e171256",
+                "subject": "chore(release): v0.20.0"
               },
               {
-                "committed_at": "2026-12-23T10:15:46Z",
+                "committed_at": "2026-12-29T18:18:52Z",
                 "outcome": null,
-                "sha": "2751af72ed53e935951c9fb4c5d369e24bdfcf89",
-                "subject": "chore: session close handoff 2026-12-23"
+                "sha": "457567ada0efc5d76a3995ba2f4966178f7984d6",
+                "subject": "refactor(layout): adopt src/core + src/features so the crystal/fluid boundary is real (genesis-48q0)"
               },
               {
-                "committed_at": "2026-12-23T02:33:04Z",
+                "committed_at": "2026-12-29T17:46:31Z",
                 "outcome": null,
-                "sha": "fdcf1ac613469c05b8e2ac8972e275ed584e9b70",
-                "subject": "docs: wire digest spec page and module entries into the book; version pins to 0.18.0"
+                "sha": "2d52d7e874a008f5df1a7dc59bf6e83a2ff4a6fe",
+                "subject": "chore(wai): session close handoff"
               }
             ],
             "schema_version": "brief.v1",
-            "source_hash": "452e6b2af61f0054137359c5469097b07f5efc66ae099e1231af9e7f976963b2",
+            "source_hash": "8b7f3bcfbb1104059067357604f3d5f143ef1eb05aabc6e1ecb4504c852adee0",
             "sources": [
               {
                 "detail": null,
                 "name": "beads",
-                "observed_at": "2026-12-29T17:23:56Z",
+                "observed_at": "2026-12-29T20:51:21Z",
                 "staleness": "fresh",
                 "status": "present"
               },
               {
                 "detail": null,
                 "name": "git",
-                "observed_at": "2026-12-29T13:54:27Z",
+                "observed_at": "2026-12-29T20:19:18Z",
                 "staleness": "fresh",
                 "status": "present"
               },
@@ -319,8 +319,8 @@
             "truncation": {
               "applied": true,
               "omitted_counts": {
-                "in_flight": 32,
-                "next": 40,
+                "in_flight": 33,
+                "next": 41,
                 "recent": 195
               }
             },
@@ -340,7 +340,7 @@
       },
       {
         "name": "bd",
-        "observed_at": "2026-12-29T17:23:58.069358107+00:00",
+        "observed_at": "2026-12-29T20:51:51.738762104+00:00",
         "staleness": "fresh",
         "payload": [
           {
@@ -613,6 +613,44 @@
           },
           {
             "comment_count": 0,
+            "created_at": "2026-12-29T20:50:22Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "The agents-doc contract (genesis-ucv8) exists only as source on this machine. Machine binaries are fresh (cargo bin installs), but: (1) no version bumps/releases for wai, turu, dont, ah, specodelic — every consuming repo's tools.lock still pins contract-less versions, so other machines get nothing; (2) whisper's implementation sits only on feat/ddl-yo1a-arming (3 commits ahead of main, branch owned by a concurrent session); (3) dont's implementation is uncommitted on feat/fleet-pass-0.15.0 behind unresolved .ddl/tools.* merge conflicts (concurrent session); (4) kaya is 13 commits ahead of origin/main unpushed. Deployment path: merge/release each tool (semver bump + CHANGELOG + tag + publish), then ddl upgrade per consuming repo re-locks.",
+            "id": "genesis-hhsy",
+            "issue_type": "bug",
+            "metadata": {
+              "escaped_from": "none",
+              "found_by": "agent"
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "Fleet deployment gap: agents-doc contract is source-only — no releases, whisper/dont unmerged",
+            "updated_at": "2026-12-29T20:51:21Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-29T20:16:09Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "After ddl agents sync re-homed the SPECODELIC:START block (genesis-ucv8): the always bullet lives in the root DDL block and the full rules are a stub at .ddl/agents/specodelic.md — but spk doctor 0.16.1 still warns 'SPECODELIC block: missing — run spk init'. Running spk init would re-create the root block and fight ddl's re-home. spk doctor should treat a present guide stub plus the re-homed always section as the satisfied state, matching docs/standardization.md § Guide Stubs. Same evolution likely applies to the other tools' block-presence checks as the fleet re-homes.",
+            "id": "genesis-vq50",
+            "issue_type": "bug",
+            "metadata": {
+              "escaped_from": "none",
+              "found_by": "agent"
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "spk doctor flags the re-homed SPECODELIC block as missing",
+            "updated_at": "2026-12-29T20:18:15Z"
+          },
+          {
+            "comment_count": 0,
             "created_at": "2026-12-29T17:23:04Z",
             "created_by": "charly vibes",
             "dependency_count": 0,
@@ -648,21 +686,6 @@
             "status": "open",
             "title": "ddl agents sync re-render drops SESSION-PROTOCOL span from AGENTS.md",
             "updated_at": "2026-12-29T17:19:38Z"
-          },
-          {
-            "comment_count": 0,
-            "created_at": "2026-12-29T17:18:01Z",
-            "created_by": "charly vibes",
-            "dependency_count": 0,
-            "dependent_count": 0,
-            "description": "ddl agents sync re-homes a tool's AGENTS.md managed block only when the tool implements the agents-doc contract (docs/standardization.md § The agents-doc contract): '<tool> agents-doc' prints markdown with an optional <!-- always --> section. podras does; wai 0.13.0, turu 0.12.0, dont 0.4.2, ah, specodelic 0.16.0 do not, so their blocks stay in AGENTS.md root and ddl doctor's ddl.repo.blocks check keeps pointing at them. Implement the command in each tool, then run ddl agents sync in genesis.",
-            "id": "genesis-ucv8",
-            "issue_type": "task",
-            "owner": "charly.vibes@proton.me",
-            "priority": 2,
-            "status": "open",
-            "title": "Implement agents-doc contract in wai, turu, dont, ah, specodelic",
-            "updated_at": "2026-12-29T17:18:01Z"
           },
           {
             "acceptance_criteria": "openspec validate add-aix-agent-stubs --type change --strict green; all tasks.md boxes checked; genesis-vibes published with genesis::aix::stubs re-exported; existing aix test suites and 'just aix-gen' self-host stay byte-identical",
@@ -1980,19 +2003,19 @@
       },
       {
         "name": "git",
-        "observed_at": "2026-12-29T17:23:58.083461003+00:00",
+        "observed_at": "2026-12-29T20:51:51.755796468+00:00",
         "staleness": "fresh",
         "payload": {
           "ahead": 0,
           "behind": 0,
           "branch": "main",
-          "dirty_files": 31,
+          "dirty_files": 8,
           "upstream_detail": null
         }
       },
       {
         "name": "openspec",
-        "observed_at": "2026-12-29T17:23:58.427918115+00:00",
+        "observed_at": "2026-12-29T20:51:51.937322208+00:00",
         "staleness": "fresh",
         "payload": {
           "active_changes": 7,
