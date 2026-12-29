@@ -3,6 +3,28 @@
 All notable changes to `genesis-vibes` are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.20.0] — 2026-12-29
+
+### Added
+
+- **`genesis::core` and `genesis::features` module namespaces**: the
+  crystal/fluid layout — shared substrate (`config`, `digest`, `doctor`,
+  `envelope`, `evals`, `feedback`, `fixture`, `fs`, `git`,
+  `managed_block`, `suggestions`, `suite_linter`, `testutil`,
+  `artifact_contract`, `discovery`) under `core`, and independently
+  consumable capabilities (`aix`, `cli`, `conformance`, `git_hooks`,
+  `guide`, `scaffold`, `status`, `update_check`) under `features`.
+  The boundary (features may use core and their own subtree, never each
+  other) is enforced in-tree by pretender `[[boundaries]]` gate mode.
+
+### Fixed
+
+- **`genesis::aix::stubs` is actually public now**: the 0.19.0 entry
+  documented the path, but `mod stubs` shipped private — its own doctest
+  (`use genesis::aix::stubs::{render_stub, …}`) could never compile. The
+  module declaration is `pub`; `just test` (plain `cargo test`) passes
+  its 26 doctests.
+
 ## [0.19.0] — 2026-12-29
 
 ### Added

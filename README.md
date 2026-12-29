@@ -79,14 +79,14 @@ crate's dependencies:
 
 ```toml
 [dependencies]
-genesis-vibes = "0.19"
+genesis-vibes = "0.20"
 ```
 
 Or use a git dependency for bleeding-edge changes:
 
 ```toml
 [dependencies]
-genesis-vibes = { git = "git@cv:charly-vibes/genesis.git", tag = "v0.19.0" }
+genesis-vibes = { git = "git@cv:charly-vibes/genesis.git", tag = "v0.20.0" }
 ```
 
 ## Quick start

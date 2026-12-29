@@ -183,30 +183,33 @@ fn version_pins_match_manifest() {
     let pin = format!("genesis-vibes = \"{major_minor}\"");
     let tag_pin = format!("tag = \"v{full}\"");
 
-    let readme = read("README.md");
-    let getting_started = read("docs/src/getting-started.md");
-
-    let mut problems = Vec::new();
-    for (path, content) in [
-        ("README.md", readme.as_str()),
-        ("docs/src/getting-started.md", getting_started.as_str()),
-    ] {
-        if let Some(problem) = check_version_pin(path, content, &pin, &full) {
-            problems.push(problem);
-        }
-    }
-    // at least one of README/getting-started documents the git-tag variant
-    if !readme.contains(&tag_pin) && !getting_started.contains(&tag_pin) {
-        problems.push(format!(
-            "no git-tag pin `{tag_pin}` in README.md or docs/getting-started.md"
-        ));
-    }
+    let problems = pin_problems(&pin, &full, &tag_pin);
 
     assert!(
         problems.is_empty(),
         "version pins drifted from the manifest:\n{}",
         problems.join("\n")
     );
+}
+
+/// Missing install pins per documented file, plus the missing git-tag pin.
+fn pin_problems(pin: &str, full: &str, tag_pin: &str) -> Vec<String> {
+    let mut problems: Vec<String> = [("README.md", "docs/src/getting-started.md")]
+        .iter()
+        .filter_map(|&(path, _)| check_version_pin(path, &read(path), pin, full))
+        .collect();
+    // at least one of README/getting-started documents the git-tag variant
+    if missing_tag_pin(tag_pin) {
+        problems.push(format!(
+            "no git-tag pin `{tag_pin}` in README.md or docs/getting-started.md"
+        ));
+    }
+    problems
+}
+
+/// Whether neither documented file carries the git-tag install variant.
+fn missing_tag_pin(tag_pin: &str) -> bool {
+    !read("README.md").contains(tag_pin) && !read("docs/src/getting-started.md").contains(tag_pin)
 }
 
 fn check_version_pin(path: &str, content: &str, pin: &str, full: &str) -> Option<String> {
