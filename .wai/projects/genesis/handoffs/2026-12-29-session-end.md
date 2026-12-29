@@ -45,54 +45,37 @@ phase: research
 ### open_issues
 
 ```
-○ genesis-ntg P0 Epic: Agent Value Alignment — cross-cutting findings across all 7 tools
-├── ○ genesis-ntg.1 P0 va-l1: falsifiable value propositions across the 7 tool repos
-├── ○ genesis-ntg.2 P0 va-l2: behavioral charter (prohibitions, escalation, scope) for the suite
-├── ○ genesis-ntg.3 P0 va-l3: Goal Sandwich + prohibitions + escalation in runtime AGENTS.md
-├── ○ genesis-ntg.4 P0 va-l4: behavioral eval suite per tool (outcome achievement, not output shape)
-├── ○ genesis-ntg.5 P0 va-l4: alignment observability — drift detection + decay dashboard
-└── ○ genesis-ntg.6 P0 va-integration: shared vocabulary + traceability matrix + verbatim propagation
-○ genesis-3ps P2 CI eval-gate: wire receipt check + scenario replay into downstream CI
-○ genesis-8rr P2 [bug] ConfigFile read/write never join repo_root — cwd leak (P3a)
-○ genesis-a3k P2 add-artifact-provenance: CI eval-gate recipe — scenario replay as merge check for AIX-artifact changes
-○ genesis-aboz P2 [bug] ddl agents sync re-render drops SESSION-PROTOCOL span from AGENTS.md
-○ genesis-b5r P2 P2 ledger-shrink: dulce-de-leche — burn down 279 grandfathered pretender findings
-├── ○ genesis-b5r.1 P2 dulce-de-leche ledger-shrink: function_lines_max (91 finding(s))
-├── ○ genesis-b5r.2 P2 dulce-de-leche ledger-shrink: unwraps (39 finding(s))
-├── ○ genesis-b5r.3 P2 dulce-de-leche ledger-shrink: params_max (36 finding(s))
-├── ○ genesis-b5r.4 P2 dulce-de-leche ledger-shrink: abc_max (26 finding(s))
-├── ○ genesis-b5r.5 P2 dulce-de-leche ledger-shrink: file_lines (24 finding(s))
-├── ○ genesis-b5r.6 P2 dulce-de-leche ledger-shrink: cyclomatic_max (15 finding(s))
-├── ○ genesis-b5r.7 P2 dulce-de-leche ledger-shrink: mock_count (13 finding(s))
-├── ○ genesis-b5r.8 P2 dulce-de-leche ledger-shrink: cognitive_max (11 finding(s))
-├── ○ genesis-b5r.9 P2 dulce-de-leche ledger-shrink: mut_ratio (9 finding(s))
-├── ○ genesis-b5r.10 P2 dulce-de-leche ledger-shrink: nesting_max (7 finding(s))
-└── ○ genesis-b5r.11 P2 dulce-de-leche ledger-shrink: min_assertions+lazy_cluster+bool_cluster tail (3 finding(s))
-○ genesis-dhh P2 [bug] All-default config write produces empty string that read() rejects (P3)
-○ genesis-ei3 P2 P2 ledger-shrink: vampiro — burn down 496 grandfathered pretender findings
-├── ○ genesis-ei3.1 P2 vampiro ledger-shrink: function_lines_max (156 finding(s))
-├── ○ genesis-ei3.2 P2 vampiro ledger-shrink: params_max (56 finding(s))
-├── ○ genesis-ei3.3 P2 vampiro ledger-shrink: min_assertions (44 finding(s))
-├── ○ genesis-ei3.4 P2 vampiro ledger-shrink: unwraps (43 finding(s))
-├── ○ genesis-ei3.5 P2 vampiro ledger-shrink: abc_max (37 finding(s))
-├── ○ genesis-ei3.6 P2 vampiro ledger-shrink: nesting_max (36 finding(s))
-├── ○ genesis-ei3.7 P2 vampiro ledger-shrink: cognitive_max (32 finding(s))
-├── ○ genesis-ei3.8 P2 vampiro ledger-shrink: file_lines (30 finding(s))
-├── ○ genesis-ei3.9 P2 vampiro ledger-shrink: cyclomatic_max (25 finding(s))
-├── ○ genesis-ei3.10 P2 vampiro ledger-shrink: mut_ratio (15 finding(s))
-├── ○ genesis-ei3.11 P2 vampiro ledger-shrink: lazy_cluster (13 finding(s))
-└── ○ genesis-ei3.12 P2 vampiro ledger-shrink: excessive_fields+mock_count+void_mutator tail (9 finding(s))
-○ genesis-fkt P2 [epic] add-artifact-provenance: per-repo adoption — managed-block footers + drift lint (wai, dont, pretender, testaruda)
-○ genesis-ga01 P2 [bug] ddl-brief-drift tree guard races ddl-close-evidence re-export under lefthook parallel: true
-○ genesis-gjr P2 [bug] Envelope derived Deserialize bypasses remediation invariant (P1b)
-○ genesis-j2x P2 [bug] Managed-block splice: quoted/stray markers corrupt surrounding content (P2b/c/d)
-○ genesis-kurh P2 Implement openspec change add-aix-agent-stubs (genesis::aix::stubs)
-○ genesis-mxs P2 native .ddl/genesis/ state lookup (ddl DDL-5e98.3.8)
-○ genesis-tpf P2 [epic] Add shared git interface module to genesis
-○ genesis-ucv8 P2 Implement agents-doc contract in wai, turu, dont, ah, specodelic
+○ testaruda-2t3n P1 docs: apply README front-door standard v0.4 (§5.1)
+○ testaruda-a7ug P1 [epic] epic: EGRP Phase-3 pilot product repo — e2e tier + scheduled mutation CI
+└── ○ testaruda-a7ug.2 P2 CI: scheduled weekly mutation testing, non-blocking; surviving mutants → tickets with found_by=canary (EGRP Q9)
+○ testaruda-g45m P1 Implement Hegel property tests
+○ testaruda-jink P1 [epic] Adopt kaya: research record as the single source of truth
+├── ○ testaruda-jink.1 P1 Bootstrap kaya record: inventory, seed, capture recipe, kaya check green locally
+├── ○ testaruda-jink.5 P1 kaya record gates: hooks, CI parity, record-lag
+├── ○ testaruda-jink.6 P1 kaya publication: generated dossier in docs + link check
+└── ○ testaruda-jink.7 P1 kaya SSOT cutover: versions.ddl.toml pin + duplicate-doc retirement
+○ testaruda-lsz1 P1 Research: Hegel property-based testing plan (antithesis-research)
+○ testaruda-13kc P2 Reconcile TIA-ADAPT-018 spec drift: clojure node ids/suite kind
+○ testaruda-47ws P2 Docs workflow fails on tag pushes: github-pages environment protection rejects tag-triggered deploys
+○ testaruda-55zy P2 Adapter crate versions don't ride workspace releases — drift checks blind to adapter fixes
+○ testaruda-7tip P2 Dual-format decision: 21 deployed specs are plain openspec format (specodelic block now present, lint skips all)
+○ testaruda-cdf8 P2 Fleet re-lock sweep: consume the released agents-doc versions in every repo
+○ testaruda-jr4k P2 [bug] spk doctor flags the re-homed SPECODELIC block as missing
+○ testaruda-osfk P2 Adopt the exit-20 hook adapter in the fleet hooks (genesis, pretender, espectacular)
+○ testaruda-p382 P2 MAJOR: adopt ErrorRecord::new (genesis 0.14) — capture stderr message in feedback records
+○ testaruda-p7m0 P2 adoption: genesis provenance footer + ManagedBlockDrift drift lint
+○ testaruda-svp7 P2 native .ddl/testaruda/ state lookup (ddl DDL-5e98.3.8)
+○ testaruda-xcgs P2 [bug] Execute safe full-suite fallback consistently across output formats
+○ testaruda-xo6p P2 [bug] [bug] rust adapter discovery misses pub(crate)/pub fn test fns and attribute-stacked tests — 84 fns across 6 repos never discovered
+○ testaruda-yo3i P2 Choose and approve a full-suite fallback contract for unavailable adapter evidence
+○ testaruda-71ws P3 [feature] clojure adapter emits no source_edges — indirect-dep selection blind for clojure
+○ testaruda-di1s P3 openspec 1.x upgrade blocked: 8 validation failures under @fission-ai/openspec@1.14.2
+○ testaruda-r9ce P3 [backlog] genesis upgrade: pin 0.8.x, latest is 0.13.1 (gh-70 et al.)
+○ testaruda-5q1 P4 Engine scale-up: DBSP, migration, store independence (TIA-ENG-013..016)
+○ testaruda-cwu P4 Composability: multi-repo, remote cache, shard plan (TIA-COMP-005..012)
 
 --------------------------------------------------------------------------------
-Total: 45 issues (45 open, 0 in progress)
+Total: 28 issues (28 open, 0 in progress)
 
 Status: ○ open  ◐ in_progress  ● blocked  ✓ closed  ❄ deferred
 Priority: P0–P4 (label only; not a status icon)

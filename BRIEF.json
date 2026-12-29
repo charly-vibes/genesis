@@ -6,19 +6,19 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-29",
-    "generated_at": "2026-12-29T20:51:50.413508317Z",
+    "generated_at": "2026-12-29T23:25:51.805402790Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-12-29T20:51:21Z",
+        "observed_at": "2026-12-29T23:24:15Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-29T20:19:18Z",
+        "observed_at": "2026-12-29T21:28:02Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -52,205 +52,276 @@
     "focus": [],
     "in_flight": [
       {
-        "id": "genesis-ntg",
-        "title": "Epic: Agent Value Alignment — cross-cutting findings across all 7 tools",
+        "id": "testaruda-2t3n",
+        "title": "docs: apply README front-door standard v0.4 (§5.1)",
         "status": "open",
-        "priority": 0,
+        "priority": 1,
         "blocked_by": [],
-        "age_days": 150,
+        "age_days": 43,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-ntg.1",
-        "title": "va-l1: falsifiable value propositions across the 7 tool repos",
+        "id": "testaruda-a7ug",
+        "title": "epic: EGRP Phase-3 pilot product repo — e2e tier + scheduled mutation CI",
         "status": "open",
-        "priority": 0,
+        "priority": 1,
         "blocked_by": [],
-        "age_days": 26,
+        "age_days": 18,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-ntg.2",
-        "title": "va-l2: behavioral charter (prohibitions, escalation, scope) for the suite",
-        "status": "open",
-        "priority": 0,
+        "id": "testaruda-a7ug.1",
+        "title": "adopt `just e2e` slice 1: fresh-clone + random-order suite probes (EGRP G12 pilot)",
+        "status": "blocked",
+        "priority": 1,
         "blocked_by": [],
-        "age_days": 26,
+        "age_days": 18,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-ntg.3",
-        "title": "va-l3: Goal Sandwich + prohibitions + escalation in runtime AGENTS.md",
-        "status": "open",
-        "priority": 0,
-        "blocked_by": [],
-        "age_days": 26,
+        "id": "testaruda-a7ug.3",
+        "title": "adopt `just e2e` slice 2: CLI surface contract + large-repo scale probe (EGRP G11/G12 pilot)",
+        "status": "blocked",
+        "priority": 1,
+        "blocked_by": [
+          "testaruda-a7ug.1"
+        ],
+        "age_days": 18,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-ntg.4",
-        "title": "va-l4: behavioral eval suite per tool (outcome achievement, not output shape)",
-        "status": "open",
-        "priority": 0,
-        "blocked_by": [],
-        "age_days": 26,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "genesis-ntg.5",
-        "title": "va-l4: alignment observability — drift detection + decay dashboard",
-        "status": "open",
-        "priority": 0,
-        "blocked_by": [],
-        "age_days": 26,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "genesis-ntg.6",
-        "title": "va-integration: shared vocabulary + traceability matrix + verbatim propagation",
-        "status": "open",
-        "priority": 0,
-        "blocked_by": [],
-        "age_days": 26,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "genesis-3ps",
-        "title": "CI eval-gate: wire receipt check + scenario replay into downstream CI",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 89,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "genesis-8rr",
-        "title": "ConfigFile read/write never join repo_root — cwd leak (P3a)",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 26,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "genesis-a3k",
-        "title": "add-artifact-provenance: CI eval-gate recipe — scenario replay as merge check for AIX-artifact changes",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 89,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "genesis-aboz",
-        "title": "ddl agents sync re-render drops SESSION-PROTOCOL span from AGENTS.md",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "genesis-b5r",
-        "title": "P2 ledger-shrink: dulce-de-leche — burn down 279 grandfathered pretender findings",
-        "status": "open",
-        "priority": 2,
+        "id": "testaruda-fh8s",
+        "title": "P1: Upgrade value proposition to falsifiable VP in README, AGENTS.md, openspec",
+        "status": "in_progress",
+        "priority": 1,
         "blocked_by": [],
         "age_days": 32,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-b5r.1",
-        "title": "dulce-de-leche ledger-shrink: function_lines_max (91 finding(s))",
+        "id": "testaruda-g45m",
+        "title": "Implement Hegel property tests",
         "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 26,
+        "priority": 1,
+        "blocked_by": [
+          "testaruda-lsz1"
+        ],
+        "age_days": 43,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-b5r.10",
-        "title": "dulce-de-leche ledger-shrink: nesting_max (7 finding(s))",
+        "id": "testaruda-jink",
+        "title": "Adopt kaya: research record as the single source of truth",
         "status": "open",
-        "priority": 2,
+        "priority": 1,
         "blocked_by": [],
-        "age_days": 26,
+        "age_days": 34,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-b5r.11",
-        "title": "dulce-de-leche ledger-shrink: min_assertions+lazy_cluster+bool_cluster tail (3 finding(s))",
+        "id": "testaruda-jink.1",
+        "title": "Bootstrap kaya record: inventory, seed, capture recipe, kaya check green locally",
+        "status": "open",
+        "priority": 1,
+        "blocked_by": [],
+        "age_days": 34,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "testaruda-jink.5",
+        "title": "kaya record gates: hooks, CI parity, record-lag",
+        "status": "open",
+        "priority": 1,
+        "blocked_by": [
+          "testaruda-jink.1"
+        ],
+        "age_days": 34,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "testaruda-jink.6",
+        "title": "kaya publication: generated dossier in docs + link check",
+        "status": "open",
+        "priority": 1,
+        "blocked_by": [
+          "testaruda-jink.5"
+        ],
+        "age_days": 34,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "testaruda-jink.7",
+        "title": "kaya SSOT cutover: versions.ddl.toml pin + duplicate-doc retirement",
+        "status": "open",
+        "priority": 1,
+        "blocked_by": [
+          "testaruda-jink.6"
+        ],
+        "age_days": 34,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "testaruda-lsz1",
+        "title": "Research: Hegel property-based testing plan (antithesis-research)",
+        "status": "open",
+        "priority": 1,
+        "blocked_by": [],
+        "age_days": 43,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "testaruda-13kc",
+        "title": "Reconcile TIA-ADAPT-018 spec drift: clojure node ids/suite kind",
         "status": "open",
         "priority": 2,
         "blocked_by": [],
-        "age_days": 26,
+        "age_days": 29,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "testaruda-47ws",
+        "title": "Docs workflow fails on tag pushes: github-pages environment protection rejects tag-triggered deploys",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 76,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "testaruda-55zy",
+        "title": "Adapter crate versions don't ride workspace releases — drift checks blind to adapter fixes",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 29,
         "reason": null,
         "confirmed_at": null
       }
     ],
-    "blocked": [],
+    "blocked": [
+      {
+        "id": "testaruda-a7ug.3",
+        "title": "adopt `just e2e` slice 2: CLI surface contract + large-repo scale probe (EGRP G11/G12 pilot)",
+        "status": "blocked",
+        "priority": 1,
+        "blocked_by": [
+          "testaruda-a7ug.1"
+        ],
+        "age_days": 18,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "testaruda-g45m",
+        "title": "Implement Hegel property tests",
+        "status": "open",
+        "priority": 1,
+        "blocked_by": [
+          "testaruda-lsz1"
+        ],
+        "age_days": 43,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "testaruda-jink.5",
+        "title": "kaya record gates: hooks, CI parity, record-lag",
+        "status": "open",
+        "priority": 1,
+        "blocked_by": [
+          "testaruda-jink.1"
+        ],
+        "age_days": 34,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "testaruda-jink.6",
+        "title": "kaya publication: generated dossier in docs + link check",
+        "status": "open",
+        "priority": 1,
+        "blocked_by": [
+          "testaruda-jink.5"
+        ],
+        "age_days": 34,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "testaruda-jink.7",
+        "title": "kaya SSOT cutover: versions.ddl.toml pin + duplicate-doc retirement",
+        "status": "open",
+        "priority": 1,
+        "blocked_by": [
+          "testaruda-jink.6"
+        ],
+        "age_days": 34,
+        "reason": null,
+        "confirmed_at": null
+      }
+    ],
     "next": [
       {
-        "id": "genesis-ntg",
-        "title": "Epic: Agent Value Alignment — cross-cutting findings across all 7 tools",
+        "id": "testaruda-2t3n",
+        "title": "docs: apply README front-door standard v0.4 (§5.1)",
         "status": "open",
-        "priority": 0,
+        "priority": 1,
         "blocked_by": [],
-        "age_days": 150,
+        "age_days": 43,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-ntg.1",
-        "title": "va-l1: falsifiable value propositions across the 7 tool repos",
+        "id": "testaruda-a7ug",
+        "title": "epic: EGRP Phase-3 pilot product repo — e2e tier + scheduled mutation CI",
         "status": "open",
-        "priority": 0,
+        "priority": 1,
         "blocked_by": [],
-        "age_days": 26,
+        "age_days": 18,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-ntg.2",
-        "title": "va-l2: behavioral charter (prohibitions, escalation, scope) for the suite",
+        "id": "testaruda-jink",
+        "title": "Adopt kaya: research record as the single source of truth",
         "status": "open",
-        "priority": 0,
+        "priority": 1,
         "blocked_by": [],
-        "age_days": 26,
+        "age_days": 34,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-ntg.3",
-        "title": "va-l3: Goal Sandwich + prohibitions + escalation in runtime AGENTS.md",
+        "id": "testaruda-jink.1",
+        "title": "Bootstrap kaya record: inventory, seed, capture recipe, kaya check green locally",
         "status": "open",
-        "priority": 0,
+        "priority": 1,
         "blocked_by": [],
-        "age_days": 26,
+        "age_days": 34,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "genesis-ntg.4",
-        "title": "va-l4: behavioral eval suite per tool (outcome achievement, not output shape)",
+        "id": "testaruda-lsz1",
+        "title": "Research: Hegel property-based testing plan (antithesis-research)",
         "status": "open",
-        "priority": 0,
+        "priority": 1,
         "blocked_by": [],
-        "age_days": 26,
+        "age_days": 43,
         "reason": null,
         "confirmed_at": null
       }
@@ -258,6 +329,18 @@
     "parked": [],
     "needs_retriage": [],
     "recent": [
+      {
+        "sha": "f076635b352f83e7d670ebf7b146b2c47303093a",
+        "committed_at": "2026-12-29T21:28:02Z",
+        "subject": "beads: record the five agents-doc releases (wai/whisper/dont/espectacular/specodelic)",
+        "outcome": null
+      },
+      {
+        "sha": "ecf29696357e8945d9fd8da4179cc4ac06f97a0f",
+        "committed_at": "2026-12-29T20:51:51Z",
+        "subject": "beads: file fleet deployment gap for the agents-doc contract (genesis-hhsy)",
+        "outcome": null
+      },
       {
         "sha": "d71414eec2f6b479a8bf6e679a50d73f01d4082a",
         "committed_at": "2026-12-29T20:19:18Z",
@@ -275,18 +358,6 @@
         "committed_at": "2026-12-29T18:55:10Z",
         "subject": "chore(release): v0.20.0",
         "outcome": null
-      },
-      {
-        "sha": "457567ada0efc5d76a3995ba2f4966178f7984d6",
-        "committed_at": "2026-12-29T18:18:52Z",
-        "subject": "refactor(layout): adopt src/core + src/features so the crystal/fluid boundary is real (genesis-48q0)",
-        "outcome": null
-      },
-      {
-        "sha": "2d52d7e874a008f5df1a7dc59bf6e83a2ff4a6fe",
-        "committed_at": "2026-12-29T17:46:31Z",
-        "subject": "chore(wai): session close handoff",
-        "outcome": null
       }
     ],
     "health": {
@@ -295,7 +366,7 @@
       "signals": [
         {
           "kind": "orphan_commits",
-          "reason": "20 commits in the 14-day window link no tracker id or open work-item path: 01f4dd8b3f65016d546d201d175f04f261e81200 (fix(tools): make ddl doctor fully green (0 fail / 0 warn across 51 checks)); 108fbf5c637ee9ce44a6f22f2f86040d6eb7d042 (chore(record): nightly research snapshot); 18172be141ab352342c182b71f71395090197c41 (openspec: tick implemented tasks; with_receipt doctest uses typed evidence); 2335d9806acc27817dd1e3712664bea67e5008fa (chore(record): nightly research snapshot); 2751af72ed53e935951c9fb4c5d369e24bdfcf89 (chore: session close handoff 2026-12-23); 2d52d7e874a008f5df1a7dc59bf6e83a2ff4a6fe (chore(wai): session close handoff); 48f3810638b20dc96dccb76988e21a76ff7baac1 (artifact-contract: DeclaredArtifact is a strict single-key tag); 5c9a3938aef0cf0666fd0bbbf21b4c1371a8fab2 (openspec: revise tagged-digest, strict-artifact, typed-evidence proposals); 691882279bb403628c4ddad917838b69cc097f57 (envelope: typed receipt evidence (file/commit/command)); 6d88657b3b5910b1b5d7bc0ed2b1fcc78e171256 (chore(release): v0.20.0); 843454582bc0e87b26eca0b5f8ea0347d7fb6825 (chore(wai): session close handoff); 860c2397249239507675f2a2086dfb0ebbeb6c1f (feedback: repro_hash pinned to FNV-1a 64); d04cf0a787975d7c4e82b1a6fb9592757e48661e (contracts: change-scoped contract TOMLs for the three openspec changes); d3224ce241ec811e534248f292261db7f8abc6c1 (discovery: register/unregister refuse to overwrite an unparseable manifest); da46fc15d0e3f9bb2f6fa4a95fa7d91146c8a489 (openspec: propose tagged digest, strict artifact tags, typed receipt evidence); dbcfc76213e56aa72c5fb063acd3ddaab66da0f6 (digest: algorithm-tagged Digest value; footer hash named in managed-block and aix); e9eaa75be16b1664eb23c59d98a26b6ae21354dd (contracts+docs: change-scoped contract TOMLs; lenient/strict rule; 0.18.0 release notes); fae9667ce4bb9f1fbb33fc2fefd36df18125d9e7 (openspec: archive digest, strict-artifact and typed-evidence changes); fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d (beads: export add-aix-agent-stubs ticket closure); fdcf1ac613469c05b8e2ac8972e275ed584e9b70 (docs: wire digest spec page and module entries into the book; version pins to 0.18.0)"
+          "reason": "26 commits in the 14-day window link no tracker id or open work-item path: 01f4dd8b3f65016d546d201d175f04f261e81200 (fix(tools): make ddl doctor fully green (0 fail / 0 warn across 51 checks)); 108fbf5c637ee9ce44a6f22f2f86040d6eb7d042 (chore(record): nightly research snapshot); 18172be141ab352342c182b71f71395090197c41 (openspec: tick implemented tasks; with_receipt doctest uses typed evidence); 2335d9806acc27817dd1e3712664bea67e5008fa (chore(record): nightly research snapshot); 2751af72ed53e935951c9fb4c5d369e24bdfcf89 (chore: session close handoff 2026-12-23); 2d52d7e874a008f5df1a7dc59bf6e83a2ff4a6fe (chore(wai): session close handoff); 457567ada0efc5d76a3995ba2f4966178f7984d6 (refactor(layout): adopt src/core + src/features so the crystal/fluid boundary is real (genesis-48q0)); 48f3810638b20dc96dccb76988e21a76ff7baac1 (artifact-contract: DeclaredArtifact is a strict single-key tag); 5c613315e72728658cebb67c92b2108d22926b0d (fix(pretender): scope scan past Python so boundaries stop failing closed (genesis-scq2)); 5c9a3938aef0cf0666fd0bbbf21b4c1371a8fab2 (openspec: revise tagged-digest, strict-artifact, typed-evidence proposals); 691882279bb403628c4ddad917838b69cc097f57 (envelope: typed receipt evidence (file/commit/command)); 6d88657b3b5910b1b5d7bc0ed2b1fcc78e171256 (chore(release): v0.20.0); 774882dbef440bb605ee00865e70db6181f1a8f8 (aix: genesis::aix::stubs agent stub lifecycle (genesis-vibes 0.19.0)); 843454582bc0e87b26eca0b5f8ea0347d7fb6825 (chore(wai): session close handoff); 860c2397249239507675f2a2086dfb0ebbeb6c1f (feedback: repro_hash pinned to FNV-1a 64); d04cf0a787975d7c4e82b1a6fb9592757e48661e (contracts: change-scoped contract TOMLs for the three openspec changes); d3224ce241ec811e534248f292261db7f8abc6c1 (discovery: register/unregister refuse to overwrite an unparseable manifest); d71414eec2f6b479a8bf6e679a50d73f01d4082a (feat(agents): re-home all tool blocks into ddl guides via the agents-doc contract (genesis-ucv8)); da46fc15d0e3f9bb2f6fa4a95fa7d91146c8a489 (openspec: propose tagged digest, strict artifact tags, typed receipt evidence); dbcfc76213e56aa72c5fb063acd3ddaab66da0f6 (digest: algorithm-tagged Digest value; footer hash named in managed-block and aix); e9eaa75be16b1664eb23c59d98a26b6ae21354dd (contracts+docs: change-scoped contract TOMLs; lenient/strict rule; 0.18.0 release notes); ecf29696357e8945d9fd8da4179cc4ac06f97a0f (beads: file fleet deployment gap for the agents-doc contract (genesis-hhsy)); f076635b352f83e7d670ebf7b146b2c47303093a (beads: record the five agents-doc releases (wai/whisper/dont/espectacular/specodelic)); fae9667ce4bb9f1fbb33fc2fefd36df18125d9e7 (openspec: archive digest, strict-artifact and typed-evidence changes); fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d (beads: export add-aix-agent-stubs ticket closure); fdcf1ac613469c05b8e2ac8972e275ed584e9b70 (docs: wire digest spec page and module entries into the book; version pins to 0.18.0)"
         },
         {
           "kind": "spec_change_without_bead",
@@ -303,18 +374,19 @@
         }
       ],
       "owner": null,
-      "reason": "orphan_commits: 20 commits in the 14-day window link no tracker id or open work-item path: 01f4dd8b3f65016d546d201d175f04f261e81200 (fix(tools): make ddl doctor fully green (0 fail / 0 warn across 51 checks)); 108fbf5c637ee9ce44a6f22f2f86040d6eb7d042 (chore(record): nightly research snapshot); 18172be141ab352342c182b71f71395090197c41 (openspec: tick implemented tasks; with_receipt doctest uses typed evidence); 2335d9806acc27817dd1e3712664bea67e5008fa (chore(record): nightly research snapshot); 2751af72ed53e935951c9fb4c5d369e24bdfcf89 (chore: session close handoff 2026-12-23); 2d52d7e874a008f5df1a7dc59bf6e83a2ff4a6fe (chore(wai): session close handoff); 48f3810638b20dc96dccb76988e21a76ff7baac1 (artifact-contract: DeclaredArtifact is a strict single-key tag); 5c9a3938aef0cf0666fd0bbbf21b4c1371a8fab2 (openspec: revise tagged-digest, strict-artifact, typed-evidence proposals); 691882279bb403628c4ddad917838b69cc097f57 (envelope: typed receipt evidence (file/commit/command)); 6d88657b3b5910b1b5d7bc0ed2b1fcc78e171256 (chore(release): v0.20.0); 843454582bc0e87b26eca0b5f8ea0347d7fb6825 (chore(wai): session close handoff); 860c2397249239507675f2a2086dfb0ebbeb6c1f (feedback: repro_hash pinned to FNV-1a 64); d04cf0a787975d7c4e82b1a6fb9592757e48661e (contracts: change-scoped contract TOMLs for the three openspec changes); d3224ce241ec811e534248f292261db7f8abc6c1 (discovery: register/unregister refuse to overwrite an unparseable manifest); da46fc15d0e3f9bb2f6fa4a95fa7d91146c8a489 (openspec: propose tagged digest, strict artifact tags, typed receipt evidence); dbcfc76213e56aa72c5fb063acd3ddaab66da0f6 (digest: algorithm-tagged Digest value; footer hash named in managed-block and aix); e9eaa75be16b1664eb23c59d98a26b6ae21354dd (contracts+docs: change-scoped contract TOMLs; lenient/strict rule; 0.18.0 release notes); fae9667ce4bb9f1fbb33fc2fefd36df18125d9e7 (openspec: archive digest, strict-artifact and typed-evidence changes); fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d (beads: export add-aix-agent-stubs ticket closure); fdcf1ac613469c05b8e2ac8972e275ed584e9b70 (docs: wire digest spec page and module entries into the book; version pins to 0.18.0); spec_change_without_bead: openspec changes link no tracker id: `add-aix-agent-stubs` changed 0 days ago"
+      "reason": "orphan_commits: 26 commits in the 14-day window link no tracker id or open work-item path: 01f4dd8b3f65016d546d201d175f04f261e81200 (fix(tools): make ddl doctor fully green (0 fail / 0 warn across 51 checks)); 108fbf5c637ee9ce44a6f22f2f86040d6eb7d042 (chore(record): nightly research snapshot); 18172be141ab352342c182b71f71395090197c41 (openspec: tick implemented tasks; with_receipt doctest uses typed evidence); 2335d9806acc27817dd1e3712664bea67e5008fa (chore(record): nightly research snapshot); 2751af72ed53e935951c9fb4c5d369e24bdfcf89 (chore: session close handoff 2026-12-23); 2d52d7e874a008f5df1a7dc59bf6e83a2ff4a6fe (chore(wai): session close handoff); 457567ada0efc5d76a3995ba2f4966178f7984d6 (refactor(layout): adopt src/core + src/features so the crystal/fluid boundary is real (genesis-48q0)); 48f3810638b20dc96dccb76988e21a76ff7baac1 (artifact-contract: DeclaredArtifact is a strict single-key tag); 5c613315e72728658cebb67c92b2108d22926b0d (fix(pretender): scope scan past Python so boundaries stop failing closed (genesis-scq2)); 5c9a3938aef0cf0666fd0bbbf21b4c1371a8fab2 (openspec: revise tagged-digest, strict-artifact, typed-evidence proposals); 691882279bb403628c4ddad917838b69cc097f57 (envelope: typed receipt evidence (file/commit/command)); 6d88657b3b5910b1b5d7bc0ed2b1fcc78e171256 (chore(release): v0.20.0); 774882dbef440bb605ee00865e70db6181f1a8f8 (aix: genesis::aix::stubs agent stub lifecycle (genesis-vibes 0.19.0)); 843454582bc0e87b26eca0b5f8ea0347d7fb6825 (chore(wai): session close handoff); 860c2397249239507675f2a2086dfb0ebbeb6c1f (feedback: repro_hash pinned to FNV-1a 64); d04cf0a787975d7c4e82b1a6fb9592757e48661e (contracts: change-scoped contract TOMLs for the three openspec changes); d3224ce241ec811e534248f292261db7f8abc6c1 (discovery: register/unregister refuse to overwrite an unparseable manifest); d71414eec2f6b479a8bf6e679a50d73f01d4082a (feat(agents): re-home all tool blocks into ddl guides via the agents-doc contract (genesis-ucv8)); da46fc15d0e3f9bb2f6fa4a95fa7d91146c8a489 (openspec: propose tagged digest, strict artifact tags, typed receipt evidence); dbcfc76213e56aa72c5fb063acd3ddaab66da0f6 (digest: algorithm-tagged Digest value; footer hash named in managed-block and aix); e9eaa75be16b1664eb23c59d98a26b6ae21354dd (contracts+docs: change-scoped contract TOMLs; lenient/strict rule; 0.18.0 release notes); ecf29696357e8945d9fd8da4179cc4ac06f97a0f (beads: file fleet deployment gap for the agents-doc contract (genesis-hhsy)); f076635b352f83e7d670ebf7b146b2c47303093a (beads: record the five agents-doc releases (wai/whisper/dont/espectacular/specodelic)); fae9667ce4bb9f1fbb33fc2fefd36df18125d9e7 (openspec: archive digest, strict-artifact and typed-evidence changes); fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d (beads: export add-aix-agent-stubs ticket closure); fdcf1ac613469c05b8e2ac8972e275ed584e9b70 (docs: wire digest spec page and module entries into the book; version pins to 0.18.0); spec_change_without_bead: openspec changes link no tracker id: `add-aix-agent-stubs` changed 0 days ago"
     },
     "truncation": {
       "applied": true,
       "omitted_counts": {
-        "in_flight": 33,
-        "next": 41,
+        "blocked": 1,
+        "in_flight": 16,
+        "next": 18,
         "recent": 195
       }
     },
-    "head_sha": "d71414eec2f6b479a8bf6e679a50d73f01d4082a",
-    "source_hash": "8b7f3bcfbb1104059067357604f3d5f143ef1eb05aabc6e1ecb4504c852adee0",
+    "head_sha": "f076635b352f83e7d670ebf7b146b2c47303093a",
+    "source_hash": "b19edd616ea962b9f437f468b2de96ef61c9cd9a0ac5e56aa4c831dfd05cacc9",
     "warnings": []
   },
   "warnings": [],
