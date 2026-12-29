@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use genesis::git::{self, EnvPolicy, GitError, GitOutput};
 
 /// Source of the `git` module, inspected for write-path commands.
-const GIT_SRC: &str = include_str!("../src/git.rs");
+const GIT_SRC: &str = include_str!("../src/core/git.rs");
 
 /// Compile-checked shapes of the plain read-only query surface.
 fn assert_read_only_surface() {
@@ -65,7 +65,7 @@ fn no_write_path_api() {
     for forbidden in ["\"init\"", "\"add\"", "\"commit\""] {
         assert!(
             !GIT_SRC.contains(forbidden),
-            "write-path command argument {forbidden} must not appear in src/git.rs"
+            "write-path command argument {forbidden} must not appear in src/core/git.rs"
         );
     }
 }

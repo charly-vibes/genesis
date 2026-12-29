@@ -63,7 +63,40 @@ paths = ["vendor/**", "node_modules/**"]
 mode = "gate"
 
 # Architecture boundaries (crystal/fluid): features may not import each
-# other; anything may use core. Enforced by pretender gate mode.
+# other; anything may use core. One table per feature with a self-inclusive
+# may_use — intra-feature composition stays legal (children may reach their
+# parent mod.rs and siblings), cross-feature imports gate hard. A single
+# from = "src/features/**" table would ban even self-imports beyond a
+# file's own subtree (pretender's in_own_subtree exemption), which no
+# multi-file feature survives. Enforced by pretender gate mode.
 [[boundaries]]
-from = "src/features/**"
+from = "src/features/aix/**"
+may_use = ["src/core/**", "src/features/aix/**"]
+
+[[boundaries]]
+from = "src/features/cli.rs"
 may_use = ["src/core/**"]
+
+[[boundaries]]
+from = "src/features/conformance/**"
+may_use = ["src/core/**", "src/features/conformance/**"]
+
+[[boundaries]]
+from = "src/features/git_hooks/**"
+may_use = ["src/core/**", "src/features/git_hooks/**"]
+
+[[boundaries]]
+from = "src/features/guide/**"
+may_use = ["src/core/**", "src/features/guide/**"]
+
+[[boundaries]]
+from = "src/features/scaffold/**"
+may_use = ["src/core/**", "src/features/scaffold/**"]
+
+[[boundaries]]
+from = "src/features/status/**"
+may_use = ["src/core/**", "src/features/status/**"]
+
+[[boundaries]]
+from = "src/features/update_check/**"
+may_use = ["src/core/**", "src/features/update_check/**"]

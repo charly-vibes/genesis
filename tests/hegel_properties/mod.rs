@@ -5,10 +5,10 @@
 //! as permanent regression properties, split per domain:
 //!
 //! - `envelope`: `error-envelope-exposes-its-fix` (P1a constructor→reader
-//!   path, P1c faithful zero-command report) — `src/envelope.rs` /
+//!   path, P1c faithful zero-command report) — `src/core/envelope.rs` /
 //!   `src/envelope/outcome.rs`.
 //! - `managed_block`: `managed-block-markers-stay-unique-and-idempotent`,
-//!   GREEN subset (P2a: clean-file idempotency) — `src/managed_block.rs`.
+//!   GREEN subset (P2a: clean-file idempotency) — `src/core/managed_block.rs`.
 //! - `config`: `config-file-round-trip-is-total`, GREEN subset (P3b:
 //!   populated configs roundtrip by value and stay byte-stable) —
 //!   `src/config/`.

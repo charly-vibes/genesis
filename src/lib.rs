@@ -23,29 +23,18 @@
 //! - `suite_linter`  — suite-wide config lint checks (new)
 //! - `update_check`  — crates.io update notifications (feature `update-check`, new)
 
-pub mod aix;
-pub mod artifact_contract;
-pub mod cli;
-pub mod config;
-pub mod conformance;
-pub mod digest;
-pub mod discovery;
-pub mod doctor;
-pub mod envelope;
-pub mod evals;
-pub mod feedback;
-pub mod fixture;
-pub mod fs;
-pub mod git;
-pub mod git_hooks;
-pub mod guide;
-pub mod managed_block;
-pub mod scaffold;
-pub mod status;
-pub mod suggestions;
-pub mod suite_linter;
-#[cfg(feature = "update-check")]
-pub mod update_check;
+// Crystal/fluid layout: shared substrate under [`crate::core`], governed
+// feature capabilities under [`crate::features`] (pretender `[[boundaries]]`:
+// features may use core and their own subtree, never each other).
+pub mod core;
+pub mod features;
 
-#[cfg(test)]
-pub(crate) mod testutil;
+// Root re-exports preserve the pre-split public paths — suite consumers
+// keep writing `genesis::envelope`, `genesis::doctor::Diagnosis`, etc.
+pub use crate::core::{
+    artifact_contract, config, digest, discovery, doctor, envelope, evals, feedback, fixture, fs,
+    git, managed_block, suggestions, suite_linter,
+};
+#[cfg(feature = "update-check")]
+pub use crate::features::update_check;
+pub use crate::features::{aix, cli, conformance, git_hooks, guide, scaffold, status};

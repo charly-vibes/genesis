@@ -5,7 +5,7 @@
 //! here by asserting it is present in the deployed docs and fixtures).
 //!
 //! These tests complement the executable taxonomy/report tests in
-//! `src/evals.rs`: guideline requirements that govern *consumer harnesses*
+//! `src/core/evals.rs`: guideline requirements that govern *consumer harnesses*
 //! (tier cadences, sandbox, fault routing) have no genesis-runtime behavior
 //! to test — their verification target is the published normative text.
 //!

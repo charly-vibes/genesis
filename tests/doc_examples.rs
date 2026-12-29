@@ -9,7 +9,7 @@
 //! - `step2_output`              → docs/src/getting-started.md, Step 2
 //! - `step3_emit_cli_format`     → docs/src/getting-started.md, Step 3
 //! - `step4_version_json`        → docs/src/getting-started.md, Step 4
-//! - `step4_version_json_from_args` → src/cli.rs, maybe_print_version_json_from
+//! - `step4_version_json_from_args` → src/features/cli.rs, maybe_print_version_json_from
 //! - `guide_emit_dispatch`       → docs/src/how-to/guide.md, "Format-dispatching with emit()"
 //! - `guide_error_sink`          → docs/src/how-to/guide.md, "Error handling with ErrorSink"
 //! - `envelope_error_result`     → docs/src/how-to/envelope.md, "Returning errors"
