@@ -120,6 +120,7 @@ Reader question: how is it structured and why
 - genesis/Artifact/74a1c54 — 74a1c547e3edc3a5228c8af09d9d634d8d7af320
 - genesis/Artifact/756c4e3 — 756c4e3b324f873d9a167bef72f5f6a1271bca29
 - genesis/Artifact/766c526 — 766c526ac9669c5f82a824a33214e4c87ec047f9
+- genesis/Artifact/774882d — 774882dbef440bb605ee00865e70db6181f1a8f8
 - genesis/Artifact/78d26f2 — 78d26f25b894e6fe5dcd28d1d8a1fb031594577e
 - genesis/Artifact/7933f4b — 7933f4b49261a05bb46021d48ae6bf189923c17f
 - genesis/Artifact/7b28213 — 7b282137530fc651953aa27abf056eb5d6ec40da
@@ -196,6 +197,7 @@ Reader question: how is it structured and why
 - genesis/Artifact/f489190 — f489190e84a26255a07080f8693964862a95c4aa
 - genesis/Artifact/faad62a — faad62a6eca87afd766732944a8b735e17c397ee
 - genesis/Artifact/fae9667 — fae9667ce4bb9f1fbb33fc2fefd36df18125d9e7
+- genesis/Artifact/fb9fb7b — fb9fb7bd488f3973ca5a965db5a9f1d153c7b89d
 - genesis/Artifact/fc69628 — fc69628b5927b3706473a32725c55dec31f951f8
 - genesis/Artifact/fdcf1ac — fdcf1ac613469c05b8e2ac8972e275ed584e9b70
 - genesis/Artifact/fe1a46c — fe1a46c664d455e578a70be526403d9c63b6dcee
@@ -210,6 +212,6 @@ Reader question: how is it structured and why
 - genesis/Source/openspec-changes-fix-envelope-hint-channel-proposal.md@9988875 — openspec/changes/fix-envelope-hint-channel/proposal.md@9988875
 - genesis/Source/wai-projects-genesis-foundation-research-tool-craft.md@9988875 — .wai/projects/genesis-foundation/research/tool-craft.md@9988875
 
-_200 nodes from 203 events._
+_202 nodes from 205 events._
 
 <!-- kaya:end generated:publication.product.architecture-design -->
